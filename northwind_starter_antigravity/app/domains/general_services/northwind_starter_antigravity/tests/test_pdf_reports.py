@@ -251,3 +251,11 @@ def test_find077_report_banner_svg_chart_and_footer_labels(report_client: TestCl
     assert pr.status_code == 200
     assert "<svg " in pr.text
     assert "Grand Total" in pr.text
+    # FIND-078: DecimalPlaces = 0 renders whole-dollar amounts in table ($90, $180, $270), not $90.00
+    table_html = pr.text.split("<table", 1)[1]
+    assert "$90" in table_html and "$90.00" not in table_html
+    assert "$270" in table_html and "$270.00" not in table_html
+    # Invoice keeps default 2 decimal places ($18.00)
+    inv_pr = report_client.get(f"{PREFIX}/reports/rpt_invoice/print?order_id=10")
+    assert inv_pr.status_code == 200
+    assert "$18.00" in inv_pr.text

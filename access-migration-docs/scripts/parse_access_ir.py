@@ -2740,6 +2740,19 @@ def _parse_report_filter_spec(
     return None
 
 
+def _parse_decimal_places(raw: Any) -> int | None:
+    """Parse MS Access DecimalPlaces property (0..15 explicit; 255 or unset = Auto -> None)."""
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s or not s.isdigit():
+        return None
+    val = int(s)
+    if 0 <= val <= 15:
+        return val
+    return None
+
+
 def _parse_report_aggregate_expr(
     cs: str,
     col_lookup: dict[str, dict[str, Any]],
@@ -2747,6 +2760,7 @@ def _parse_report_aggregate_expr(
     left_twip: int,
     label_text: str | None,
     raw_fmt: str | None,
+    decimal_places: int | None = None,
 ) -> dict[str, Any] | None:
     """Parse BreakFooter / ReportFooter aggregate expressions (=Sum, =Nz(Sum(...),0), =Count(*), =Avg/Min/Max)."""
     if not cs.startswith("="):
@@ -2789,6 +2803,7 @@ def _parse_report_aggregate_expr(
         "align_attr": align_attr,
         "label": (label_text or ("Total" if kind == "count" else "Subtotal")).strip(),
         "format": fmt,
+        "decimal_places": decimal_places,
     }
 
 
@@ -3143,6 +3158,7 @@ def parse_reports_ir(
                         "label": lbl,
                         "py_type": mc["py_type"],
                         "format": _classify_report_format(cp.get("Format"), mc["py_type"]),
+                        "decimal_places": _parse_decimal_places(cp.get("DecimalPlaces")),
                         "text_align": (
                             "right"
                             if str(cp.get("TextAlign") or "").strip() == "3"
@@ -3223,6 +3239,7 @@ def parse_reports_ir(
                         _parse_twip(fcp.get("Left"), 0),
                         _find_child_label_caption(fc) or fallback_sec_lbl,
                         fcp.get("Format"),
+                        _parse_decimal_places(fcp.get("DecimalPlaces")),
                     )
                     if agg:
                         aggs.append(agg)

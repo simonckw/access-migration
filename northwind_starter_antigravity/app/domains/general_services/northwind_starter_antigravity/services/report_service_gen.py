@@ -12,7 +12,7 @@ from collections import OrderedDict
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlparse
@@ -92,6 +92,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                               'label': '#',
                               'py_type': 'str',
                               'format': None,
+                              'decimal_places': None,
                               'text_align': 'left',
                               'lookup': None,
                               'drilldown': None,
@@ -108,6 +109,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                               'label': 'Product',
                               'py_type': 'str',
                               'format': None,
+                              'decimal_places': None,
                               'text_align': 'left',
                               'lookup': None,
                               'drilldown': None,
@@ -124,6 +126,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                               'label': 'Quantity',
                               'py_type': 'str',
                               'format': None,
+                              'decimal_places': None,
                               'text_align': 'left',
                               'lookup': None,
                               'drilldown': None,
@@ -140,6 +143,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                               'label': 'Unit Price',
                               'py_type': 'str',
                               'format': 'currency',
+                              'decimal_places': None,
                               'text_align': 'left',
                               'lookup': None,
                               'drilldown': None,
@@ -212,6 +216,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                         'label': 'Month',
                                         'py_type': 'str',
                                         'format': 'currency',
+                                        'decimal_places': None,
                                         'text_align': 'left',
                                         'lookup': None,
                                         'drilldown': None,
@@ -228,6 +233,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                         'label': 'Employee',
                                         'py_type': 'str',
                                         'format': 'currency',
+                                        'decimal_places': None,
                                         'text_align': 'left',
                                         'lookup': None,
                                         'drilldown': None,
@@ -244,6 +250,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                         'label': 'Orders Total',
                                         'py_type': 'str',
                                         'format': 'currency',
+                                        'decimal_places': 0,
                                         'text_align': 'right',
                                         'lookup': None,
                                         'drilldown': None,
@@ -259,12 +266,14 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                                  'source_attr': 'order_total',
                                                  'align_attr': 'order_total',
                                                  'label': 'Sum',
-                                                 'format': 'currency'}],
+                                                 'format': 'currency',
+                                                 'decimal_places': 0}],
                            'report_aggregates': [{'kind': 'sum',
                                                   'source_attr': 'order_total',
                                                   'align_attr': 'order_total',
                                                   'label': 'Grand Total',
-                                                  'format': 'currency'}],
+                                                  'format': 'currency',
+                                                  'decimal_places': 0}],
                            'min_role': 'viewer',
                            'source_file': 'reports/rptSalesByEmployee.report'},
  'rpt_sales_by_product': {'legacy_name': 'rptSalesByProduct',
@@ -324,6 +333,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                        'label': 'Product',
                                        'py_type': 'str',
                                        'format': 'currency',
+                                       'decimal_places': None,
                                        'text_align': 'left',
                                        'lookup': None,
                                        'drilldown': None,
@@ -340,6 +350,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                        'label': 'Orders Total',
                                        'py_type': 'str',
                                        'format': 'currency',
+                                       'decimal_places': 0,
                                        'text_align': 'right',
                                        'lookup': None,
                                        'drilldown': None,
@@ -355,12 +366,14 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                                 'source_attr': 'order_total',
                                                 'align_attr': 'order_total',
                                                 'label': 'Subtotal',
-                                                'format': 'currency'}],
+                                                'format': 'currency',
+                                                'decimal_places': 0}],
                           'report_aggregates': [{'kind': 'sum',
                                                  'source_attr': 'order_total',
                                                  'align_attr': 'order_total',
                                                  'label': 'Grand Total',
-                                                 'format': 'currency'}],
+                                                 'format': 'currency',
+                                                 'decimal_places': 0}],
                           'min_role': 'viewer',
                           'source_file': 'reports/rptSalesByProduct.report'},
  'rpt_sales_by_product_quarterly': {'legacy_name': 'rptSalesByProductQuarterly',
@@ -420,6 +433,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                                  'label': 'Product',
                                                  'py_type': 'str',
                                                  'format': 'currency',
+                                                 'decimal_places': None,
                                                  'text_align': 'left',
                                                  'lookup': None,
                                                  'drilldown': None,
@@ -436,6 +450,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                                  'label': 'Orders Total',
                                                  'py_type': 'str',
                                                  'format': 'currency',
+                                                 'decimal_places': 0,
                                                  'text_align': 'right',
                                                  'lookup': None,
                                                  'drilldown': None,
@@ -451,12 +466,14 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                                           'source_attr': 'order_total',
                                                           'align_attr': 'order_total',
                                                           'label': 'Subtotal',
-                                                          'format': 'currency'}],
+                                                          'format': 'currency',
+                                                          'decimal_places': 0}],
                                     'report_aggregates': [{'kind': 'sum',
                                                            'source_attr': 'order_total',
                                                            'align_attr': 'order_total',
                                                            'label': 'Grand Total',
-                                                           'format': 'currency'}],
+                                                           'format': 'currency',
+                                                           'decimal_places': 0}],
                                     'min_role': 'viewer',
                                     'source_file': 'reports/rptSalesByProductQuarterly.report'},
  'rpt_employee_email_list': {'legacy_name': 'rpt_Employee_Email_List',
@@ -501,6 +518,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                           'label': 'ID',
                                           'py_type': 'int',
                                           'format': None,
+                                          'decimal_places': None,
                                           'text_align': 'left',
                                           'lookup': None,
                                           'drilldown': None,
@@ -517,6 +535,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                           'label': 'Full Name',
                                           'py_type': 'str',
                                           'format': None,
+                                          'decimal_places': None,
                                           'text_align': 'left',
                                           'lookup': None,
                                           'drilldown': None,
@@ -533,6 +552,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                           'label': 'Email Address',
                                           'py_type': 'str',
                                           'format': None,
+                                          'decimal_places': None,
                                           'text_align': 'left',
                                           'lookup': None,
                                           'drilldown': None,
@@ -549,7 +569,8 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                                     'source_attr': None,
                                                     'align_attr': 'employee_id',
                                                     'label': 'Grand Total',
-                                                    'format': None}],
+                                                    'format': None,
+                                                    'decimal_places': None}],
                              'min_role': 'viewer',
                              'source_file': 'reports/rpt_Employee_Email_List.report'},
  'rpt_employee_phone_list': {'legacy_name': 'rpt_Employee_Phone_List',
@@ -594,6 +615,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                           'label': 'ID',
                                           'py_type': 'int',
                                           'format': None,
+                                          'decimal_places': None,
                                           'text_align': 'left',
                                           'lookup': None,
                                           'drilldown': None,
@@ -610,6 +632,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                           'label': 'Full Name',
                                           'py_type': 'str',
                                           'format': None,
+                                          'decimal_places': None,
                                           'text_align': 'left',
                                           'lookup': None,
                                           'drilldown': None,
@@ -626,6 +649,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                           'label': 'Primary Phone',
                                           'py_type': 'str',
                                           'format': None,
+                                          'decimal_places': None,
                                           'text_align': 'left',
                                           'lookup': None,
                                           'drilldown': None,
@@ -642,6 +666,7 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                           'label': 'Secondary Phone',
                                           'py_type': 'str',
                                           'format': None,
+                                          'decimal_places': None,
                                           'text_align': 'left',
                                           'lookup': None,
                                           'drilldown': None,
@@ -658,7 +683,8 @@ REPORT_META: dict[str, dict[str, Any]] = {'design': {'legacy_name': '_Design',
                                                     'source_attr': None,
                                                     'align_attr': 'employee_id',
                                                     'label': 'Grand Total',
-                                                    'format': None}],
+                                                    'format': None,
+                                                    'decimal_places': None}],
                              'min_role': 'viewer',
                              'source_file': 'reports/rpt_Employee_Phone_List.report'}}
 _APP_DIR = Path(__file__).resolve().parents[1]
@@ -779,17 +805,28 @@ def _to_date_val(val: Any) -> date | None:
         return None
 
 
-def _format_report_value(val: Any, fmt: str | None) -> str:
+def _format_report_value(val: Any, fmt: str | None, decimal_places: int | None = None) -> str:
     if val is None:
         return ""
     if fmt == "currency":
         d = _to_decimal(val)
         if d is not None:
-            return f"(${abs(d):,.2f})" if d < 0 else f"${d:,.2f}"
+            dp = 2 if decimal_places is None else max(0, int(decimal_places))
+            quant = Decimal(1) if dp == 0 else Decimal(f"1.{'0' * dp}")
+            dq = d.quantize(quant, rounding=ROUND_HALF_EVEN)
+            return f"(${abs(dq):,.{dp}f})" if dq < 0 else f"${dq:,.{dp}f}"
     if fmt == "percent":
         d = _to_decimal(val)
         if d is not None:
-            return f"{d * Decimal(100):.1f}%"
+            dp = 1 if decimal_places is None else max(0, int(decimal_places))
+            return f"{d * Decimal(100):.{dp}f}%"
+    if decimal_places is not None and not isinstance(val, (bool, date, datetime)):
+        d = _to_decimal(val)
+        if d is not None:
+            dp = max(0, int(decimal_places))
+            quant = Decimal(1) if dp == 0 else Decimal(f"1.{'0' * dp}")
+            dq = d.quantize(quant, rounding=ROUND_HALF_EVEN)
+            return f"{dq:,.{dp}f}"
     if fmt == "date":
         dv = _to_date_val(val)
         if dv is not None:
@@ -1042,6 +1079,7 @@ def _eval_aggregate_list(rows: list[dict[str, Any]], aggs: list[dict[str, Any]])
         kind = agg.get("kind")
         src = agg.get("source_attr")
         fmt = agg.get("format")
+        dp = agg.get("decimal_places")
         if kind == "count":
             cnt = len(rows) if not src else sum(1 for r in rows if r.get(src) is not None and str(r.get(src)).strip() != "")
             out[align_attr] = str(cnt)
@@ -1049,14 +1087,14 @@ def _eval_aggregate_list(rows: list[dict[str, Any]], aggs: list[dict[str, Any]])
             vals = [d for r in rows if src and (d := _to_decimal(r.get(src))) is not None]
             if kind == "sum":
                 res = sum(vals, Decimal(0))
-                out[align_attr] = _format_report_value(res, fmt)
+                out[align_attr] = _format_report_value(res, fmt, decimal_places=dp)
             elif kind == "avg" and vals:
                 res = sum(vals, Decimal(0)) / Decimal(len(vals))
-                out[align_attr] = _format_report_value(res, fmt)
+                out[align_attr] = _format_report_value(res, fmt, decimal_places=dp)
             elif kind == "min" and vals:
-                out[align_attr] = _format_report_value(min(vals), fmt)
+                out[align_attr] = _format_report_value(min(vals), fmt, decimal_places=dp)
             elif kind == "max" and vals:
-                out[align_attr] = _format_report_value(max(vals), fmt)
+                out[align_attr] = _format_report_value(max(vals), fmt, decimal_places=dp)
     return out, lbl
 
 
@@ -1168,7 +1206,7 @@ def build_report_context(
                     show_flag = raw_v != prev_vals.get(attr)
                     prev_vals[attr] = raw_v
                 er[f"{attr}__show"] = show_flag
-                disp[attr] = _format_report_value(shown_v, c.get("format")) if show_flag else ""
+                disp[attr] = _format_report_value(shown_v, c.get("format"), decimal_places=c.get("decimal_places")) if show_flag else ""
             er["__disp"] = disp
             enriched_rows.append(er)
 

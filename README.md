@@ -36,7 +36,7 @@ Preserves MS Access HTML rich-text memo styling (`Adds zingy new taste...`) insi
 
 ### 4. Banded Group Report, Embedded Chart, Subtotals & PDF / Excel Export (`rptSalesByEmployee`)
 
-Preserves the report header logo, title & dynamic date criteria (`Order Dates between 2026-09-18 and 2026-12-18`), the MS Access `ModernChart` pie chart (`Total Sales in Report`, rendered as a zero-dependency print-safe inline SVG), grouped monthly bands (`Nov-2026` / `Dec-2026`), `Sum` subtotals (`$6,995.77` and `$39,237.19`), and `Grand Total` (`$46,232.96`), with one-click **WeasyPrint PDF**, **Print View**, and **`openpyxl` Excel** export.
+Preserves the steel-blue report header banner & logo, title & dynamic date criteria (`Order Dates between 2026-09-18 and 2026-12-18`), the MS Access `ModernChart` pie chart (`Total Sales in Report`, rendered as a zero-dependency print-safe inline SVG), grouped monthly bands (`Nov-2026` / `Dec-2026`), whole-dollar `DecimalPlaces = 0` currency formatting, `Sum` subtotals (`$6,996` and `$39,237`), and `Grand Total` (`$46,233`), with one-click **WeasyPrint PDF**, **Print View**, and **`openpyxl` Excel** export.
 
 | Before — Legacy MS Access Print Preview | After — Migrated FastAPI Banded Report & PDF |
 | :---: | :---: |
@@ -72,7 +72,7 @@ flowchart LR
   1. Check `legacy_exports/` for unused `msaccess-vcs-addin` metadata already available in the export.
   2. Diagnose whether the deterministic compiler (`parse_access_ir.py` / `generate_from_ir.py`), shared `ui_shell/`, or stage `SKILL.md` playbooks have a reusable gap.
   3. Ask permission to fix the root cause **upstream in `access-migration-docs/`**, log the finding in the central errata ledger ([`docs/06-operations-and-templates/03-findings-and-errata-log.md`](access-migration-docs/docs/06-operations-and-templates/03-findings-and-errata-log.md)), and re-run `regenerate_app.py` to prove the fix works deterministically.
-- **Compounding returns across migrations:** **77 field-discovered findings (`FIND-001`–`FIND-077`)** have already been promoted into the central compiler, UI shell, and specs—including `ModernChart` inline SVG report charts & report header banners, table-qualified report fields, continuous-grid calculated columns (`Price = [txtQuantity]*[txtUnitPrice]`), editable WYSIWYG rich-text memo rendering, and automatic `query_params` forwarding on generated reports. Every database migrated permanently upgrades the harness for every database that follows.
+- **Compounding returns across migrations:** **78 field-discovered findings (`FIND-001`–`FIND-078`)** have already been promoted into the central compiler, UI shell, and specs—including `ModernChart` inline SVG report charts, report header banners & `DecimalPlaces` rounding, table-qualified report fields, continuous-grid calculated columns (`Price = [txtQuantity]*[txtUnitPrice]`), editable WYSIWYG rich-text memo rendering, and automatic `query_params` forwarding on generated reports. Every database migrated permanently upgrades the harness for every database that follows.
 
 ### 4. Harness-Agnostic Multi-Agent Design & Blocking CI Gates
 - **Works across AI coding agents:** Governance rules (`AGENTS.md`, symlinked as `CLAUDE.md` and `GEMINI.md`), stage `SKILL.md` playbooks (`.agents/skills/`), and workspace configs (`.agents/plugins.json`, `opencode.json`) are shared across harnesses—demonstrated side-by-side by [`northwind_starter_antigravity/`](northwind_starter_antigravity/) and [`northwind_starter_opencode/`](northwind_starter_opencode/).

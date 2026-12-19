@@ -1,6 +1,6 @@
 {
   "ir_version": "3.1",
-  "generated_at": "2026-12-19T08:58:11Z",
+  "generated_at": "2026-12-19T09:15:58Z",
   "app": {
     "slug": "northwind_starter_antigravity",
     "display_name": "Northwind Traders Starter Edition 2.5",
@@ -25176,6 +25176,7 @@
             "label": "#",
             "py_type": "str",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25194,6 +25195,7 @@
             "label": "Product",
             "py_type": "str",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25212,6 +25214,7 @@
             "label": "Quantity",
             "py_type": "str",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25230,6 +25233,7 @@
             "label": "Unit Price",
             "py_type": "str",
             "format": "currency",
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25320,6 +25324,7 @@
             "label": "Month",
             "py_type": "str",
             "format": "currency",
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25338,6 +25343,7 @@
             "label": "Employee",
             "py_type": "str",
             "format": "currency",
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25356,6 +25362,7 @@
             "label": "Orders Total",
             "py_type": "str",
             "format": "currency",
+            "decimal_places": 0,
             "text_align": "right",
             "lookup": null,
             "drilldown": null,
@@ -25375,7 +25382,8 @@
             "source_attr": "order_total",
             "align_attr": "order_total",
             "label": "Sum",
-            "format": "currency"
+            "format": "currency",
+            "decimal_places": 0
           }
         ],
         "report_aggregates": [
@@ -25384,7 +25392,8 @@
             "source_attr": "order_total",
             "align_attr": "order_total",
             "label": "Grand Total",
-            "format": "currency"
+            "format": "currency",
+            "decimal_places": 0
           }
         ],
         "min_role": "viewer",
@@ -25462,6 +25471,7 @@
             "label": "Product",
             "py_type": "str",
             "format": "currency",
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25480,6 +25490,7 @@
             "label": "Orders Total",
             "py_type": "str",
             "format": "currency",
+            "decimal_places": 0,
             "text_align": "right",
             "lookup": null,
             "drilldown": null,
@@ -25499,7 +25510,8 @@
             "source_attr": "order_total",
             "align_attr": "order_total",
             "label": "Subtotal",
-            "format": "currency"
+            "format": "currency",
+            "decimal_places": 0
           }
         ],
         "report_aggregates": [
@@ -25508,7 +25520,8 @@
             "source_attr": "order_total",
             "align_attr": "order_total",
             "label": "Grand Total",
-            "format": "currency"
+            "format": "currency",
+            "decimal_places": 0
           }
         ],
         "min_role": "viewer",
@@ -25586,6 +25599,7 @@
             "label": "Product",
             "py_type": "str",
             "format": "currency",
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25604,6 +25618,7 @@
             "label": "Orders Total",
             "py_type": "str",
             "format": "currency",
+            "decimal_places": 0,
             "text_align": "right",
             "lookup": null,
             "drilldown": null,
@@ -25623,7 +25638,8 @@
             "source_attr": "order_total",
             "align_attr": "order_total",
             "label": "Subtotal",
-            "format": "currency"
+            "format": "currency",
+            "decimal_places": 0
           }
         ],
         "report_aggregates": [
@@ -25632,7 +25648,8 @@
             "source_attr": "order_total",
             "align_attr": "order_total",
             "label": "Grand Total",
-            "format": "currency"
+            "format": "currency",
+            "decimal_places": 0
           }
         ],
         "min_role": "viewer",
@@ -25689,6 +25706,7 @@
             "label": "ID",
             "py_type": "int",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25707,6 +25725,7 @@
             "label": "Full Name",
             "py_type": "str",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25725,6 +25744,7 @@
             "label": "Email Address",
             "py_type": "str",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25745,7 +25765,8 @@
             "source_attr": null,
             "align_attr": "employee_id",
             "label": "Grand Total",
-            "format": null
+            "format": null,
+            "decimal_places": null
           }
         ],
         "min_role": "viewer",
@@ -25802,6 +25823,7 @@
             "label": "ID",
             "py_type": "int",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25820,6 +25842,7 @@
             "label": "Full Name",
             "py_type": "str",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25838,6 +25861,7 @@
             "label": "Primary Phone",
             "py_type": "str",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25856,6 +25880,7 @@
             "label": "Secondary Phone",
             "py_type": "str",
             "format": null,
+            "decimal_places": null,
             "text_align": "left",
             "lookup": null,
             "drilldown": null,
@@ -25876,7 +25901,8 @@
             "source_attr": null,
             "align_attr": "employee_id",
             "label": "Grand Total",
-            "format": null
+            "format": null,
+            "decimal_places": null
           }
         ],
         "min_role": "viewer",
