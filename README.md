@@ -44,6 +44,42 @@ Preserves grouped monthly sales bands (`Nov-2026` / `Dec-2026`), exact group sub
 
 ---
 
+## Why This Approach Works: Maximizing AI Effectiveness on Legacy Migrations
+
+Purely manual rewrites are too slow for portfolios of 200+ MS Access databases, while unconstrained "vibe-coding" with AI drifts on schema fidelity, drops subtle Access SQL/VBA edge cases, and repeats the same mistakes on every database. This factory combines **four mutually reinforcing principles** to use AI where it creates the highest leverage while keeping everything else deterministic, testable, and compounding:
+
+```mermaid
+flowchart LR
+    A["1. Scrubbed Access Export (msaccess-vcs-addin v5.1)"] --> B["2. Deterministic Compiler (parse_access_ir + generate_from_ir)"]
+    B --> C["3. Focused AI Porting (SQL traps, VBA, ir_overrides.json)"]
+    C --> D["4. Live Side-by-Side Parity (windows-mcp vs. FastAPI Browser)"]
+    D -->|"Parity Gap / Bug Found"| E["5. Fix Harness Upstream (access-migration-docs + OPS-03)"]
+    E -->|"Re-run regenerate_app.py"| B
+    D -->|"All 7 Tracks + CI Gates Pass"| F["Production-Ready Web App"]
+```
+
+### 1. Deterministic Compiler First — AI Only Where Judgment Matters
+- **Zero wasted tokens on boilerplate:** `scripts-ref/regenerate_app.py` deterministically parses scrubbed `msaccess-vcs-addin` text exports into `APP_IR.json` + `SCHEMA_MAPPING.json` and generates **100% of repetitive scaffolding** (in Northwind: **107 files** — Oracle/OceanBase SQLAlchemy models, Pydantic schemas, Alembic DDL, CRUD services, Navigation Pane registry, Access-canvas HTML/Tabulator forms, WeasyPrint/Excel report renderers, and baseline tests).
+- **Strict generated vs. custom boundary:** AI agents are prohibited from hand-editing `*_gen.py` files (`AGENTS.md` Rule #8). All AI-authored code lives strictly below `# === CUSTOM_EXTENSIONS ===` in facade/service files (`queries.py`, `services/domain_service.py`, `services/report_service.py`, `router.py`) or declaratively in `ir_overrides.json`.
+- **High-leverage AI surface:** Instead of rewriting thousands of lines of CRUD and layout HTML, the AI focuses exclusively on the hard semantic translation work compilers cannot safely guess: Access SQL dialect traps (e.g., `IIf`, `Nz`, `TOP N WITH TIES`, Oracle CLOB `GROUP BY`, Sunday-start `Format(d, "ww")`), VBA & table data-macro business rules (`BeforeChange` audit hooks, order-lifecycle guards), parameterized reports, and domain tests.
+
+### 2. Automated Live Side-by-Side Validation (`TOOL-05`)
+- **Ground-truth verification against real MS Access:** Passing unit tests is not enough—legacy Access apps hide behavior in macros, control expressions, default filters, and formatting quirks. Using [`windows-mcp`](access-migration-docs/docs/04-factory-tooling/05-live-access-ui-parity-windows-mcp.md) on Windows alongside a live browser session against the FastAPI + Oracle/OceanBase app, the agent executes a **component-deduplicated 7-Track Live Parity Validation Plan** (`Shell & Chrome`, `Startup & Identity`, `Table Datasheets`, `Saved Queries`, `Forms & Subforms`, `Write Workflows & Security`, `Banded Reports & PDF`) and records evidence in `LIVE_ACCESS_PARITY.md`.
+- **Real discrepancies caught only by live comparison:** On Northwind, side-by-side comparison immediately caught Oracle `'WW'` vs. MS Access Sunday-start calendar weeks (`Sold this week: 21 → 8`), `sfrmMainMenu_OrderList` default `Open Orders` filtering (`38 → 36`), blank `Order Status` on `frmOrderDetails`, and blank employee names caused by table-qualified report `ControlSource` (`Employees.FullNameFNLN`).
+
+### 3. Self-Improving Harness: "Fix the Factory, Not Just the App" (`GOV-001`)
+- **Upstream Root-Cause Rule (`AGENTS.md` Rule #10):** Whenever live parity validation or a user reports a missing feature or defect, the AI agent is explicitly instructed **not** to bury a one-off local patch inside the current app. Instead, it must:
+  1. Check `legacy_exports/` for unused `msaccess-vcs-addin` metadata already available in the export.
+  2. Diagnose whether the deterministic compiler (`parse_access_ir.py` / `generate_from_ir.py`), shared `ui_shell/`, or stage `SKILL.md` playbooks have a reusable gap.
+  3. Ask permission to fix the root cause **upstream in `access-migration-docs/`**, log the finding in the central errata ledger ([`docs/06-operations-and-templates/03-findings-and-errata-log.md`](access-migration-docs/docs/06-operations-and-templates/03-findings-and-errata-log.md)), and re-run `regenerate_app.py` to prove the fix works deterministically.
+- **Compounding returns across migrations:** **76 field-discovered findings (`FIND-001`–`FIND-076`)** have already been promoted into the central compiler, UI shell, and specs—including table-qualified report fields, continuous-grid calculated columns (`Price = [txtQuantity]*[txtUnitPrice]`), editable WYSIWYG rich-text memo rendering, and automatic `query_params` forwarding on generated reports. Every database migrated permanently upgrades the harness for every database that follows.
+
+### 4. Harness-Agnostic Multi-Agent Design & Blocking CI Gates
+- **Works across AI coding agents:** Governance rules (`AGENTS.md`, symlinked as `CLAUDE.md` and `GEMINI.md`), stage `SKILL.md` playbooks (`.agents/skills/`), and workspace configs (`.agents/plugins.json`, `opencode.json`) are shared across harnesses—demonstrated side-by-side by [`northwind_starter_antigravity/`](northwind_starter_antigravity/) and [`northwind_starter_opencode/`](northwind_starter_opencode/).
+- **5 blocking CI gates (`scripts-ref/run_ci_gates.sh`):** Every stage is verified by automated secret scrubbing, manifest/policy validation, OSS license checks, live Oracle `EXPLAIN PLAN` & data parity checks, `pytest`, `ruff`, and strict `mypy`.
+
+---
+
 ## Repository Structure
 
 ```text
