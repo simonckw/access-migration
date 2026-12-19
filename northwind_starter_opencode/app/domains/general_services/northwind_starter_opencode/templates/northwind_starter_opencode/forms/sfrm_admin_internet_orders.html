@@ -1,0 +1,39 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner, record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ form_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% set rec_pk = record.get(pk_attr) %}
+{% if not embedded %}<span class="mig-page-title" hidden>{{ form_meta.label }}</span>{% endif %}
+<div id="mig-form-action-banner-sfrm_admin_internet_orders" class="mig-action-banner"></div>
+{% if banner %}{{ alert_banner(banner[0], banner[1], banner[2]) }}{% endif %}
+{% if errors %}{{ alert_banner("error", "Please fix the highlighted fields", errors.values() | join(" · ")) }}{% endif %}
+<form
+  id="bound-form-sfrm_admin_internet_orders"
+  method="post"
+  novalidate
+  data-can-edit="{{ 'true' if can_edit else 'false' }}" data-autosave-on-close="true"
+  action="/apps/general_services/northwind_starter_opencode/forms/sfrm_admin_internet_orders{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-post="/apps/general_services/northwind_starter_opencode/forms/sfrm_admin_internet_orders{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-target="{% if embedded %}closest .mig-acc-subform{% else %}#mig-workspace{% endif %}"
+>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+  {% if record.get("version") %}<input type="hidden" name="version" value="{{ record.get('version') }}">{% endif %}
+  <div class="mig-canvas-scroll">
+    <div class="mig-acc-form-frame" style="width:524px;">
+      <div class="mig-canvas-section mig-canvas-section-header" style="width:524px;height:72px;background-color:#737373;">
+    <img class="mig-acc-image" src="data:image/png;base64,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" alt="" style="left:8px;top:4px;width:48px;height:48px;object-fit:fill;">
+    <div class="mig-canvas-item mig-canvas-label" style="left:62px;top:4px;width:210px;height:48px;font-family:'Calibri Light',var(--mig-font-sans);font-size:24px;font-weight:700;color:#ffffff;text-align:left;">Internet Orders</div>
+  </div>
+    <div class="mig-canvas-section" style="width:524px;height:192px;background-color:#ffffff;">
+    <div class="mig-canvas-item mig-canvas-label" style="left:28px;top:24px;width:464px;height:39px;font-size:13px;font-weight:400;color:#595959;text-align:left;">This page is used to simulate Internet Orders being added to the database.
+The button invokes VBA code that creates random orders.</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:328px;top:88px;width:48px;height:24px;font-size:13px;font-weight:400;color:#595959;text-align:right;">(1-5)</div>
+    <label class="mig-acc-field-label" for="field-txt_count" style="left:160px;top:88px;width:116px;height:24px;font-size:12px;font-weight:400;color:#595959;justify-content:flex-end;">Number of orders</label>
+    <input id="field-txt_count" type="text" name="txt_count" class="mig-canvas-item mig-canvas-input{% if errors.get("txt_count") %} mig-acc-input-invalid{% endif %}" style="left:280px;top:88px;width:48px;height:24px;font-size:13px !important;color:#1f2937 !important;" title="{{ errors.get("txt_count", "") }}" value="{{ record.get("txt_count", "") if record.get("txt_count") is not none else "" }}">
+    <button type="button" class="mig-acc-btn mig-acc-btn-transparent mig-canvas-item" style="left:228px;top:132px;min-width:96px;width:auto;height:28px;color:#1f2937;font-size:13px;font-weight:400;" hx-post="/apps/general_services/northwind_starter_opencode/forms/sfrm_admin_internet_orders/actions/create_orders" hx-target="#mig-form-action-banner-sfrm_admin_internet_orders" hx-swap="innerHTML" hx-include="closest form" hx-push-url="false">Create</button>
+  </div>
+      
+    </div>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+﻿{
+  "Info": {
+    "Class": "clsDbDocument",
+    "Description": "Database Documents Properties (DAO)"
+  },
+  "Items": {
+    "Databases": {
+      "SummaryInfo": {
+        "Author": {
+          "Type": 10,
+          "Value": "Simon Wong"
+        },
+        "Title": {
+          "Type": 10,
+          "Value": "Northwind_starter_original"
+        }
+      }
+    }
+  }
+}

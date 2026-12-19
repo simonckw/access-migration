@@ -1,0 +1,70 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% if not is_htmx_partial %}{% block title %}Relationships — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+<span class="mig-page-title" hidden>Relationships</span>
+<div class="mig-rel-toolbar">
+  <div class="mig-rel-toolbar-left">
+    <strong>Database Relationships</strong>
+    <span class="mig-badge">Read-Only Schema View (ASM-05)</span>
+    <span class="mig-page-subtitle" style="margin:0;">{{ rel_tables | length }} table(s) &middot; {{ rel_edges | length }} relationship(s) &middot; Drag cards to arrange; double-click a header to open table</span>
+  </div>
+  <div class="mig-rel-toolbar-right">
+    <button type="button" class="mig-btn mig-btn-secondary" onclick="window.MigShell && window.MigShell.resetRelationshipsLayout()">Reset Layout</button>
+  </div>
+</div>
+
+<div
+  class="mig-rel-canvas"
+  data-mig-relationships-canvas
+  data-rel-storage-key="mig_rel_layout:{{ mount_prefix }}"
+>
+  <svg class="mig-rel-svg" data-mig-rel-svg aria-hidden="true"></svg>
+  {% for tbl in rel_tables %}
+  <div
+    class="mig-rel-card"
+    data-rel-table="{{ tbl.slug }}"
+    style="left:{{ 36 + (loop.index0 % 3) * 290 }}px;top:{{ 32 + (loop.index0 // 3) * 320 }}px;"
+  >
+    <div
+      class="mig-rel-card-header"
+      data-rel-drag-handle
+      data-rel-open-url="{{ tbl.url }}"
+      data-rel-open-key="tables:{{ tbl.slug }}"
+      data-rel-open-label="{{ tbl.title }}"
+      title="Drag to move · Double-click to open {{ tbl.title }}"
+    >
+      <span>{{ tbl.title }}</span>
+      <a
+        class="mig-rel-open-link"
+        data-mig-doc-tab-trigger
+        data-tab-key="tables:{{ tbl.slug }}"
+        data-tab-label="{{ tbl.title }}"
+        data-tab-kind="tables"
+        href="{{ tbl.url }}"
+        title="Open {{ tbl.title }}"
+      >&#8599;</a>
+    </div>
+    <ul class="mig-rel-cols">
+      {% for col in tbl.columns %}
+      <li class="mig-rel-col{% if col.is_pk %} is-pk{% endif %}{% if col.is_fk %} is-fk{% endif %}" data-rel-col="{{ col.attr_name }}">
+        <span class="mig-rel-col-icon">{% if col.is_pk %}&#128273;{% elif col.is_fk %}&#8618;{% else %}&middot;{% endif %}</span>
+        <span class="mig-rel-col-name">{{ col.label }}</span>
+        <span class="mig-rel-col-type">{{ col.py_type }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>
+
+<script>
+(function () {
+  const edges = {{ rel_edges | tojson }};
+  const ws = document.getElementById("mig-workspace");
+  const canvas = (ws && ws.querySelector("[data-mig-relationships-canvas]")) || document.querySelector("[data-mig-relationships-canvas]");
+  if (canvas && window.MigShell && window.MigShell.initRelationshipsCanvas) {
+    window.MigShell.initRelationshipsCanvas(canvas, edges);
+  }
+})();
+</script>
+{% endblock %}

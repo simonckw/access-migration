@@ -1,0 +1,128 @@
+﻿Version =196611
+ColumnsShown =0
+Begin
+    Condition ="[NewRecord]"
+    Action ="StopMacro"
+End
+Begin
+    Action ="SetProperty"
+    Argument ="cmdCreateInvoice"
+    Argument ="7"
+    Argument ="15921906"
+End
+Begin
+    Action ="SetProperty"
+    Argument ="cmdShipOrder"
+    Argument ="7"
+    Argument ="15921906"
+End
+Begin
+    Action ="SetProperty"
+    Argument ="cmdReceivePayment"
+    Argument ="7"
+    Argument ="15921906"
+End
+Begin
+    Action ="SetProperty"
+    Argument ="cmdCloseOrder"
+    Argument ="7"
+    Argument ="15921906"
+End
+Begin
+    Condition ="[StatusID]=3"
+    Action ="StopMacro"
+End
+Begin
+    Action ="SetProperty"
+    Argument ="cmdCreateInvoice"
+    Argument ="7"
+    Argument ="11776947"
+End
+Begin
+    Condition ="[StatusID]=2"
+    Action ="StopMacro"
+End
+Begin
+    Action ="SetProperty"
+    Argument ="cmdShipOrder"
+    Argument ="7"
+    Argument ="11776947"
+End
+Begin
+    Condition ="[StatusID]=4"
+    Action ="StopMacro"
+End
+Begin
+    Action ="SetProperty"
+    Argument ="cmdReceivePayment"
+    Argument ="7"
+    Argument ="11776947"
+End
+Begin
+    Condition ="[StatusID]=5"
+    Action ="StopMacro"
+End
+Begin
+    Action ="SetProperty"
+    Argument ="cmdCloseOrder"
+    Argument ="7"
+    Argument ="11776947"
+End
+Begin
+    Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+        "nterfaceMacro MinimumClientDesignVersion=\"14.0.0000.0000\" xmlns=\"http://schem"
+        "as.microsoft.com/office/accessservices/2009/11/application\"><Statements><Condit"
+        "ionalBlock><If><Condition>[Ne"
+End
+Begin
+    Comment ="_AXL:wRecord]</Condition><Statements><Action Name=\"StopMacro\"/></Statements></"
+        "If></ConditionalBlock><Action Name=\"SetProperty\"><Argument Name=\"ControlName\""
+        ">cmdCreateInvoice</Argument><Argument Name=\"Property\">ForeColor</Argument><Arg"
+        "ument Name=\"Value\">#"
+End
+Begin
+    Comment ="_AXL:f2f2f2</Argument></Action><Action Name=\"SetProperty\"><Argument Name=\"Con"
+        "trolName\">cmdShipOrder</Argument><Argument Name=\"Property\">ForeColor</Argumen"
+        "t><Argument Name=\"Value\">#f2f2f2</Argument></Action><Action Name=\"SetProperty"
+        "\"><Argument Name=\"Cont"
+End
+Begin
+    Comment ="_AXL:rolName\">cmdReceivePayment</Argument><Argument Name=\"Property\">ForeColor"
+        "</Argument><Argument Name=\"Value\">#f2f2f2</Argument></Action><Action Name=\"Se"
+        "tProperty\"><Argument Name=\"ControlName\">cmdCloseOrder</Argument><Argument Nam"
+        "e=\"Property\">ForeColor"
+End
+Begin
+    Comment ="_AXL:</Argument><Argument Name=\"Value\">#f2f2f2</Argument></Action><Conditional"
+        "Block><If><Condition>[StatusID]=3</Condition><Statements><Action Name=\"StopMacr"
+        "o\"/></Statements></If></ConditionalBlock><Action Name=\"SetProperty\"><Argument"
+        " Name=\"ControlName\""
+End
+Begin
+    Comment ="_AXL:>cmdCreateInvoice</Argument><Argument Name=\"Property\">ForeColor</Argument"
+        "><Argument Name=\"Value\">#b3b3b3</Argument></Action><ConditionalBlock><If><Cond"
+        "ition>[StatusID]=2</Condition><Statements><Action Name=\"StopMacro\"/></Statemen"
+        "ts></If></Condition"
+End
+Begin
+    Comment ="_AXL:alBlock><Action Name=\"SetProperty\"><Argument Name=\"ControlName\">cmdShip"
+        "Order</Argument><Argument Name=\"Property\">ForeColor</Argument><Argument Name=\""
+        "Value\">#b3b3b3</Argument></Action><ConditionalBlock><If Collapsed=\"true\"><Con"
+        "dition>[StatusID]=4</C"
+End
+Begin
+    Comment ="_AXL:ondition><Statements><Action Name=\"StopMacro\"/></Statements></If></Condit"
+        "ionalBlock><Action Name=\"SetProperty\"><Argument Name=\"ControlName\">cmdReceiv"
+        "ePayment</Argument><Argument Name=\"Property\">ForeColor</Argument><Argument Nam"
+        "e=\"Value\">#b3b3b3</Ar"
+End
+Begin
+    Comment ="_AXL:gument></Action><ConditionalBlock><If Collapsed=\"true\"><Condition>[Status"
+        "ID]=5</Condition><Statements><Action Name=\"StopMacro\"/></Statements></If></Con"
+        "ditionalBlock><Action Name=\"SetProperty\"><Argument Name=\"ControlName\">cmdClo"
+        "seOrder</Argument><Ar"
+End
+Begin
+    Comment ="_AXL:gument Name=\"Property\">ForeColor</Argument><Argument Name=\"Value\">#b3b3"
+        "b3</Argument></Action></Statements></UserInterfaceMacro>"
+End

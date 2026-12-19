@@ -1,0 +1,87 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryProducts"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Products.ProductCode": {
+        "ColumnOrder": 2,
+        "AggregateType": -1
+      },
+      "Products.ProductDescription": {
+        "ColumnOrder": 4,
+        "ColumnWidth": 2820,
+        "AggregateType": -1
+      },
+      "Products.ProductID": {
+        "ColumnOrder": 1,
+        "AggregateType": -1
+      },
+      "Products.ProductName": {
+        "ColumnOrder": 3,
+        "AggregateType": -1
+      },
+      "Products.UnitPrice": {
+        "ColumnOrder": 5,
+        "AggregateType": -1
+      },
+      "QtySold": {
+        "ColumnOrder": 6,
+        "AggregateType": -1
+      },
+      "SoldThisWeek": {
+        "ColumnWidth": 1830,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 160
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "Products",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 222,
+          "Bottom": 171,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "OrderDetails",
+          "Alias": "",
+          "Left": 289,
+          "Top": 15,
+          "Right": 433,
+          "Bottom": 169,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryDistinctProductsThisWeek",
+          "Alias": "",
+          "Left": 477,
+          "Top": 63,
+          "Right": 675,
+          "Bottom": 149,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

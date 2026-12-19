@@ -1,0 +1,39 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryOrders_MostRecent_Employee"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 16,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 256
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "qryOrders",
+          "Alias": "",
+          "Left": 36,
+          "Top": 31,
+          "Right": 255,
+          "Bottom": 243,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

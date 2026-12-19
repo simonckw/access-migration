@@ -1,0 +1,8 @@
+# Prevent accidental commits of local secrets or editor/OS junk
+.env
+.env.*
+**/.env
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/

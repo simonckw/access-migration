@@ -1,0 +1,283 @@
+﻿Version =196611
+ColumnsShown =0
+Begin
+    Action ="SetValue"
+    Comment ="Open Orders: count the orders that are not in a status of Closed."
+    Argument ="[Forms]![frmMainMenu]![lblOrdersSub].[Caption]"
+    Argument ="\"Open: \" & DCount(\"*\",\"Orders\",\"StatusID<>1\")"
+End
+Begin
+    Action ="SetTempVar"
+    Comment ="Last new order: Get the most recent order date/time using DMax, then calculate t"
+        "he difference between that date and right now."
+    Argument ="Minutes"
+    Argument ="DateDiff(\"n\",DMax(\"OrderDate\",\"Orders\"),Now())"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0_"
+    Argument ="[TempVars]![Minutes]>60*24*30"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="[LocalVars]![__*L0_]"
+End
+Begin
+    Condition ="[LocalVars]![__*L0C_]"
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblAddOrderSub].[Caption]"
+    Argument ="\"Last new: \" & DateDiff(\"m\",DMax(\"OrderDate\",\"Orders\"),Now()) & \" month"
+        "s ago.\""
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0E_"
+    Argument ="(Not [LocalVars]![__*L0_]) And ([TempVars]![Minutes]>60*24)"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0_"
+    Argument ="[LocalVars]![__*L0_] Or [LocalVars]![__*L0E_]"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="[LocalVars]![__*L0E_]"
+End
+Begin
+    Condition ="[LocalVars]![__*L0C_]"
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblAddOrderSub].[Caption]"
+    Argument ="\"Last new: \" & DateDiff(\"d\",DMax(\"OrderDate\",\"Orders\"),Now()) & \" days "
+        "ago.\""
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0E_"
+    Argument ="(Not [LocalVars]![__*L0_]) And ([TempVars]![Minutes]>60)"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0_"
+    Argument ="[LocalVars]![__*L0_] Or [LocalVars]![__*L0E_]"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="[LocalVars]![__*L0E_]"
+End
+Begin
+    Condition ="[LocalVars]![__*L0C_]"
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblAddOrderSub].[Caption]"
+    Argument ="\"Last new: \" & DateDiff(\"h\",DMax(\"OrderDate\",\"Orders\"),Now()) & \" hours"
+        " ago.\""
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="(Not [LocalVars]![__*L0_])"
+End
+Begin
+    Condition ="[LocalVars]![__*L0C_]"
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblAddOrderSub].[Caption]"
+    Argument ="\"Last new: \" & DateDiff(\"n\",DMax(\"OrderDate\",\"Orders\"),Now()) & \" min a"
+        "go.\""
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="False"
+End
+Begin
+    Action ="SetValue"
+    Comment ="Customers with Open Orders: Count the number of Customers with an order that is "
+        "not in a status of Closed"
+    Argument ="[Forms]![frmMainMenu]![lblCustomersSub].[Caption]"
+    Argument ="\"All: \" & DCount(\"*\",\"Customers\") & \", with Open Orders: \" & DCount(\"*\""
+        ",\"qryActiveCustomers\")"
+End
+Begin
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblEmployeesSub].[Caption]"
+    Argument ="\"Count: \" & DCount(\"*\",\"Employees\")"
+End
+Begin
+    Action ="SetTempVar"
+    Argument ="ProductsSoldThisWeek"
+    Argument ="DCount(\"*\",\"qryDistinctProductsThisWeek\")"
+End
+Begin
+    Action ="SetTempVar"
+    Argument ="ProductsCount"
+    Argument ="DCount(\"*\",\"Products\")"
+End
+Begin
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblProductsSub].[Caption]"
+    Argument ="\"Count: \" & [TempVars]![ProductsCount] & \", Sold this week: \" & [TempVars]!["
+        "ProductsSoldThisWeek]"
+End
+Begin
+    Action ="RunCode"
+    Argument ="RequeryMainMenu ()"
+End
+Begin
+    Action ="OnError"
+    Comment ="Set the ControlTipText so Screen Readers can read the label. This is required to"
+        " pass Accessibility. First invocation may raise error 2001 so OnError is in plac"
+        "e to suppress that."
+    Argument ="0"
+End
+Begin
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblOrdersSub].[ControlTipText]"
+    Argument ="[Forms]![frmMainMenu]![lblOrdersSub].[Caption]"
+End
+Begin
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblAddOrderSub].[ControlTipText]"
+    Argument ="[Forms]![frmMainMenu]![lblAddOrderSub].[Caption]"
+End
+Begin
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblCustomersSub].[ControlTipText]"
+    Argument ="[Forms]![frmMainMenu]![lblCustomersSub].[Caption]"
+End
+Begin
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblEmployeesSub].[ControlTipText]"
+    Argument ="[Forms]![frmMainMenu]![lblEmployeesSub].[Caption]"
+End
+Begin
+    Action ="SetValue"
+    Argument ="[Forms]![frmMainMenu]![lblProductsSub].[ControlTipText]"
+    Argument ="[Forms]![frmMainMenu]![lblProductsSub].[Caption]"
+End
+Begin
+    Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+        "nterfaceMacro MinimumClientDesignVersion=\"14.0.0000.0000\" xmlns=\"http://schem"
+        "as.microsoft.com/office/accessservices/2009/11/application\"><Statements><Commen"
+        "t>Open Orders: count the orde"
+End
+Begin
+    Comment ="_AXL:rs that are not in a status of Closed.</Comment><Action Collapsed=\"true\" "
+        "Name=\"SetValue\"><Argument Name=\"Item\">[Forms]![frmMainMenu]![lblOrdersSub].["
+        "Caption]</Argument><Argument Name=\"Expression\">\"Open: \" &amp; DCount(\"*\",\""
+        "Orders\",\"StatusID&lt;&gt;"
+End
+Begin
+    Comment ="_AXL:1\")</Argument></Action><Comment>Last new order: Get the most recent order "
+        "date/time using DMax, then calculate the difference between that date and right "
+        "now.</Comment><StatementGroup Collapsed=\"true\" Description=\"AddOrder\"><State"
+        "ments><Action Name"
+End
+Begin
+    Comment ="_AXL:=\"SetTempVar\"><Argument Name=\"Name\">Minutes</Argument><Argument Name=\""
+        "Expression\">DateDiff(\"n\",DMax(\"OrderDate\",\"Orders\"),Now())</Argument></Ac"
+        "tion><ConditionalBlock><If><Condition>[TempVars]![Minutes]&gt;60*24*30</Conditio"
+        "n><Statements><Action Nam"
+End
+Begin
+    Comment ="_AXL:e=\"SetValue\"><Argument Name=\"Item\">[Forms]![frmMainMenu]![lblAddOrderSu"
+        "b].[Caption]</Argument><Argument Name=\"Expression\">\"Last new: \" &amp; DateDi"
+        "ff(\"m\",DMax(\"OrderDate\",\"Orders\"),Now()) &amp; \" months ago.\"</Argument>"
+        "</Action></Statements></If><E"
+End
+Begin
+    Comment ="_AXL:lseIf><Condition>[TempVars]![Minutes]&gt;60*24</Condition><Statements><Acti"
+        "on Name=\"SetValue\"><Argument Name=\"Item\">[Forms]![frmMainMenu]![lblAddOrderS"
+        "ub].[Caption]</Argument><Argument Name=\"Expression\">\"Last new: \" &amp; DateD"
+        "iff(\"d\",DMax(\"OrderDa"
+End
+Begin
+    Comment ="_AXL:te\",\"Orders\"),Now()) &amp; \" days ago.\"</Argument></Action></Statement"
+        "s></ElseIf><ElseIf><Condition>[TempVars]![Minutes]&gt;60</Condition><Statements>"
+        "<Action Name=\"SetValue\"><Argument Name=\"Item\">[Forms]![frmMainMenu]![lblAddO"
+        "rderSub].[Caption]</Ar"
+End
+Begin
+    Comment ="_AXL:gument><Argument Name=\"Expression\">\"Last new: \" &amp; DateDiff(\"h\",DM"
+        "ax(\"OrderDate\",\"Orders\"),Now()) &amp; \" hours ago.\"</Argument></Action></S"
+        "tatements></ElseIf><Else><Statements><Action Name=\"SetValue\"><Argument Name=\""
+        "Item\">[Forms]![frmMainMenu]!"
+End
+Begin
+    Comment ="_AXL:[lblAddOrderSub].[Caption]</Argument><Argument Name=\"Expression\">\"Last n"
+        "ew: \" &amp; DateDiff(\"n\",DMax(\"OrderDate\",\"Orders\"),Now()) &amp; \" min a"
+        "go.\"</Argument></Action></Statements></Else></ConditionalBlock></Statements></S"
+        "tatementGroup><StatementG"
+End
+Begin
+    Comment ="_AXL:roup Collapsed=\"true\" Description=\"Customers\"><Statements><Comment>Cust"
+        "omers with Open Orders: Count the number of Customers with an order that is not "
+        "in a status of Closed</Comment><Action Name=\"SetValue\"><Argument Name=\"Item\""
+        ">[Forms]![frmMainMenu"
+End
+Begin
+    Comment ="_AXL:]![lblCustomersSub].[Caption]</Argument><Argument Name=\"Expression\">\"All"
+        ": \" &amp; DCount(\"*\",\"Customers\") &amp; \", with Open Orders: \" &amp; DCou"
+        "nt(\"*\",\"qryActiveCustomers\")</Argument></Action></Statements></StatementGrou"
+        "p><StatementGroup Collapsed"
+End
+Begin
+    Comment ="_AXL:=\"true\" Description=\"Employees\"><Statements><Action Name=\"SetValue\"><"
+        "Argument Name=\"Item\">[Forms]![frmMainMenu]![lblEmployeesSub].[Caption]</Argume"
+        "nt><Argument Name=\"Expression\">\"Count: \" &amp; DCount(\"*\",\"Employees\")</"
+        "Argument></Action></Statement"
+End
+Begin
+    Comment ="_AXL:s></StatementGroup><StatementGroup Collapsed=\"true\" Description=\"Product"
+        "s\"><Statements><Action Name=\"SetTempVar\"><Argument Name=\"Name\">ProductsSold"
+        "ThisWeek</Argument><Argument Name=\"Expression\">DCount(\"*\",\"qryDistinctProdu"
+        "ctsThisWeek\")</Argument></"
+End
+Begin
+    Comment ="_AXL:Action><Action Name=\"SetTempVar\"><Argument Name=\"Name\">ProductsCount</A"
+        "rgument><Argument Name=\"Expression\">DCount(\"*\",\"Products\")</Argument></Act"
+        "ion><Action Name=\"SetValue\"><Argument Name=\"Item\">[Forms]![frmMainMenu]![lbl"
+        "ProductsSub].[Caption]</Arg"
+End
+Begin
+    Comment ="_AXL:ument><Argument Name=\"Expression\">\"Count: \" &amp; [TempVars]![ProductsC"
+        "ount] &amp; \", Sold this week: \" &amp; [TempVars]![ProductsSoldThisWeek]</Argu"
+        "ment></Action></Statements></StatementGroup><Action Name=\"RunCode\"><Argument N"
+        "ame=\"FunctionName\">Re"
+End
+Begin
+    Comment ="_AXL:queryMainMenu ()</Argument></Action><Comment>Set the ControlTipText so Scre"
+        "en Readers can read the label. This is required to pass Accessibility. First inv"
+        "ocation may raise error 2001 so OnError is in place to suppress that.</Comment><"
+        "Action Name=\""
+End
+Begin
+    Comment ="_AXL:OnError\"/><Action Collapsed=\"true\" Name=\"SetValue\"><Argument Name=\"It"
+        "em\">[Forms]![frmMainMenu]![lblOrdersSub].[ControlTipText]</Argument><Argument N"
+        "ame=\"Expression\">[Forms]![frmMainMenu]![lblOrdersSub].[Caption]</Argument></Ac"
+        "tion><Action Collapsed"
+End
+Begin
+    Comment ="_AXL:=\"true\" Name=\"SetValue\"><Argument Name=\"Item\">[Forms]![frmMainMenu]!["
+        "lblAddOrderSub].[ControlTipText]</Argument><Argument Name=\"Expression\">[Forms]"
+        "![frmMainMenu]![lblAddOrderSub].[Caption]</Argument></Action><Action Collapsed=\""
+        "true\" Name=\"SetValue\""
+End
+Begin
+    Comment ="_AXL:><Argument Name=\"Item\">[Forms]![frmMainMenu]![lblCustomersSub].[ControlTi"
+        "pText]</Argument><Argument Name=\"Expression\">[Forms]![frmMainMenu]![lblCustome"
+        "rsSub].[Caption]</Argument></Action><Action Collapsed=\"true\" Name=\"SetValue\""
+        "><Argument Name=\"Item"
+End
+Begin
+    Comment ="_AXL:\">[Forms]![frmMainMenu]![lblEmployeesSub].[ControlTipText]</Argument><Argu"
+        "ment Name=\"Expression\">[Forms]![frmMainMenu]![lblEmployeesSub].[Caption]</Argu"
+        "ment></Action><Action Collapsed=\"true\" Name=\"SetValue\"><Argument Name=\"Item"
+        "\">[Forms]![frmMainMen"
+End
+Begin
+    Comment ="_AXL:u]![lblProductsSub].[ControlTipText]</Argument><Argument Name=\"Expression\""
+        ">[Forms]![frmMainMenu]![lblProductsSub].[Caption]</Argument></Action></Statement"
+        "s></UserInterfaceMacro>"
+End

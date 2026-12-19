@@ -1,0 +1,32 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner, record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ form_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% set rec_pk = record.get(pk_attr) %}
+{% if not embedded %}
+{% call page_header(form_meta.label, "Single Form") %}{% endcall %}
+{% endif %}
+<div id="mig-form-action-banner-frm_hidden" class="mig-action-banner"></div>
+{% if banner %}{{ alert_banner(banner[0], banner[1], banner[2]) }}{% endif %}
+{% if errors %}{{ alert_banner("error", "Please fix the highlighted fields", errors.values() | join(" · ")) }}{% endif %}
+<form
+  id="bound-form-frm_hidden"
+  method="post"
+  novalidate
+  data-can-edit="{{ 'true' if can_edit else 'false' }}"
+  action="/apps/general_services/northwind_starter_opencode/forms/frm_hidden{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-post="/apps/general_services/northwind_starter_opencode/forms/frm_hidden{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-target="{% if embedded %}closest .mig-acc-subform{% else %}#mig-workspace{% endif %}"
+>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+  {% if record.get("version") %}<input type="hidden" name="version" value="{{ record.get('version') }}">{% endif %}
+  <div class="mig-canvas-scroll">
+    <div class="mig-acc-form-frame" style="width:484px;">
+      <div class="mig-canvas-section" style="width:484px;height:192px;background-color:#ffffff;">
+    <div class="mig-canvas-item mig-canvas-label" style="left:28px;top:20px;width:420px;height:92px;font-size:13px;font-weight:400;text-align:left;">Purpose of this form is to set a TempVar upon exit (which only happens when closing Access), so that if the MainMenu is still open the user will not be prompted if they want to close the main menu.</div>
+  </div>
+      
+    </div>
+  </div>
+</form>
+{% endblock %}

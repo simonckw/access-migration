@@ -1,0 +1,93 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, empty_state %}
+{% if not is_htmx_partial %}{% block title %}{{ report.title }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% call page_header(report.title, "Generated " ~ report.generated_at_utc ~ " · " ~ report.total_rows ~ " record(s)") %}
+  <a class="mig-btn mig-btn-primary" href="/apps/general_services/northwind_starter_opencode/reports/rpt_sales_by_product/pdf" target="_blank">Download PDF</a>
+  <a class="mig-btn mig-btn-secondary" href="/apps/general_services/northwind_starter_opencode/reports/rpt_sales_by_product/print" target="_blank">Print View</a>
+{% endcall %}
+
+{% if report.total_rows == 0 %}
+  {{ empty_state("No records for report", "Load data via load_access_data.py or add records to preview this report.") }}
+{% elif report.layout_mode == "card" %}
+  <div class="report-card-list">
+    {% for band in report.bands %}
+      {% for r in band.rows %}
+      {% set disp = r.get("__disp", {}) %}
+      <article class="mig-card report-detail-card">
+        {% if report.columns and report.columns[0].is_wide %}
+        {% set c0 = report.columns[0] %}
+        <div class="report-card-header">
+          <span class="report-card-header-label">{{ c0.label }}</span>
+          {% if c0.drilldown and r.get(c0.drilldown.id_attr) is not none %}
+          <strong class="report-card-header-title"><a class="mig-open-link" data-mig-doc-tab-trigger data-tab-key="forms:{{ c0.drilldown.form_slug }}" data-tab-kind="forms" data-tab-force-reload="true" href="/apps/general_services/northwind_starter_opencode/forms/{{ c0.drilldown.form_slug }}/{{ r.get(c0.drilldown.id_attr) }}" hx-get="/apps/general_services/northwind_starter_opencode/forms/{{ c0.drilldown.form_slug }}/{{ r.get(c0.drilldown.id_attr) }}" hx-target="#mig-workspace" hx-push-url="true">{{ disp.get(c0.attr_name, "") }}</a></strong>
+          {% else %}
+          <strong class="report-card-header-title">{{ disp.get(c0.attr_name, "") }}</strong>
+          {% endif %}
+        </div>
+        {% endif %}
+        <div class="report-card-grid">
+          {% for c in report.columns %}
+            {% if not (loop.first and c.is_wide) %}
+            <div class="report-card-field{% if c.is_wide %} report-card-wide{% endif %}">
+              <span class="report-card-label">{{ c.label }}</span>
+              <div class="report-card-val{% if c.is_multiline %} report-card-multiline{% endif %}{% if c.format == 'currency' %} mig-num{% endif %}">{% if c.drilldown and r.get(c.drilldown.id_attr) is not none and disp.get(c.attr_name, "") %}<a class="mig-open-link" data-mig-doc-tab-trigger data-tab-key="forms:{{ c.drilldown.form_slug }}" data-tab-kind="forms" data-tab-force-reload="true" href="/apps/general_services/northwind_starter_opencode/forms/{{ c.drilldown.form_slug }}/{{ r.get(c.drilldown.id_attr) }}" hx-get="/apps/general_services/northwind_starter_opencode/forms/{{ c.drilldown.form_slug }}/{{ r.get(c.drilldown.id_attr) }}" hx-target="#mig-workspace" hx-push-url="true">{{ disp.get(c.attr_name, "") }}</a>{% else %}{{ disp.get(c.attr_name, "") or "—" }}{% endif %}</div>
+            </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="mig-card" style="overflow-x:auto;">
+    <table class="report-table" style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr>
+          {% for c in report.columns %}
+          <th{% if c.py_type == "Decimal" or c.format == "currency" %} class="mig-num"{% endif %}>{{ c.label }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for band in report.bands %}
+          {% if report.is_banded %}
+          <tr class="{% if report.group_prefix_mode %}report-alpha-header{% else %}report-group-header{% endif %}">
+            <td colspan="{{ report.columns | length }}">
+              {% if report.group_prefix_mode %}{{ band.group_key }}{% else %}{{ report.group_by_label }}: {{ band.group_key }} ({{ band.rows | length }}){% endif %}
+            </td>
+          </tr>
+          {% endif %}
+          {% for r in band.rows %}
+          {% set disp = r.get("__disp", {}) %}
+          <tr>
+            {% for c in report.columns %}
+            <td{% if c.py_type == "Decimal" or c.format == "currency" %} class="mig-num"{% endif %}>{% if c.drilldown and r.get(c.drilldown.id_attr) is not none and disp.get(c.attr_name, "") %}<a class="mig-open-link" data-mig-doc-tab-trigger data-tab-key="forms:{{ c.drilldown.form_slug }}" data-tab-kind="forms" data-tab-force-reload="true" href="/apps/general_services/northwind_starter_opencode/forms/{{ c.drilldown.form_slug }}/{{ r.get(c.drilldown.id_attr) }}" hx-get="/apps/general_services/northwind_starter_opencode/forms/{{ c.drilldown.form_slug }}/{{ r.get(c.drilldown.id_attr) }}" hx-target="#mig-workspace" hx-push-url="true">{{ disp.get(c.attr_name, "") }}</a>{% else %}{{ disp.get(c.attr_name, "") }}{% endif %}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+          {% if report.is_banded and band.subtotals %}
+          <tr class="report-subtotal">
+            {% for c in report.columns %}
+            <td{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in band.subtotals %} class="mig-num"{% endif %}>
+              {% if loop.first and c.attr_name not in band.subtotals %}{{ band.subtotal_label }} ({{ band.group_key }}){% elif c.attr_name in band.subtotals %}{{ band.subtotals[c.attr_name] }}{% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endif %}
+        {% endfor %}
+        {% if report.grand_totals %}
+        <tr class="report-grand-total">
+          {% for c in report.columns %}
+          <td{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in report.grand_totals %} class="mig-num"{% endif %}>
+            {% if loop.first and c.attr_name not in report.grand_totals %}{{ report.grand_total_label }}{% elif c.attr_name in report.grand_totals %}{{ report.grand_totals[c.attr_name] }}{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

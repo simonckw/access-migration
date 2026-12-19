@@ -1,0 +1,1172 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    PopUp = NotDefault
+    AutoCenter = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    BorderStyle =3
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    Cycle =1
+    GridX =24
+    GridY =24
+    Width =14940
+    DatasheetFontHeight =11
+    ItemSuffix =241
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    Filter ="[ProductID]=13"
+    RecSrcDt = Begin
+        0xa306d3e095e3e540
+    End
+    RecordSource ="qryProductDetail"
+    Caption ="Product Details"
+    DatasheetFontName ="Calibri"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    NavigationCaption ="Product"
+    OnCurrentEmMacro = Begin
+        Version =196611
+        ColumnsShown =0
+        Begin
+            Action ="SetLocalVar"
+            Argument ="__*L0_"
+            Argument ="[NewRecord]"
+        End
+        Begin
+            Action ="SetLocalVar"
+            Argument ="__*L0C_"
+            Argument ="[LocalVars]![__*L0_]"
+        End
+        Begin
+            Condition ="[LocalVars]![__*L0C_]"
+            Action ="SetProperty"
+            Argument ="cmdDeleteProduct"
+            Argument ="1"
+            Argument ="0"
+        End
+        Begin
+            Condition ="..."
+            Action ="SetProperty"
+            Argument ="cmdAddProduct"
+            Argument ="1"
+            Argument ="0"
+        End
+        Begin
+            Action ="SetLocalVar"
+            Argument ="__*L0C_"
+            Argument ="(Not [LocalVars]![__*L0_])"
+        End
+        Begin
+            Condition ="[LocalVars]![__*L0C_]"
+            Action ="SetProperty"
+            Argument ="cmdDeleteProduct"
+            Argument ="1"
+            Argument ="-1"
+        End
+        Begin
+            Condition ="..."
+            Action ="SetProperty"
+            Argument ="cmdAddProduct"
+            Argument ="1"
+            Argument ="-1"
+        End
+        Begin
+            Action ="SetLocalVar"
+            Argument ="__*L0C_"
+            Argument ="False"
+        End
+        Begin
+            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                "nterfaceMacro Event=\"OnCurrent\" xmlns=\"http://schemas.microsoft.com/office/ac"
+                "cessservices/2009/11/application\"><Statements><ConditionalBlock><If><Condition>"
+                "[NewRecord]</Condition><State"
+        End
+        Begin
+            Comment ="_AXL:ments><Action Name=\"SetProperty\"><Argument Name=\"ControlName\">cmdDelete"
+                "Product</Argument><Argument Name=\"Property\">Visible</Argument><Argument Name=\""
+                "Value\">False</Argument></Action><Action Name=\"SetProperty\"><Argument Name=\"C"
+                "ontrolName\">cmdAddProdu"
+        End
+        Begin
+            Comment ="_AXL:ct</Argument><Argument Name=\"Property\">Visible</Argument><Argument Name=\""
+                "Value\">False</Argument></Action></Statements></If><Else><Statements><Action Nam"
+                "e=\"SetProperty\"><Argument Name=\"ControlName\">cmdDeleteProduct</Argument><Arg"
+                "ument Name=\"Property"
+        End
+        Begin
+            Comment ="_AXL:\">Visible</Argument><Argument Name=\"Value\">true</Argument></Action><Acti"
+                "on Name=\"SetProperty\"><Argument Name=\"ControlName\">cmdAddProduct</Argument><"
+                "Argument Name=\"Property\">Visible</Argument><Argument Name=\"Value\">True</Argu"
+                "ment></Action></Statemen"
+        End
+        Begin
+            Comment ="_AXL:ts></Else></ConditionalBlock></Statements></UserInterfaceMacro>"
+        End
+    End
+    AfterInsertEmMacro = Begin
+        Version =196611
+        ColumnsShown =0
+        Begin
+            Action ="RunMacro"
+            Argument ="macMainMenu_UpdateSubs"
+        End
+        Begin
+            Action ="RunCode"
+            Argument ="RequeryMainMenu()"
+        End
+        Begin
+            Action ="SetProperty"
+            Argument ="cmdDeleteProduct"
+            Argument ="1"
+            Argument ="-1"
+        End
+        Begin
+            Action ="Requery"
+            Argument ="cboFindProduct"
+        End
+        Begin
+            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                "nterfaceMacro Event=\"AfterInsert\" xmlns=\"http://schemas.microsoft.com/office/"
+                "accessservices/2009/11/application\"><Statements><Action Name=\"RunMacro\"><Argu"
+                "ment Name=\"MacroName\">macMainMe"
+        End
+        Begin
+            Comment ="_AXL:nu_UpdateSubs</Argument></Action><Action Name=\"RunCode\"><Argument Name=\""
+                "FunctionName\">RequeryMainMenu()</Argument></Action><Action Name=\"SetProperty\""
+                "><Argument Name=\"ControlName\">cmdDeleteProduct</Argument><Argument Name=\"Prop"
+                "erty\">Visible</Argumen"
+        End
+        Begin
+            Comment ="_AXL:t><Argument Name=\"Value\">true</Argument></Action><Action Name=\"Requery\""
+                "><Argument Name=\"ControlName\">cboFindProduct</Argument></Action></Statements><"
+                "/UserInterfaceMacro>"
+        End
+    End
+    AfterDelConfirmEmMacro = Begin
+        Version =196611
+        ColumnsShown =0
+        Begin
+            Action ="RunMacro"
+            Argument ="macMainMenu_UpdateSubs"
+        End
+        Begin
+            Action ="RunCode"
+            Argument ="RequeryMainMenu()"
+        End
+        Begin
+            Action ="Requery"
+            Argument ="cboFindProduct"
+        End
+        Begin
+            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                "nterfaceMacro Event=\"AfterDelConfirm\" xmlns=\"http://schemas.microsoft.com/off"
+                "ice/accessservices/2009/11/application\"><Statements><Action Name=\"RunMacro\"><"
+                "Argument Name=\"MacroName\">macMa"
+        End
+        Begin
+            Comment ="_AXL:inMenu_UpdateSubs</Argument></Action><Action Name=\"RunCode\"><Argument Nam"
+                "e=\"FunctionName\">RequeryMainMenu()</Argument></Action><Action Name=\"Requery\""
+                "><Argument Name=\"ControlName\">cboFindProduct</Argument></Action></Statements><"
+                "/UserInterfaceMacro>"
+        End
+    End
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    WaitForPostProcessing =255
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Line
+            BorderLineStyle =0
+            BorderThemeColorIndex =0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            SizeMode =3
+            PictureAlignment =2
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            FontSize =11
+            FontWeight =400
+            FontName ="Calibri"
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =2
+            ForeShade =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Subform
+            BorderLineStyle =0
+            BorderThemeColorIndex =1
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            BorderShade =65.0
+            ShowPageHeaderAndPageFooter =1
+        End
+        Begin Attachment
+            BackStyle =0
+            BorderLineStyle =0
+            PictureSizeMode =3
+            Width =4800
+            Height =3840
+            LabelX =-1800
+            AddColon =0
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =1320
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            BackShade =45.0
+            Begin
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    Left =30
+                    Top =900
+                    Width =14910
+                    Height =420
+                    BorderColor =12632256
+                    Name ="boxHeaderControls"
+                    GridlineColor =0
+                    HorizontalAnchor =2
+                    BackThemeColorIndex =4
+                    BorderThemeColorIndex =-1
+                    BorderShade =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                End
+                Begin Image
+                    PictureType =2
+                    Left =120
+                    Top =60
+                    Width =720
+                    Height =720
+                    Name ="imgNorthwindTradersLogo"
+                    ControlTipText ="Northwind Traders Logo"
+                    Picture ="NW2Logo"
+
+                    TabIndex =4
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =930
+                    Top =60
+                    Width =4830
+                    Height =720
+                    FontSize =18
+                    FontWeight =700
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Auto_Header0"
+                    Caption ="Product Details"
+                    FontName ="Calibri Light"
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ThemeFontIndex =0
+                    BorderThemeColorIndex =2
+                    BorderTint =100.0
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =65
+                    Left =10200
+                    Top =960
+                    Width =1680
+                    FontSize =13
+                    FontWeight =700
+                    Name ="cmdAddProduct"
+                    Caption ="&Add Product"
+                    UnicodeAccessKey =65
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="OnError"
+                            Argument ="0"
+                        End
+                        Begin
+                            Action ="GoToRecord"
+                            Argument ="-1"
+                            Argument =""
+                            Argument ="5"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0_"
+                            Argument ="[MacroError]<>0"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="[LocalVars]![__*L0_]"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="MsgBox"
+                            Argument ="=[MacroError].[Description]"
+                            Argument ="-1"
+                            Argument ="0"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="(Not [LocalVars]![__*L0_])"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="SetProperty"
+                            Argument ="cmdDeleteProduct"
+                            Argument ="1"
+                            Argument ="0"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="False"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdAddProduct\" Event=\"OnClick\" xmlns=\"http://schemas.mic"
+                                "rosoft.com/office/accessservices/2009/11/application\"><Statements><Action Name="
+                                "\"OnError\"/><Action Name=\"GoToRe"
+                        End
+                        Begin
+                            Comment ="_AXL:cord\"><Argument Name=\"Record\">New</Argument></Action><ConditionalBlock><"
+                                "If><Condition>[MacroError]&lt;&gt;0</Condition><Statements><Action Name=\"Messag"
+                                "eBox\"><Argument Name=\"Message\">=[MacroError].[Description]</Argument></Action"
+                                "></Statements></If><"
+                        End
+                        Begin
+                            Comment ="_AXL:Else><Statements><Action Name=\"SetProperty\"><Argument Name=\"ControlName\""
+                                ">cmdDeleteProduct</Argument><Argument Name=\"Property\">Visible</Argument><Argum"
+                                "ent Name=\"Value\">False</Argument></Action></Statements></Else></ConditionalBlo"
+                                "ck></Statements></Us"
+                        End
+                        Begin
+                            Comment ="_AXL:erInterfaceMacro>"
+                        End
+                    End
+
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =68
+                    Left =12720
+                    Top =960
+                    Width =1860
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="cmdDeleteProduct"
+                    Caption ="&Delete Product"
+                    UnicodeAccessKey =68
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="OnError"
+                            Argument ="0"
+                        End
+                        Begin
+                            Action ="GoToControl"
+                            Argument ="=[Screen].[PreviousControl].[Name]"
+                        End
+                        Begin
+                            Action ="ClearMacroError"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0_"
+                            Argument ="Not [Form].[NewRecord]"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="[LocalVars]![__*L0_]"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="RunCommand"
+                            Argument ="223"
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="SetLocalVar"
+                            Argument ="__*L1_"
+                            Argument ="[MacroError]<>0"
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="SetLocalVar"
+                            Argument ="__*L1C_"
+                            Argument ="[LocalVars]![__*L0C_] And [LocalVars]![__*L1_]"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L1C_]"
+                            Action ="MsgBox"
+                            Argument ="Cannot delete this Product. It may be included in an order."
+                            Argument ="-1"
+                            Argument ="3"
+                            Argument ="Cannot Delete"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="SetLocalVar"
+                            Argument ="__*L1C_"
+                            Argument ="[LocalVars]![__*L0C_] And (Not [LocalVars]![__*L1_])"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L1C_]"
+                            Action ="RunCommand"
+                            Comment ="If we successfully deleted the record, we now remove any filter so as not to sho"
+                                "w a blank record."
+                            Argument ="144"
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="Requery"
+                            Comment ="Requery the Go To Product combo to reflect deletion of the record."
+                            Argument ="cboFindProduct"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="SetLocalVar"
+                            Argument ="__*L1C_"
+                            Argument ="False"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="False"
+                        End
+                        Begin
+                            Condition ="[Form].[NewRecord] And Not [Form].[Dirty]"
+                            Action ="Beep"
+                        End
+                        Begin
+                            Condition ="[Form].[NewRecord] And [Form].[Dirty]"
+                            Action ="RunCommand"
+                            Argument ="292"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdDeleteProduct\" Event=\"OnClick\" xmlns=\"http://schemas."
+                                "microsoft.com/office/accessservices/2009/11/application\"><Statements><Action Na"
+                                "me=\"OnError\"/><Action Name=\"GoT"
+                        End
+                        Begin
+                            Comment ="_AXL:oControl\"><Argument Name=\"ControlName\">=[Screen].[PreviousControl].[Name"
+                                "]</Argument></Action><Action Name=\"ClearMacroError\"/><ConditionalBlock><If><Co"
+                                "ndition>Not [Form].[NewRecord]</Condition><Statements><Action Name=\"DeleteRecor"
+                                "d\"/><ConditionalBlo"
+                        End
+                        Begin
+                            Comment ="_AXL:ck><If><Condition>[MacroError]&lt;&gt;0</Condition><Statements><Action Name"
+                                "=\"MessageBox\"><Argument Name=\"Message\">Cannot delete this Product. It may be"
+                                " included in an order.</Argument><Argument Name=\"Type\">Warning!</Argument><Arg"
+                                "ument Name=\"Title\">"
+                        End
+                        Begin
+                            Comment ="_AXL:Cannot Delete</Argument></Action></Statements></If><Else><Statements><Comme"
+                                "nt>If we successfully deleted the record, we now remove any filter so as not to "
+                                "show a blank record.\015\012</Comment><Action Name=\"RunMenuCommand\"><Argument "
+                                "Name=\"Command\">Remove"
+                        End
+                        Begin
+                            Comment ="_AXL:FilterSort</Argument></Action><Comment>Requery the Go To Product combo to r"
+                                "eflect deletion of the record.</Comment><Action Name=\"Requery\"><Argument Name="
+                                "\"ControlName\">cboFindProduct</Argument></Action></Statements></Else></Conditio"
+                                "nalBlock></Statem"
+                        End
+                        Begin
+                            Comment ="_AXL:ents></If></ConditionalBlock><ConditionalBlock><If><Condition>[Form].[NewRe"
+                                "cord] And Not [Form].[Dirty]</Condition><Statements><Action Name=\"Beep\"/></Sta"
+                                "tements></If></ConditionalBlock><ConditionalBlock><If><Condition>[Form].[NewReco"
+                                "rd] And [Form]."
+                        End
+                        Begin
+                            Comment ="_AXL:[Dirty]</Condition><Statements><Action Name=\"UndoRecord\"/></Statements></"
+                                "If></ConditionalBlock></Statements></UserInterfaceMacro>"
+                        End
+                    End
+
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin ComboBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    ListWidth =2880
+                    Left =2040
+                    Top =960
+                    Width =2940
+                    Height =315
+                    TabIndex =2
+                    Name ="cboFindProduct"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT qryProductDetail.ProductID, qryProductDetail.ProductName FROM qryProductD"
+                        "etail ORDER BY qryProductDetail.ProductName; "
+                    ColumnWidths ="0;1440"
+                    AfterUpdateEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Condition ="[FilterOn]"
+                            Action ="RunCommand"
+                            Argument ="144"
+                        End
+                        Begin
+                            Action ="GoToControl"
+                            Argument ="cboFindProduct"
+                        End
+                        Begin
+                            Action ="SearchForRecord"
+                            Argument ="-1"
+                            Argument =""
+                            Argument ="2"
+                            Argument ="=\"[ProductID] = \" & [cboFindProduct]"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cboFindProduct\" Event=\"AfterUpdate\" xmlns=\"http://schema"
+                                "s.microsoft.com/office/accessservices/2009/11/application\"><Statements><Conditi"
+                                "onalBlock><If><Condition>[Filte"
+                        End
+                        Begin
+                            Comment ="_AXL:rOn]</Condition><Statements><Action Name=\"RunMenuCommand\"><Argument Name="
+                                "\"Command\">RemoveFilterSort</Argument></Action></Statements></If></ConditionalB"
+                                "lock><Action Name=\"GoToControl\"><Argument Name=\"ControlName\">cboFindProduct<"
+                                "/Argument></Action><A"
+                        End
+                        Begin
+                            Comment ="_AXL:ction Name=\"SearchForRecord\"><Argument Name=\"WhereCondition\">=\"[Produc"
+                                "tID] = \" &amp; [cboFindProduct]</Argument></Action></Statements></UserInterface"
+                                "Macro>"
+                        End
+                    End
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+
+                    Begin
+                        Begin Label
+                            OverlapFlags =215
+                            TextAlign =1
+                            Left =300
+                            Top =960
+                            Width =1605
+                            Height =320
+                            FontSize =13
+                            FontWeight =700
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="cboFindProduct_Label"
+                            Caption ="Go to Product:"
+                            BorderThemeColorIndex =1
+                            BorderTint =100.0
+                            ForeThemeColorIndex =1
+                            ForeTint =60.0
+                        End
+                    End
+                End
+                Begin CommandButton
+                    FontUnderline = NotDefault
+                    OverlapFlags =85
+                    AccessKey =73
+                    PictureType =2
+                    Left =14400
+                    Top =180
+                    Width =360
+                    TabIndex =3
+                    Name ="cmdInfo"
+                    Caption ="&Info"
+                    ControlTipText ="Northwind Traders Form Documentation"
+                    Picture ="Help"
+                    HyperlinkAddress ="https://support.microsoft.com/office/northwind-2-0-starter-edition-products-e439"
+                        "ac0c-5f0f-4d3c-a485-87f842f29daf"
+                    UnicodeAccessKey =73
+                    HorizontalAnchor =1
+                    BackStyle =0
+
+                    ForeThemeColorIndex =10
+                    ForeTint =100.0
+                    Gradient =0
+                    OldBorderStyle =0
+                End
+            End
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =3960
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            BackThemeColorIndex =1
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =3
+                    Left =3420
+                    Top =3120
+                    Width =3120
+                    Height =240
+                    FontSize =9
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblZoomTip"
+                    Caption ="TIP: Use Shift+F2 for Zoom window"
+                    BottomPadding =150
+                    RowStart =3
+                    RowEnd =3
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =2220
+                    Top =300
+                    Width =2160
+                    Height =360
+                    ColumnOrder =0
+                    TabIndex =2
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtProductCode"
+                    ControlSource ="ProductCode"
+                    StatusBarText ="Short unique code for each product"
+                    LeftPadding =90
+                    TopPadding =90
+                    RightPadding =90
+                    BottomPadding =90
+
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =240
+                            Top =300
+                            Width =1920
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label176"
+                            Caption ="Product Code"
+                            LeftPadding =90
+                            TopPadding =90
+                            RightPadding =90
+                            BottomPadding =90
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =2220
+                    Top =780
+                    Width =4320
+                    Height =360
+                    ColumnWidth =2250
+                    ColumnOrder =1
+                    TabIndex =3
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtProductName"
+                    ControlSource ="ProductName"
+                    LeftPadding =90
+                    TopPadding =90
+                    RightPadding =90
+                    BottomPadding =90
+
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =240
+                            Top =780
+                            Width =1920
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label177"
+                            Caption ="Product Name"
+                            LeftPadding =90
+                            TopPadding =90
+                            RightPadding =90
+                            BottomPadding =90
+                            RowStart =1
+                            RowEnd =1
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    EnterKeyBehavior = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =87
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =2220
+                    Top =1260
+                    Width =4320
+                    Height =1860
+                    ColumnWidth =5940
+                    ColumnOrder =2
+                    TabIndex =4
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtProductDescription"
+                    ControlSource ="ProductDescription"
+                    LeftPadding =90
+                    TopPadding =90
+                    RightPadding =90
+                    BottomPadding =90
+                    TextFormat =1
+
+                    RowStart =2
+                    RowEnd =2
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =240
+                            Top =1260
+                            Width =1920
+                            Height =1020
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label178"
+                            Caption ="Product Description"
+                            LeftPadding =90
+                            TopPadding =90
+                            RightPadding =90
+                            BottomPadding =90
+                            RowStart =2
+                            RowEnd =2
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =2220
+                    Top =3480
+                    Width =2160
+                    Height =360
+                    ColumnOrder =3
+                    TabIndex =5
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtUnitPrice"
+                    ControlSource ="UnitPrice"
+                    Format ="$#,##0.00;-$#,##0.00"
+                    LeftPadding =90
+                    TopPadding =90
+                    RightPadding =90
+                    BottomPadding =90
+
+                    RowStart =3
+                    RowEnd =3
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =240
+                            Top =3480
+                            Width =1920
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label179"
+                            Caption ="Unit Price"
+                            LeftPadding =90
+                            TopPadding =90
+                            RightPadding =90
+                            BottomPadding =90
+                            RowStart =3
+                            RowEnd =3
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =7020
+                    Top =300
+                    Width =7800
+                    Height =360
+                    ColumnOrder =4
+                    FontSize =14
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    BorderColor =15921906
+                    Name ="txtOrderLabel"
+                    ControlSource ="=\"Orders for \" & Nz([ProductName],\"this product\")"
+                    LeftPadding =90
+                    RightPadding =90
+
+                    BorderShade =95.0
+                    ForeThemeColorIndex =4
+                    ForeTint =100.0
+                End
+                Begin Subform
+                    OverlapFlags =87
+                    Left =7020
+                    Top =660
+                    Width =7800
+                    Height =3180
+                    TabIndex =1
+                    Name ="ctlProductOrders"
+                    SourceObject ="Form.sfrmProductDetail_OrderList"
+                    LinkChildFields ="ProductID"
+                    LinkMasterFields ="ProductID"
+                    LeftPadding =90
+                    TopPadding =90
+                    RightPadding =90
+                    BottomPadding =90
+
+                    RowStart =1
+                    RowEnd =1
+                End
+            End
+        End
+        Begin FormFooter
+            Height =360
+            BackColor =-2147483612
+            Name ="FormFooter"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            Begin
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =93
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =4380
+                    Top =60
+                    Width =1020
+                    Height =300
+                    ColumnOrder =0
+                    TabIndex =4
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    BackColor =62207
+                    Name ="txtProductID"
+                    ControlSource ="ProductID"
+                    GroupTable =3
+
+                    ColumnStart =4
+                    ColumnEnd =4
+                    LayoutGroup =1
+                    BackThemeColorIndex =-1
+                    GroupTable =3
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =60
+                    Top =60
+                    Width =900
+                    Height =300
+                    BackColor =62207
+                    Name ="AddedBy"
+                    ControlSource ="AddedBy"
+                    GroupTable =3
+
+                    LayoutGroup =1
+                    BackThemeColorIndex =-1
+                    GroupTable =3
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =1020
+                    Top =60
+                    Width =900
+                    Height =300
+                    TabIndex =1
+                    BackColor =62207
+                    Name ="AddedOn"
+                    ControlSource ="AddedOn"
+                    GroupTable =3
+
+                    ColumnStart =1
+                    ColumnEnd =1
+                    LayoutGroup =1
+                    BackThemeColorIndex =-1
+                    GroupTable =3
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =1980
+                    Top =60
+                    Width =1140
+                    Height =300
+                    TabIndex =2
+                    BackColor =62207
+                    Name ="ModifiedBy"
+                    ControlSource ="ModifiedBy"
+                    GroupTable =3
+
+                    ColumnStart =2
+                    ColumnEnd =2
+                    LayoutGroup =1
+                    BackThemeColorIndex =-1
+                    GroupTable =3
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =93
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =3180
+                    Top =60
+                    Width =1140
+                    Height =300
+                    TabIndex =3
+                    BackColor =62207
+                    Name ="ModifiedOn"
+                    ControlSource ="ModifiedOn"
+                    GroupTable =3
+
+                    ColumnStart =3
+                    ColumnEnd =3
+                    LayoutGroup =1
+                    BackThemeColorIndex =-1
+                    GroupTable =3
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =247
+                    TextAlign =3
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =4080
+                    Width =10740
+                    Height =315
+                    FontSize =9
+                    TabIndex =5
+                    LeftMargin =44
+                    TopMargin =22
+                    RightMargin =44
+                    BottomMargin =30
+                    ForeColor =8355711
+                    Name ="txtModified"
+                    ControlSource ="=IIf(Nz([AddedBy],\"\")>\"\",\"Added by \" & [AddedBy],\"\") & IIf(Nz([AddedOn],"
+                        "0)>0,\" on \" & [AddedOn] & \";\",\"\") & IIf(Nz([ModifiedBy],\"\")>\"\",\" Last"
+                        " changed by \" & [ModifiedBy],\"\") & IIf(Nz([ModifiedOn],0)>0,\" on \" & [Modif"
+                        "iedOn],\"\")"
+                    HorizontalAnchor =1
+                    VerticalAnchor =1
+
+                    BorderThemeColorIndex =0
+                    BorderTint =50.0
+                    BorderShade =100.0
+                    ForeTint =50.0
+                End
+            End
+        End
+    End
+End

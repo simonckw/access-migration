@@ -1,0 +1,160 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}
+{% block title %}External Data — Import — {{ app_title }}{% endblock %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner, status_badge %}
+{% block content %}
+{% call page_header("External Data — Import", "Two-step staging preview & atomic commit into existing tables (ASM-05)") %}
+  {% if ext_cfg.is_enabled("saved_imports") %}
+  <a class="mig-btn mig-btn-secondary" href="{{ mount_prefix }}/external-data/saved/imports" hx-get="{{ mount_prefix }}/external-data/saved/imports" hx-target="#mig-workspace" hx-push-url="true">Saved Imports</a>
+  {% endif %}
+{% endcall %}
+
+{% if banner %}
+  {{ alert_banner(banner[0], banner[1], banner[2]) }}
+{% endif %}
+
+{% if preview %}
+<div class="mig-card">
+  <div class="mig-page-header" style="margin-bottom:0.55rem;">
+    <div>
+      <h2 class="mig-page-title" style="font-size:0.98rem;">Step 2: Staging Validation Preview ({{ preview.total_rows }} row(s))</h2>
+      <p class="mig-page-subtitle">No database changes have been written yet. Review matched columns and validation results before committing.</p>
+    </div>
+    <div class="mig-form-toolbar">
+      {{ status_badge("Inserts: " ~ preview.counts["insert"], "success") }}
+      {{ status_badge("Updates: " ~ preview.counts["update"], "info") }}
+      {{ status_badge("Errors: " ~ preview.counts["error"], "danger" if preview.counts["error"] else "neutral") }}
+    </div>
+  </div>
+
+  <p style="font-size:0.82rem;margin-bottom:0.5rem;">
+    <strong>Mapped Columns:</strong>
+    {% for src, dst in preview.column_mapping.items() %}
+      <code>{{ src }} &rarr; {{ dst }}</code>{% if not loop.last %}, {% endif %}
+    {% else %}
+      <span style="color:var(--mig-danger);">No headers matched target table columns.</span>
+    {% endfor %}
+  </p>
+
+  <div style="overflow-x:auto;max-height:320px;border:1px solid var(--mig-border-subtle);border-radius:var(--mig-radius);">
+    <table class="report-table" style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+      <thead>
+        <tr>
+          <th>Row #</th>
+          <th>Action</th>
+          <th>PK</th>
+          <th>Parsed Data</th>
+          <th>Validation Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pr in preview.preview_rows %}
+        <tr>
+          <td>{{ pr.row_num }}</td>
+          <td>{{ status_badge(pr.status | upper, "success" if pr.status == "insert" else ("info" if pr.status == "update" else "danger")) }}</td>
+          <td>{{ pr.pk }}</td>
+          <td><code>{{ pr.data | tojson }}</code></td>
+          <td style="color:var(--mig-danger);">{{ pr.error }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <form method="post" action="{{ mount_prefix }}/external-data/import/commit" hx-post="{{ mount_prefix }}/external-data/import/commit" hx-target="#mig-workspace" class="mig-form-footer">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+    <input type="hidden" name="stage_id" value="{{ preview.stage_id }}">
+    <a class="mig-btn mig-btn-secondary" href="{{ mount_prefix }}/external-data/import?format={{ preview.format }}">Cancel / Re-upload</a>
+    {% if preview.counts["insert"] + preview.counts["update"] > 0 %}
+    <button type="submit" class="mig-btn mig-btn-primary">Commit {{ preview.counts["insert"] + preview.counts["update"] }} Valid Row(s)</button>
+    {% endif %}
+  </form>
+</div>
+{% endif %}
+
+<div class="mig-card">
+  <h2 class="mig-page-title" style="font-size:0.96rem;margin-bottom:0.6rem;">Step 1: Upload &amp; Stage File</h2>
+  <form id="ext-import-form" method="post" enctype="multipart/form-data" action="{{ mount_prefix }}/external-data/import/preview">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+    <div class="mig-form-grid">
+      <div class="mig-field">
+        <label for="ext-imp-format">Import Format<span class="mig-required">*</span></label>
+        <select id="ext-imp-format" name="format" onchange="window.MigShell && window.MigShell.toggleExternalFormatOptions('import', this.value)">
+          {% set fmt_names = {
+            "excel": "Excel Workbook (.xlsx)",
+            "csv": "Text / CSV (.csv / .tsv / .txt)",
+            "xml": "XML Data (.xml)",
+            "html": "HTML Table (.html)"
+          } %}
+          {% for fmt in enabled_formats %}
+          <option value="{{ fmt }}" {% if selected_format == fmt %}selected{% endif %}>{{ fmt_names.get(fmt, fmt | upper) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mig-field">
+        <label for="ext-imp-table">Target Existing Table<span class="mig-required">*</span></label>
+        <select id="ext-imp-table" name="table_slug" required>
+          {% for tbl in import_tables %}
+          <option value="{{ tbl.slug }}" {% if selected_table == tbl.slug %}selected{% endif %}>{{ tbl.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mig-field">
+        <label for="ext-imp-mode">Import Mode<span class="mig-required">*</span></label>
+        <select id="ext-imp-mode" name="mode">
+          <option value="append" {% if selected_mode == "append" %}selected{% endif %}>Append New Rows</option>
+          <option value="upsert" {% if selected_mode == "upsert" %}selected{% endif %}>Upsert (Insert New + Update Matching PK)</option>
+        </select>
+      </div>
+
+      <div class="mig-field">
+        <label for="ext-imp-file">Data File<span class="mig-required">*</span></label>
+        <input id="ext-imp-file" type="file" name="upload_file" required>
+      </div>
+
+      <!-- CSV Options -->
+      <div class="mig-field" data-ext-imp-opt="csv" {% if selected_format != "csv" %}hidden style="display:none;"{% endif %}>
+        <label for="ext-imp-delim">Delimiter</label>
+        <select id="ext-imp-delim" name="delimiter">
+          <option value="," selected>Comma (,)</option>
+          <option value="tab">Tab (\t)</option>
+          <option value=";">Semicolon (;)</option>
+          <option value="|">Pipe (|)</option>
+        </select>
+      </div>
+      <div class="mig-field" data-ext-imp-opt="csv" {% if selected_format != "csv" %}hidden style="display:none;"{% endif %}>
+        <label for="ext-imp-enc">Encoding</label>
+        <select id="ext-imp-enc" name="encoding">
+          <option value="utf-8-sig" selected>UTF-8 / UTF-8 BOM</option>
+          <option value="cp1252">Windows-1252 (ANSI)</option>
+        </select>
+      </div>
+
+      <!-- Excel Sheet Option -->
+      <div class="mig-field" data-ext-imp-opt="excel" {% if selected_format != "excel" %}hidden style="display:none;"{% endif %}>
+        <label for="ext-imp-sheet">Worksheet Name (optional)</label>
+        <input id="ext-imp-sheet" type="text" name="sheet_name" placeholder="Defaults to active worksheet">
+      </div>
+
+      {% if ext_cfg.is_enabled("saved_imports") and ext_cfg.spec_storage_mode != "client_folder" %}
+      <div class="mig-field mig-field-checkbox">
+        <input id="ext-imp-save" type="checkbox" name="save_spec" value="1">
+        <label for="ext-imp-save">Save import steps to local folder</label>
+      </div>
+      <div class="mig-field">
+        <label for="ext-imp-spec-name">Saved Import Name</label>
+        <input id="ext-imp-spec-name" type="text" name="spec_name" value="{{ prefill_spec.get('name', '') }}" placeholder="e.g. Monthly Asset Upload">
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="mig-form-footer">
+      {% if ext_cfg.is_enabled("saved_imports") and ext_cfg.spec_storage_mode != "server_folder" %}
+      <button type="button" class="mig-btn mig-btn-secondary" onclick="window.MigShell && window.MigShell.downloadWizardSpec('import', '{{ app_slug }}')">Save Spec to PC (.json)</button>
+      {% endif %}
+      <button type="submit" class="mig-btn mig-btn-primary">Preview &amp; Validate</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

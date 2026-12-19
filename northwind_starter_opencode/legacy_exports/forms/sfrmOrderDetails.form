@@ -1,0 +1,423 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    DividingLines = NotDefault
+    KeyPreview = NotDefault
+    AllowDesignChanges = NotDefault
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =7620
+    DatasheetFontHeight =11
+    ItemSuffix =125
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0xeb80ea8a53d8e540
+    End
+    RecordSource ="qryOrderDetails"
+    DatasheetFontName ="Calibri"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            SizeMode =3
+            PictureAlignment =2
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =2
+            ForeShade =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =360
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            BackShade =45.0
+            Begin
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    Width =7560
+                    Height =360
+                    BorderColor =12632256
+                    Name ="Box229"
+                    GridlineColor =0
+                    HorizontalAnchor =2
+                    BackThemeColorIndex =4
+                    BorderThemeColorIndex =-1
+                    BorderShade =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                End
+                Begin Label
+                    OverlapFlags =215
+                    Left =60
+                    Width =2340
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label1"
+                    Caption ="Product"
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ForeThemeColorIndex =1
+                End
+                Begin Label
+                    OverlapFlags =223
+                    Left =4260
+                    Width =1020
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label2"
+                    Caption ="Quantity"
+                    ColumnStart =2
+                    ColumnEnd =2
+                    ForeThemeColorIndex =1
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =3
+                    Left =5280
+                    Width =1078
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label3"
+                    Caption ="Unit Price"
+                    ColumnStart =3
+                    ColumnEnd =3
+                    ForeThemeColorIndex =1
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =3
+                    Left =6480
+                    Width =958
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label122"
+                    Caption ="Price"
+                    ColumnStart =3
+                    ColumnEnd =3
+                    ForeThemeColorIndex =1
+                End
+            End
+        End
+        Begin Section
+            Height =360
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMEMode =2
+                    IMESentenceMode =3
+                    Left =5340
+                    Width =1080
+                    Height =360
+                    TabIndex =2
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtUnitPrice"
+                    ControlSource ="UnitPrice"
+                    Format ="$#,##0.00;-$#,##0.00"
+
+                    ColumnStart =3
+                    ColumnEnd =3
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =4200
+                    Width =1080
+                    Height =360
+                    TabIndex =1
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtQuantity"
+                    ControlSource ="Quantity"
+                    BeforeUpdateEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Condition ="[txtQuantity]<=0"
+                            Action ="MsgBox"
+                            Argument ="Negative or zero quantity is allowed, but unusual. Are you sure?"
+                            Argument ="-1"
+                            Argument ="3"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"txtQuantity\" Event=\"BeforeUpdate\" xmlns=\"http://schemas."
+                                "microsoft.com/office/accessservices/2009/11/application\"><Statements><Condition"
+                                "alBlock><If><Condition>[txtQuan"
+                        End
+                        Begin
+                            Comment ="_AXL:tity]&lt;=0</Condition><Statements><Action Name=\"MessageBox\"><Argument Na"
+                                "me=\"Message\">Negative or zero quantity is allowed, but unusual. Are you sure?<"
+                                "/Argument><Argument Name=\"Type\">Warning!</Argument></Action></Statements></If>"
+                                "</ConditionalBlock>"
+                        End
+                        Begin
+                            Comment ="_AXL:</Statements></UserInterfaceMacro>"
+                        End
+                    End
+
+                    ColumnStart =2
+                    ColumnEnd =2
+                    ForeThemeColorIndex =2
+                    ForeTint =100.0
+                    ForeShade =50.0
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =3
+                    Left =60
+                    Width =4080
+                    Height =360
+                    Name ="cboProductID"
+                    ControlSource ="ProductID"
+                    RowSourceType ="Table/Query"
+                    RowSource ="qrycboProducts"
+                    ColumnWidths ="0;1440;0"
+                    StatusBarText ="Double-click to open Product Detail form."
+                    AfterUpdateEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="SetValue"
+                            Comment ="Product dropdown has 3 columns: ProductID, Name, and Price. Here we copy the pri"
+                                "ce (at index 2) to the UnitPrice control. Alternatively we could have used DLook"
+                                "up to look up the price, but that requires another slow database query."
+                            Argument ="[UnitPrice]"
+                            Argument ="[cboProductID].[Column](2)"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cboProductID\" Event=\"AfterUpdate\" xmlns=\"http://schemas."
+                                "microsoft.com/office/accessservices/2009/11/application\"><Statements><Comment>P"
+                                "roduct dropdown has 3 columns: "
+                        End
+                        Begin
+                            Comment ="_AXL:ProductID, Name, and Price. Here we copy the price (at index 2) to the Unit"
+                                "Price control. Alternatively we could have used DLookup to look up the price, bu"
+                                "t that requires another slow database query.</Comment><Action Name=\"SetValue\">"
+                                "<Argument Name="
+                        End
+                        Begin
+                            Comment ="_AXL:\"Item\">[UnitPrice]</Argument><Argument Name=\"Expression\">[cboProductID]"
+                                ".[Column](2)</Argument></Action></Statements></UserInterfaceMacro>"
+                        End
+                    End
+                    OnDblClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="OpenForm"
+                            Argument ="frmProductDetail"
+                            Argument ="0"
+                            Argument =""
+                            Argument ="[cboProductID]=Forms!frmOrderDetails!sfrmOrderDetails.Form!ProductID"
+                            Argument ="-1"
+                            Argument ="3"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cboProductID\" Event=\"OnDblClick\" xmlns=\"http://schemas.m"
+                                "icrosoft.com/office/accessservices/2009/11/application\"><Statements><Action Nam"
+                                "e=\"OpenForm\"><Argument Name=\"Fo"
+                        End
+                        Begin
+                            Comment ="_AXL:rmName\">frmProductDetail</Argument><Argument Name=\"WhereCondition\">[cboP"
+                                "roductID]=Forms!frmOrderDetails!sfrmOrderDetails.Form!ProductID</Argument><Argum"
+                                "ent Name=\"WindowMode\">Dialog</Argument></Action></Statements></UserInterfaceMa"
+                                "cro>"
+                        End
+                    End
+                    AllowValueListEdits =0
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+
+                    ColumnStart =1
+                    ColumnEnd =1
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMEMode =2
+                    IMESentenceMode =3
+                    Left =6480
+                    Width =1080
+                    Height =360
+                    TabIndex =3
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtPrice"
+                    ControlSource ="=[txtQuantity]*[txtUnitPrice]"
+                    Format ="$#,##0.00;-$#,##0.00"
+
+                    ColumnStart =3
+                    ColumnEnd =3
+                End
+            End
+        End
+        Begin FormFooter
+            Height =480
+            BackColor =-2147483612
+            Name ="FormFooter"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMEMode =2
+                    IMESentenceMode =3
+                    Left =6480
+                    Top =60
+                    Width =1080
+                    Height =360
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtTotalPrice"
+                    ControlSource ="=Sum([Quantity]*[UnitPrice])"
+                    Format ="$#,##0.00;-$#,##0.00"
+
+                    ColumnStart =3
+                    ColumnEnd =3
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =5280
+                            Top =60
+                            Width =1123
+                            Height =389
+                            FontSize =12
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =4210752
+                            Name ="Label124"
+                            Caption ="Total Price"
+                            ColumnStart =3
+                            ColumnEnd =3
+                            ForeTint =75.0
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "sfrmOrderDetails.cls"

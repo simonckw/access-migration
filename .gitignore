@@ -1,0 +1,37 @@
+# Mandatory secret & credential protection (CI Gate #1 / GOV-003)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Never commit raw MS Access database binaries (bundled .accda factory add-ins are allowed)
+*.accdb
+*.mdb
+*.accde
+*.mde
+*.mdw
+*.ldb
+*.laccdb
+
+# Staging CSV data exports (never commit raw business table data to Git)
+**/data_csv/*.csv
+**/data_csv/*.json
+
+# Local msaccess-vcs-addin export logs (contain workstation-specific paths)
+**/legacy_exports/logs/*.log
+
+# Local dev databases, Python environments, and build/test caches
+dev_local.db
+*.sqlite
+*.sqlite3
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/dist/
+**/build/
+**/*.egg-info/
+.DS_Store

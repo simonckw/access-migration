@@ -1,0 +1,21 @@
+﻿CREATE TABLE [Employees] (
+  [EmployeeID] AUTOINCREMENT CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [FirstName] VARCHAR (20),
+  [LastName] VARCHAR (30),
+  [FullNameFNLN] VARCHAR (243),
+  [FullNameLNFN] VARCHAR (243),
+  [EmailAddress] VARCHAR (255),
+  [JobTitle] VARCHAR (50),
+  [PrimaryPhone] VARCHAR (20),
+  [SecondaryPhone] VARCHAR (20),
+  [Title] VARCHAR (20),
+  [Notes] LONGTEXT,
+  [Attachments] VARCHAR,
+  [WindowsUserName] VARCHAR (50) CONSTRAINT [WindowsUserName] UNIQUE,
+  [AddedBy] VARCHAR (255),
+  [AddedOn] DATETIME,
+  [ModifiedBy] VARCHAR (255),
+  [ModifiedOn] DATETIME,
+   CONSTRAINT ,
+   CONSTRAINT 
+)

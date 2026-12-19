@@ -1,0 +1,18 @@
+﻿{
+  "Info": {
+    "Class": "clsDbRelation",
+    "Description": "Database relationship"
+  },
+  "Items": {
+    "Name": "New_New_CustomersOrders",
+    "Attributes": 0,
+    "Table": "Customers",
+    "ForeignTable": "Orders",
+    "Fields": [
+      {
+        "Name": "CustomerID",
+        "ForeignName": "CustomerID"
+      }
+    ]
+  }
+}

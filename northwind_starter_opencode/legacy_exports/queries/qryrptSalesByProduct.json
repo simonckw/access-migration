@@ -1,0 +1,79 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryrptSalesByProduct"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "MonthYear": {
+        "ColumnOrder": 5,
+        "AggregateType": -1
+      },
+      "MonthYearSort": {
+        "ColumnOrder": 6,
+        "AggregateType": -1
+      },
+      "OrderTotal": {
+        "ColumnOrder": 3,
+        "AggregateType": -1
+      },
+      "Products.ProductName": {
+        "ColumnOrder": 2,
+        "AggregateType": -1
+      },
+      "QuarterYear": {
+        "ColumnOrder": 1,
+        "ColumnWidth": 1770,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1460,
+        "bottom": 1489
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1435,
+        "bottom": 500
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "Orders",
+          "Alias": "",
+          "Left": 569,
+          "Top": 119,
+          "Right": 785,
+          "Bottom": 335,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Products",
+          "Alias": "",
+          "Left": 1183,
+          "Top": 180,
+          "Right": 1399,
+          "Bottom": 396,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "OrderDetails",
+          "Alias": "",
+          "Left": 857,
+          "Top": 18,
+          "Right": 1073,
+          "Bottom": 331,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

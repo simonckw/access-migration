@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "access-mig-northwind_starter_opencode"
+version = "0.1.0"
+description = "Reimplemented MS Access database module: northwind_starter_opencode (general_services)"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "pydantic>=2.0",
+  "sqlalchemy>=2.0",
+  "oracledb",
+  "jinja2",
+  "openpyxl",
+  "boto3",
+  "weasyprint>=70.0",
+  "python-multipart",
+  "alembic>=1.13",
+  "pypdf",
+  "celery",
+  "typst>=0.15",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = false
+
+[[tool.mypy.overrides]]
+module = ["weasyprint", "weasyprint.*", "openpyxl", "openpyxl.*", "celery", "celery.*", "kombu", "kombu.*", "boto3", "botocore", "typst"]
+ignore_missing_imports = true

@@ -1,0 +1,207 @@
+/* ==========================================================================
+ * MS Access Migration Factory — Standardized Print Report Stylesheet (SPEC-05 / SPEC-07)
+ * Consumed by WeasyPrint 70.x HTML/CSS @page templates.
+ * ========================================================================== */
+
+@page {
+  size: letter portrait;
+  margin: 16mm 14mm 18mm 14mm;
+
+  @top-left {
+    content: string(report-title);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+
+  @top-right {
+    content: string(report-generated);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+
+  @bottom-left {
+    content: "Internal Use Only";
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    color: #64748b;
+  }
+
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+}
+
+@page landscape {
+  size: letter landscape;
+}
+
+body {
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: #0f172a;
+  margin: 0;
+}
+
+.report-header {
+  border-bottom: 1.5pt solid #1d4ed8;
+  padding-bottom: 6pt;
+  margin-bottom: 10pt;
+}
+
+.report-title {
+  string-set: report-title content();
+  margin: 0;
+  font-size: 14pt;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.report-meta {
+  string-set: report-generated content();
+  margin: 2pt 0 0;
+  font-size: 8.5pt;
+  color: #475569;
+}
+
+table.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.8pt;
+}
+
+table.report-table thead {
+  display: table-header-group;
+}
+
+table.report-table tr {
+  break-inside: avoid;
+}
+
+table.report-table th {
+  background: #f1f5f9;
+  border-top: 1pt solid #94a3b8;
+  border-bottom: 1pt solid #94a3b8;
+  padding: 4pt 5pt;
+  text-align: left;
+  font-weight: 700;
+}
+
+table.report-table td {
+  border-bottom: 0.5pt solid #e2e8f0;
+  padding: 3.5pt 5pt;
+  vertical-align: top;
+}
+
+.report-group-header td {
+  background: #eff6ff;
+  font-weight: 700;
+  color: #1e3a8a;
+  border-top: 0.75pt solid #bfdbfe;
+  padding-top: 5pt;
+}
+
+.report-subtotal td {
+  background: #f8fafc;
+  font-weight: 600;
+  border-top: 0.75pt solid #94a3b8;
+}
+
+.report-grand-total td {
+  background: #eff6ff;
+  font-weight: 700;
+  border-top: 1.5pt solid #0f172a;
+  border-bottom: 1.5pt solid #0f172a;
+}
+
+.mig-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-break {
+  break-before: page;
+}
+
+body.report-landscape {
+  page: landscape;
+}
+
+.report-alpha-header td {
+  background: #e0e7ff;
+  font-size: 11pt;
+  font-weight: 800;
+  color: #1e3a8a;
+  border-top: 1pt solid #94a3b8;
+  padding: 5pt 6pt;
+}
+
+.report-detail-card {
+  border: 0.75pt solid #cbd5e1;
+  border-radius: 3pt;
+  margin-bottom: 10pt;
+  padding: 8pt 10pt;
+  break-inside: avoid;
+}
+
+.report-card-header {
+  border-bottom: 1pt solid #1d4ed8;
+  padding-bottom: 4pt;
+  margin-bottom: 6pt;
+  display: flex;
+  align-items: baseline;
+  gap: 6pt;
+}
+
+.report-card-header-label {
+  font-size: 8pt;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.report-card-header-title {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.report-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6pt 14pt;
+}
+
+.report-card-field {
+  width: 47%;
+  box-sizing: border-box;
+}
+
+.report-card-wide {
+  width: 100%;
+  border-top: 0.5pt solid #e2e8f0;
+  padding-top: 4pt;
+}
+
+.report-card-label {
+  display: block;
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 1pt;
+}
+
+.report-card-val {
+  font-size: 9pt;
+  color: #0f172a;
+}
+
+.report-card-multiline {
+  white-space: pre-wrap;
+}

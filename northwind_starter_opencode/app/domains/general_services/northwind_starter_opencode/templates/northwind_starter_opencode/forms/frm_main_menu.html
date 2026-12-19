@@ -1,0 +1,61 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner, record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ form_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% set rec_pk = record.get(pk_attr) %}
+{% if not embedded %}<span class="mig-page-title" hidden>{{ form_meta.label }}</span>{% endif %}
+<div id="mig-form-action-banner-frm_main_menu" class="mig-action-banner"></div>
+{% if banner %}{{ alert_banner(banner[0], banner[1], banner[2]) }}{% endif %}
+{% if errors %}{{ alert_banner("error", "Please fix the highlighted fields", errors.values() | join(" · ")) }}{% endif %}
+<form
+  id="bound-form-frm_main_menu"
+  method="post"
+  novalidate
+  data-can-edit="{{ 'true' if can_edit else 'false' }}"
+  action="/apps/general_services/northwind_starter_opencode/forms/frm_main_menu{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-post="/apps/general_services/northwind_starter_opencode/forms/frm_main_menu{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-target="{% if embedded %}closest .mig-acc-subform{% else %}#mig-workspace{% endif %}"
+>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+  {% if record.get("version") %}<input type="hidden" name="version" value="{{ record.get('version') }}">{% endif %}
+  <div class="mig-canvas-scroll">
+    <div class="mig-acc-form-frame" style="width:1056px;">
+      <div class="mig-canvas-section mig-canvas-section-header" style="width:1056px;height:40px;background-color:#737373;">
+    <a class="mig-acc-btn mig-acc-btn-link mig-canvas-item" style="left:1015px;top:4px;width:64px;height:24px;color:#0563c1;font-size:13px;font-weight:400;text-decoration:underline;" title="Northwind Traders Form Documentation" href="https://support.microsoft.com/office/northwind-2-0-starter-edition-680fb3f0-48c5-4fa7-a789-a2f9b941015f" target="_blank" rel="noopener noreferrer">Info</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:928px;top:8px;width:64px;height:24px;background-color:#454142;color:#ffffff;font-size:17px;font-weight:700;" title="Exit the Application" data-mig-doc-tab-trigger data-tab-key="forms:frm_login" data-tab-kind="forms" href="/apps/general_services/northwind_starter_opencode/forms/frm_login" hx-get="/apps/general_services/northwind_starter_opencode/forms/frm_login" hx-target="#mig-workspace" hx-push-url="true">Exit</a>
+  </div>
+    <div class="mig-canvas-section" style="width:1056px;height:600px;background-color:#ffffff;">
+    <div class="mig-acc-shape" style="left:8px;top:40px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:96px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:152px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:208px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:284px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:340px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:396px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:536px;width:212px;height:56px;background-color:#ffd800;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:480px;width:212px;height:56px;background-color:#ffd800;"></div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:32px;top:72px;width:180px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">Open: {{ form_extra.orders_open }}</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:32px;top:128px;width:180px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">{{ form_extra.last_new }}</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:32px;top:184px;width:180px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">All: {{ form_extra.customers_all }}, with Open Orders: {{ form_extra.customers_open }}</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:32px;top:316px;width:180px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">Count: {{ form_extra.employees_count }}</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:32px;top:372px;width:181px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">Count: {{ form_extra.products_count }}, Sold this week: {{ form_extra.sold_this_week }}</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:32px;top:428px;width:181px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">Internet orders. Settings.</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:8px;top:12px;width:212px;height:29px;font-size:19px;font-weight:400;color:#4472c4;text-align:center;">Main Navigation</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:32px;top:568px;width:168px;height:20px;font-size:13px;font-weight:400;color:#595959;text-align:left;">What&#x27;s in the Starter Edition</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:32px;top:512px;width:168px;height:20px;font-size:13px;font-weight:400;color:#595959;text-align:left;">See what&#x27;s possible</div>
+    <div id="subform-host-frm_main_menu" class="mig-acc-subform" style="left:236px;top:8px;width:808px;height:584px;" hx-get="/apps/general_services/northwind_starter_opencode/forms/sfrm_main_menu_order_list?embedded=1" hx-target="this" hx-trigger="load" hx-swap="innerHTML"></div>
+    <button type="button" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:48px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-subform-switch data-target-form="sfrm_main_menu_order_list" hx-get="/apps/general_services/northwind_starter_opencode/forms/sfrm_main_menu_order_list?embedded=1" hx-target="#subform-host-frm_main_menu" hx-swap="innerHTML">Orders</button>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:104px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-doc-tab-trigger data-tab-key="forms:frm_order_details" data-tab-kind="forms" href="/apps/general_services/northwind_starter_opencode/forms/frm_order_details" hx-get="/apps/general_services/northwind_starter_opencode/forms/frm_order_details" hx-target="#mig-workspace" hx-push-url="true">Add Order</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:160px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-doc-tab-trigger data-tab-key="forms:frm_customer_list" data-tab-kind="forms" href="/apps/general_services/northwind_starter_opencode/forms/frm_customer_list" hx-get="/apps/general_services/northwind_starter_opencode/forms/frm_customer_list" hx-target="#mig-workspace" hx-push-url="true">Customers</a>
+    <button type="button" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:216px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-subform-switch data-target-form="sfrm_main_menu_reports" hx-get="/apps/general_services/northwind_starter_opencode/forms/sfrm_main_menu_reports?embedded=1" hx-target="#subform-host-frm_main_menu" hx-swap="innerHTML">Reports</button>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:292px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-doc-tab-trigger data-tab-key="forms:frm_employee_detail" data-tab-kind="forms" href="/apps/general_services/northwind_starter_opencode/forms/frm_employee_detail" hx-get="/apps/general_services/northwind_starter_opencode/forms/frm_employee_detail" hx-target="#mig-workspace" hx-push-url="true">Employees</a>
+    <button type="button" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:348px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-subform-switch data-target-form="sfrm_main_menu_product_list" hx-get="/apps/general_services/northwind_starter_opencode/forms/sfrm_main_menu_product_list?embedded=1" hx-target="#subform-host-frm_main_menu" hx-swap="innerHTML">Products</button>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:400px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-doc-tab-trigger data-tab-key="forms:frm_admin" data-tab-kind="forms" href="/apps/general_services/northwind_starter_opencode/forms/frm_admin" hx-get="/apps/general_services/northwind_starter_opencode/forms/frm_admin" hx-target="#mig-workspace" hx-push-url="true">Admin</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:484px;width:188px;height:24px;background-color:#ffd800;color:#595959;font-size:17px;font-weight:700;" data-mig-doc-tab-trigger data-tab-key="forms:frm_northwind_features" data-tab-kind="forms" href="/apps/general_services/northwind_starter_opencode/forms/frm_northwind_features" hx-get="/apps/general_services/northwind_starter_opencode/forms/frm_northwind_features" hx-target="#mig-workspace" hx-push-url="true">Northwind Features</a>
+    <button type="button" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:540px;width:188px;height:24px;background-color:#ffd800;color:#595959;font-size:17px;font-weight:700;" data-mig-subform-switch data-target-form="sfrm_main_menu_learn" hx-get="/apps/general_services/northwind_starter_opencode/forms/sfrm_main_menu_learn?embedded=1" hx-target="#subform-host-frm_main_menu" hx-swap="innerHTML">Learn</button>
+  </div>
+      
+    </div>
+  </div>
+</form>
+{% endblock %}

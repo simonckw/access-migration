@@ -1,0 +1,53 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import alert_banner, record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ query_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+<span class="mig-page-title" hidden>{{ query_meta.label }}</span>
+{% if review_note %}
+  {{ alert_banner("info", "Stage 4a Review Note", review_note) }}
+  <div class="mig-card">
+    <strong>Transpiled SQL Preview</strong>
+    <pre style="margin-top:0.5rem;overflow-x:auto;font-size:0.8rem;">{{ query_meta.transpiled_sql }}</pre>
+  </div>
+{% else %}
+  <div class="mig-acc-form-frame is-full-width mig-grid-access-nav">
+    <div id="grid-query-qry_orders_most_recent_modified_on" class="tabulator"></div>
+    {{ record_navigation_bar(
+      mode="grid",
+      caption="Record",
+      nav_id="nav-query-qry_orders_most_recent_modified_on",
+      can_add=False,
+      grid_selector="#grid-query-qry_orders_most_recent_modified_on",
+    ) }}
+  </div>
+  <script>
+  (function () {
+    const cols = {{ columns | tojson }}.map(function (c) {
+      const label = String(c).replace(/_/g, " ").replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
+      const minW = Math.max(95, Math.min(260, label.length * 8 + 38));
+      return {title: label, field: c, minWidth: minW, headerFilter: "input", headerTooltip: true, formatter: "migRichText"};
+    });
+    const rowsData = [
+      {% for r in rows %}
+      { {% for c in columns %}{{ c | tojson }}: {{ (r.get(c) if r.get(c) is not none else "") | string | tojson }}{% if not loop.last %}, {% endif %}{% endfor %} }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ];
+    const gridOpts = {
+      data: rowsData,
+      layout: "fitDataFill",
+      resizableColumns: true,
+      headerTooltip: true,
+      height: "calc(100vh - 235px)",
+      placeholder: "No rows returned.",
+      columns: cols,
+    };
+    const grid = (window.MigShell && window.MigShell.mountTabulator)
+      ? window.MigShell.mountTabulator("#grid-query-qry_orders_most_recent_modified_on", gridOpts)
+      : new Tabulator("#grid-query-qry_orders_most_recent_modified_on", gridOpts);
+    if (window.MigShell && window.MigShell.attachGridRecordNav) {
+      window.MigShell.attachGridRecordNav(grid, "#nav-query-qry_orders_most_recent_modified_on", {apiUrl: "", pageSize: 100});
+    }
+  })();
+  </script>
+{% endif %}
+{% endblock %}

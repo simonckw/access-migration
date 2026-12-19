@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_title | default("Migrated Application") }}{% endblock %}</title>
+  {% set static_prefix = ui_shell_static_prefix | default("/static/ui-shell") %}
+  <link rel="stylesheet" href="{{ pico_css_url | default('https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css') }}">
+  <link rel="stylesheet" href="{{ tabulator_css_url | default('https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/css/tabulator_simple.min.css') }}">
+  <link rel="stylesheet" href="{{ static_prefix }}/factory-theme.css?v=20261218g">
+  <script src="{{ htmx_js_url | default('https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js') }}"></script>
+  <script src="{{ tabulator_js_url | default('https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/js/tabulator.min.js') }}"></script>
+  <script src="{{ static_prefix }}/factory-shell.js?v=20261218i"></script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  {% set rel_url = relationships_url | default((mount_prefix ~ "/relationships") if mount_prefix else "") %}
+  <div class="mig-chrome-header" data-mig-chrome-header>
+    <header class="mig-topbar">
+      <div class="mig-topbar-left">
+        <button type="button" class="mig-sidebar-toggle" onclick="window.MigShell.toggleSidebar()" title="Toggle Navigation Pane" aria-label="Toggle Navigation Pane">&#9776;</button>
+        <a class="mig-brand" href="{{ app_home_url | default('#') }}">{{ app_title | default("Application") }}</a>
+        {% if portal_nav_url %}
+        <nav class="mig-portal-nav" hx-get="{{ portal_nav_url }}" hx-trigger="load" hx-swap="innerHTML"></nav>
+        {% endif %}
+        <span class="mig-qat-sep" aria-hidden="true"></span>
+        <div class="mig-qat" role="toolbar" aria-label="Quick Access Toolbar">
+          <button type="button" class="mig-qat-btn" title="Save (Ctrl+S)" aria-label="Save" onmousedown="event.preventDefault()" onclick="window.MigShell.ribbonSaveRecord()">&#128190;</button>
+          <button type="button" class="mig-qat-btn" title="Refresh (F5)" aria-label="Refresh" onclick="window.MigShell.ribbonRefresh()">&#8635;</button>
+          <select
+            class="mig-qat-zoom"
+            data-mig-zoom-select
+            aria-label="Workspace Zoom"
+            title="Workspace Zoom"
+            onchange="window.MigShell.setWorkspaceZoom(this.value)"
+          >
+            <option value="75">75%</option>
+            <option value="90">90%</option>
+            <option value="100" selected>100%</option>
+            <option value="110">110%</option>
+            <option value="125">125%</option>
+            <option value="150">150%</option>
+          </select>
+        </div>
+      </div>
+      <div class="mig-topbar-right">
+        {% block topbar_extra %}{% endblock %}
+        {% if current_user %}
+        <span class="mig-user-pill">{{ current_user.username | default(current_user) }}{% if current_user.role %} &middot; {{ current_user.role }}{% endif %}</span>
+        {% endif %}
+      </div>
+    </header>
+
+    <section class="mig-ribbon" data-mig-ribbon aria-label="Application Ribbon">
+      <div class="mig-ribbon-tabs" role="tablist">
+        <button
+          type="button"
+          class="mig-ribbon-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-ribbon-tab="home"
+          onclick="window.MigShell.switchRibbonTab('home')"
+        >Home</button>
+        {% if external_data_menu %}
+        <button
+          type="button"
+          class="mig-ribbon-tab"
+          role="tab"
+          aria-selected="false"
+          data-ribbon-tab="external_data"
+          data-mig-ext-menu
+          onclick="window.MigShell.switchRibbonTab('external_data')"
+        >External Data</button>
+        {% endif %}
+        <button
+          type="button"
+          class="mig-ribbon-tab"
+          role="tab"
+          aria-selected="false"
+          data-ribbon-tab="database_tools"
+          onclick="window.MigShell.switchRibbonTab('database_tools')"
+        >Database Tools</button>
+        <div class="mig-ribbon-tabs-spacer"></div>
+        <button
+          type="button"
+          class="mig-ribbon-collapse-btn"
+          data-mig-ribbon-collapse
+          title="Collapse or expand Ribbon (Ctrl+F1)"
+          aria-label="Collapse or expand Ribbon"
+          onclick="window.MigShell.toggleRibbonCollapse()"
+        >&#9652;</button>
+      </div>
+
+      <div class="mig-ribbon-body" data-mig-ribbon-body>
+        {# ---- Tab 1: Home ---- #}
+        <div class="mig-ribbon-panel" role="tabpanel" data-ribbon-panel="home">
+          <div class="mig-ribbon-group">
+            <div class="mig-ribbon-group-controls">
+              <button type="button" class="mig-ribbon-btn" title="Sort Ascending on focused column" onclick="window.MigShell.ribbonSort('asc')">A&darr;</button>
+              <button type="button" class="mig-ribbon-btn" title="Sort Descending on focused column" onclick="window.MigShell.ribbonSort('desc')">Z&uarr;</button>
+              <button type="button" class="mig-ribbon-btn" title="Remove Sort" onclick="window.MigShell.ribbonRemoveSort()">Clear Sort</button>
+              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu>
+                <summary class="mig-ribbon-btn">Selection &#9662;</summary>
+                <div class="mig-ribbon-dropdown-panel" role="menu">
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('=')">Equals</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('!=')">Does Not Equal</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('like')">Contains</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('not_like')">Does Not Contain</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('starts')">Begins With</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('ends')">Ends With</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('>')">Greater Than</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('<')">Less Than</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('is_null')">Is Blank</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('not_null')">Is Not Blank</button>
+                </div>
+              </details>
+              <button type="button" class="mig-ribbon-btn" title="Toggle active filter on/off" onclick="window.MigShell.ribbonToggleFilter()">&#9906; Toggle</button>
+              <button type="button" class="mig-ribbon-btn" title="Clear all filters" onclick="window.MigShell.ribbonClearFilters()">Clear</button>
+            </div>
+            <div class="mig-ribbon-group-label">Sort &amp; Filter</div>
+          </div>
+
+          <div class="mig-ribbon-group">
+            <div class="mig-ribbon-group-controls">
+              <button type="button" class="mig-ribbon-btn" title="Refresh active view (F5)" onclick="window.MigShell.ribbonRefresh()">&#8635; Refresh</button>
+              <button type="button" class="mig-ribbon-btn" title="New record" onclick="window.MigShell.ribbonNewRecord()">+ New</button>
+              <button type="button" class="mig-ribbon-btn" title="Save active record (Ctrl+S)" onmousedown="event.preventDefault()" onclick="window.MigShell.ribbonSaveRecord()">Save</button>
+              <button type="button" class="mig-ribbon-btn" title="Delete selected record" onclick="window.MigShell.ribbonDeleteRecord()">Delete</button>
+              <button type="button" class="mig-ribbon-btn" title="Bulk update selected records" onclick="window.MigShell.openBulkUpdateModal()">Bulk Update</button>
+              <button type="button" id="mig-ribbon-fields-btn" class="mig-ribbon-btn" title="Hide or unhide datasheet fields" data-mig-col-chooser-trigger onclick="window.MigShell.ribbonHideShowFields(this)">Hide / Unhide</button>
+              <button type="button" class="mig-ribbon-btn" title="Freeze or unfreeze focused column" onclick="window.MigShell.ribbonToggleFreezeField()">Freeze</button>
+            </div>
+            <div class="mig-ribbon-group-label">Records</div>
+          </div>
+
+          <div class="mig-ribbon-group">
+            <div class="mig-ribbon-group-controls">
+              <button type="button" class="mig-ribbon-btn" title="Find text in active object (Ctrl+F)" onclick="window.MigShell.openFindReplaceDialog('find')">&#128269; Find</button>
+              <button type="button" class="mig-ribbon-btn" title="Find and Replace (Ctrl+H)" onclick="window.MigShell.openFindReplaceDialog('replace')">Replace</button>
+              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu>
+                <summary class="mig-ribbon-btn">Go To &#9662;</summary>
+                <div class="mig-ribbon-dropdown-panel" role="menu">
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('first')">First Record</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('prev')">Previous Record</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('next')">Next Record</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('last')">Last Record</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('new')">New Record</button>
+                </div>
+              </details>
+              <button type="button" class="mig-ribbon-btn" title="Select all visible rows" onclick="window.MigShell.ribbonSelectAll()">Select All</button>
+            </div>
+            <div class="mig-ribbon-group-label">Find</div>
+          </div>
+        </div>
+
+        {# ---- Tab 2: External Data (Unified from build_external_data_menu) ---- #}
+        {% if external_data_menu %}
+        <div class="mig-ribbon-panel" role="tabpanel" data-ribbon-panel="external_data" hidden style="display:none;">
+          {% for section in external_data_menu %}
+          <div class="mig-ribbon-group">
+            <div class="mig-ribbon-group-controls">
+              {% for item in section["items"] %}
+              <a
+                class="mig-ribbon-btn"
+                data-mig-doc-tab-trigger
+                data-tab-kind="external_data"
+                data-tab-label="{{ item.label }}"
+                href="{{ item.url }}"
+                hx-get="{{ item.url }}"
+                hx-target="#mig-workspace"
+                hx-push-url="true"
+              >{{ item.label }}</a>
+              {% endfor %}
+            </div>
+            <div class="mig-ribbon-group-label">{{ section.title }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {# ---- Tab 3: Database Tools ---- #}
+        <div class="mig-ribbon-panel" role="tabpanel" data-ribbon-panel="database_tools" hidden style="display:none;">
+          <div class="mig-ribbon-group">
+            <div class="mig-ribbon-group-controls">
+              {% if rel_url %}
+              <a
+                class="mig-ribbon-btn"
+                data-mig-doc-tab-trigger
+                data-tab-key="relationships:schema"
+                data-tab-label="Relationships"
+                data-tab-kind="relationships"
+                href="{{ rel_url }}"
+                hx-get="{{ rel_url }}"
+                hx-target="#mig-workspace"
+                hx-push-url="true"
+              >&#128279; Relationships</a>
+              {% else %}
+              <button type="button" class="mig-ribbon-btn" disabled>&#128279; Relationships</button>
+              {% endif %}
+            </div>
+            <div class="mig-ribbon-group-label">Relationships</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mig-shell">
+    <aside class="mig-sidebar" data-mig-sidebar aria-label="Database Objects Navigation">
+      {% set nav_cat_list = (nav_categories.categories if nav_categories and nav_categories.categories else []) %}
+      {% set nav_cat_default = (nav_categories.default_category if nav_categories and nav_categories.default_category else 'object_type') %}
+      {% if nav_cat_list | length > 1 %}
+      <div class="mig-nav-cat-bar" data-mig-nav-cat-bar>
+        <select
+          class="mig-nav-cat-select"
+          aria-label="Navigation Pane Category"
+          title="Switch MS Access Navigation Pane Category"
+          data-mig-nav-category-select
+          data-default-category="{{ nav_cat_default }}"
+          onchange="window.MigShell && window.MigShell.switchNavCategory(this.value)"
+        >
+          {% for cat in nav_cat_list %}
+          <option value="{{ cat.id }}"{% if cat.id == nav_cat_default %} selected{% endif %}>{{ cat.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endif %}
+      <div class="mig-nav-search-wrap">
+        <input
+          type="text"
+          class="mig-nav-search-input"
+          autocomplete="off"
+          placeholder="Search objects..."
+          aria-label="Search database objects"
+          data-mig-nav-search
+          oninput="window.MigShell.filterNavigationPane(this)"
+        >
+        <button
+          type="button"
+          class="mig-nav-search-clear"
+          data-mig-nav-clear
+          hidden
+          onclick="window.MigShell.clearNavigationSearch(this)"
+          aria-label="Clear search"
+        >&times;</button>
+      </div>
+
+      <div class="mig-nav-groups">
+        {% if nav_cat_list %}
+          {% set kind_letters = {"tables": "T", "queries": "Q", "forms": "F", "reports": "R", "macros": "M"} %}
+          {% for cat in nav_cat_list %}
+          <div
+            class="mig-nav-cat-panel"
+            data-mig-nav-cat-panel="{{ cat.id }}"
+            {% if cat.id != nav_cat_default %}hidden style="display:none;"{% endif %}
+          >
+            {% for grp in cat.groups %}
+            <details class="mig-nav-group" data-mig-nav-group="{{ grp.key }}" open>
+              <summary>
+                <span>{{ grp.label }}</span>
+                <span class="mig-nav-count" data-mig-nav-count>{{ grp["items"] | length }}</span>
+              </summary>
+              <ul class="mig-nav-list">
+                {% for item in grp["items"] %}
+                <li class="mig-nav-item" data-mig-nav-item data-mig-label="{{ item.label }}">
+                  <a
+                    class="mig-nav-link{% if active_nav_slug == item.slug %} is-active{% endif %}"
+                    data-mig-nav-link
+                    data-mig-doc-tab-trigger
+                    data-tab-key="{{ item.tab_group }}:{{ item.slug }}"
+                    data-tab-label="{{ item.label }}"
+                    data-tab-kind="{{ item.tab_group }}"
+                    href="{{ item.url }}"
+                    hx-get="{{ item.url }}"
+                    hx-target="#mig-workspace"
+                    hx-push-url="true"
+                  >{% if cat.is_custom %}<span class="mig-nav-kind-badge" data-kind="{{ item.tab_group }}" aria-hidden="true">{{ kind_letters.get(item.tab_group, "O") }}</span>{% endif %}<span class="mig-nav-link-text">{{ item.label }}</span></a>
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        {% else %}
+          {% set group_defs = [
+            ("tables", "Tables"),
+            ("queries", "Queries"),
+            ("forms", "Forms"),
+            ("reports", "Reports"),
+            ("macros", "Macros")
+          ] %}
+          {% for group_key, group_label in group_defs %}
+            {% set items = (nav_groups or {}).get(group_key, []) %}
+            {% if items %}
+            <details class="mig-nav-group" data-mig-nav-group="{{ group_key }}" open>
+              <summary>
+                <span>{{ group_label }}</span>
+                <span class="mig-nav-count" data-mig-nav-count>{{ items | length }}</span>
+              </summary>
+              <ul class="mig-nav-list">
+                {% for item in items %}
+                <li class="mig-nav-item" data-mig-nav-item data-mig-label="{{ item.label }}">
+                  <a
+                    class="mig-nav-link{% if active_nav_slug == item.slug %} is-active{% endif %}"
+                    data-mig-nav-link
+                    data-mig-doc-tab-trigger
+                    data-tab-key="{{ group_key }}:{{ item.slug }}"
+                    data-tab-label="{{ item.label }}"
+                    data-tab-kind="{{ group_key }}"
+                    href="{{ item.url }}"
+                    hx-get="{{ item.url }}"
+                    hx-target="#mig-workspace"
+                    hx-push-url="true"
+                  >{{ item.label }}</a>
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        <div class="mig-nav-empty" data-mig-nav-empty hidden>No matching objects.</div>
+      </div>
+    </aside>
+
+    {% set doc_tabs_on = show_document_tabs | default(true) %}
+    <div
+      class="mig-workspace-col"
+      data-mig-doc-workspace
+      data-mig-doc-tabs-enabled="{{ 'true' if doc_tabs_on else 'false' }}"
+      data-mig-mount-prefix="{{ mount_prefix | default('') }}"
+    >
+      {% if doc_tabs_on %}
+      <div class="mig-doc-tabbar" data-mig-doc-tabbar role="tablist" aria-label="Open Database Objects">
+        <div class="mig-doc-tabs-list" data-mig-doc-tabs-list></div>
+        <div class="mig-doc-tabbar-actions">
+          <button
+            type="button"
+            class="mig-doc-tabbar-btn"
+            data-mig-close-other-tabs
+            title="Close all other open tabs"
+            onclick="window.MigShell && window.MigShell.closeOtherDocTabs()"
+            hidden
+          >&times; Others</button>
+        </div>
+      </div>
+      {% endif %}
+      <div class="mig-doc-panes" data-mig-doc-panes>
+        <main id="mig-workspace" class="mig-workspace mig-doc-pane is-active" data-mig-doc-pane>
+          {% block content %}{% endblock %}
+        </main>
+        <div class="mig-doc-empty" data-mig-doc-empty hidden>
+          <div class="mig-card mig-doc-empty-card">
+            <h2 class="mig-page-title">No open database objects</h2>
+            <p class="mig-page-subtitle">Select any table, query, form, report, or macro from the Navigation Pane on the left to open it in a tab.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-container"></div>
+  <div id="toast-region" aria-live="polite"></div>
+
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

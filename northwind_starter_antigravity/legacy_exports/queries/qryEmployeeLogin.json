@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryEmployeeLogin"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 413
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Employees",
+          "Alias": "",
+          "Left": 72,
+          "Top": 18,
+          "Right": 502,
+          "Bottom": 507,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

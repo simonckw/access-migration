@@ -1,0 +1,99 @@
+{% set kind_title = "Saved Imports" if kind == "imports" else "Saved Exports" %}
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}
+{% block title %}External Data — {{ kind_title }} — {{ app_title }}{% endblock %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner, empty_state %}
+{% block content %}
+{% call page_header("External Data — " ~ kind_title, "Stored in local folders (zero database tables) · Mode: " ~ ext_cfg.spec_storage_mode) %}
+  {% if kind == "imports" %}
+  <a class="mig-btn mig-btn-primary" href="{{ mount_prefix }}/external-data/import" hx-get="{{ mount_prefix }}/external-data/import" hx-target="#mig-workspace" hx-push-url="true">New Import</a>
+  {% else %}
+  <a class="mig-btn mig-btn-primary" href="{{ mount_prefix }}/external-data/export" hx-get="{{ mount_prefix }}/external-data/export" hx-target="#mig-workspace" hx-push-url="true">New Export</a>
+  {% endif %}
+{% endcall %}
+
+{% if banner %}
+  {{ alert_banner(banner[0], banner[1], banner[2]) }}
+{% endif %}
+
+{% if ext_cfg.spec_storage_mode != "client_folder" %}
+<div class="mig-card">
+  <div class="mig-page-header" style="margin-bottom:0.5rem;">
+    <div>
+      <h2 class="mig-page-title" style="font-size:0.96rem;">Host Local Folder Specifications</h2>
+      <p class="mig-page-subtitle">Folder: <code>{{ spec_dir_display }}</code></p>
+    </div>
+  </div>
+
+  {% if specs %}
+  <div style="overflow-x:auto;">
+    <table class="report-table" style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Object</th>
+          <th>Format</th>
+          <th>Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sp in specs %}
+        <tr>
+          <td><strong>{{ sp.name }}</strong>{% if sp.description %}<div class="mig-page-subtitle">{{ sp.description }}</div>{% endif %}</td>
+          <td>{{ sp.object_type }}: <code>{{ sp.object_slug }}</code></td>
+          <td><span class="mig-badge">{{ sp.format | upper }}</span></td>
+          <td>{{ sp.updated_at_utc | default("") }}</td>
+          <td>
+            <div class="mig-form-toolbar">
+              {% if kind == "exports" %}
+              <form method="post" action="{{ mount_prefix }}/external-data/saved/exports/{{ sp.slug }}/run" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+                <button type="submit" class="mig-btn mig-btn-primary">Run Export</button>
+              </form>
+              <a class="mig-btn mig-btn-secondary" href="{{ mount_prefix }}/external-data/export?spec={{ sp.slug }}">Open in Wizard</a>
+              {% else %}
+              <a class="mig-btn mig-btn-primary" href="{{ mount_prefix }}/external-data/import?spec={{ sp.slug }}">Run in Wizard</a>
+              {% endif %}
+              <a class="mig-btn mig-btn-secondary" href="{{ mount_prefix }}/external-data/saved/{{ kind }}/{{ sp.slug }}/download">Download .json</a>
+              {% if can_manage %}
+              <form method="post" action="{{ mount_prefix }}/external-data/saved/{{ kind }}/{{ sp.slug }}/delete" hx-post="{{ mount_prefix }}/external-data/saved/{{ kind }}/{{ sp.slug }}/delete" hx-target="#mig-workspace" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+                <button type="submit" class="mig-btn mig-btn-danger" onclick="return window.confirm('Delete saved spec from local folder?')">Delete</button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    {{ empty_state("No saved specifications yet", "Save steps from the wizard or create/upload a .json specification below.") }}
+  {% endif %}
+</div>
+{% endif %}
+
+{% if ext_cfg.spec_storage_mode != "server_folder" %}
+<div class="mig-card">
+  <div class="mig-page-header" style="margin-bottom:0.5rem;">
+    <div>
+      <h2 class="mig-page-title" style="font-size:0.96rem;">Your Local PC Folder (Browser File System Access / .json Sync)</h2>
+      <p class="mig-page-subtitle">Connect a local folder on your PC (Edge/Chrome) to list, load, and save <code>.{{ "import" if kind == "imports" else "export" }}.json</code> files directly, or upload a spec file.</p>
+    </div>
+    <div class="mig-form-toolbar">
+      <button type="button" class="mig-btn mig-btn-secondary" onclick="window.MigShell && window.MigShell.pickLocalSpecFolder('{{ kind }}', '{{ mount_prefix }}')">Connect PC Folder</button>
+    </div>
+  </div>
+  <div id="mig-pc-folder-specs" class="mig-page-subtitle">Click <strong>Connect PC Folder</strong> to browse specs stored directly on your computer.</div>
+
+  {% if can_manage %}
+  <form method="post" enctype="multipart/form-data" action="{{ mount_prefix }}/external-data/saved/{{ kind }}/upload" style="margin-top:0.75rem;display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+    <input type="file" name="spec_file" accept=".json" required style="width:auto;margin:0;">
+    <button type="submit" class="mig-btn mig-btn-secondary">Upload .json Spec to Local Folder</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

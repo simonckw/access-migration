@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryActiveCustomers"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 885
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "Orders",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 309,
+          "Bottom": 306,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

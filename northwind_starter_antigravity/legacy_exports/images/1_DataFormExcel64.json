@@ -1,0 +1,12 @@
+﻿{
+  "Info": {
+    "Class": "clsDbSharedImage",
+    "Description": "Shared Image Gallery Item"
+  },
+  "Items": {
+    "Name": "1_DataFormExcel64",
+    "FileName": "Resource.png",
+    "Extension": "png",
+    "ContentHash": "6137d1c"
+  }
+}

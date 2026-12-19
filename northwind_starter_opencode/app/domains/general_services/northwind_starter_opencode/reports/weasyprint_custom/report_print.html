@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ report.title }} — {{ app_title }}</title>
+  <link rel="stylesheet" href="/static/ui-shell/factory-print.css">
+  {% set ps = report.page_setup or {} %}
+  <style>
+    @page {
+      size: {{ ps.get("paper_size", "Letter") }} {{ ps.get("orientation", report.page_orientation or "portrait") }};
+      margin: {{ ps.get("top_in", 0.25) }}in {{ ps.get("right_in", 0.25) }}in {{ ps.get("bottom_in", 0.25) }}in {{ ps.get("left_in", 0.25) }}in;
+    }
+    .invoice-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10pt; }
+    .invoice-brand { font-size: 9pt; line-height: 1.35; color: #0f172a; }
+    .invoice-brand strong { font-size: 13pt; color: #1d4ed8; }
+    .invoice-right { text-align: right; }
+    .invoice-right .report-title { font-size: 18pt; margin-top: 4pt; }
+    .invoice-parties { display: flex; gap: 28pt; margin: 8pt 0 10pt; font-size: 9pt; }
+    .invoice-parties > div { min-width: 42%; }
+    .party-label { font-weight: 700; margin-bottom: 2pt; }
+    .invoice-table { margin-top: 4pt; }
+    .invoice-total { display: flex; justify-content: flex-end; gap: 18pt; margin-top: 8pt; padding-top: 5pt; border-top: 1.5pt solid #0f172a; font-size: 11pt; font-weight: 700; }
+    .report-subtotal td { font-style: italic; }
+    .report-grand-total td { font-weight: 700; }
+  </style>
+</head>
+<body{% if report.page_orientation == "landscape" %} class="report-landscape"{% endif %}>
+  {% if report.slug == "rpt_invoice" %}
+  {% set inv = report.custom or {} %}
+  <div class="invoice-header">
+    <div class="invoice-brand">
+      <strong>Northwind Traders</strong><br>
+      One Portals Way<br>
+      Twin Points WA, 12345
+    </div>
+    <div class="invoice-right">
+      <div>{{ inv.get("invoice_date", "") }}</div>
+      <h1 class="report-title">Invoice # {{ inv.get("invoice_number", "") }}</h1>
+      <div>Sales Person {{ inv.get("sales_person", "") }}</div>
+    </div>
+  </div>
+  <div class="invoice-parties">
+    <div>
+      <div class="party-label">Ship To</div>
+      <div>{{ inv.get("ship_to", {}).get("name", "") }}</div>
+      <div>{{ inv.get("ship_to", {}).get("address", "") }}</div>
+      <div>{{ inv.get("ship_to", {}).get("line2", "") }}</div>
+    </div>
+    <div>
+      <div class="party-label">Bill To</div>
+      <div>{{ inv.get("bill_to", {}).get("name", "") }}</div>
+      <div>{{ inv.get("bill_to", {}).get("address", "") }}</div>
+      <div>{{ inv.get("bill_to", {}).get("line2", "") }}</div>
+    </div>
+  </div>
+  <table class="report-table invoice-table">
+    <thead>
+      <tr>
+        {% for c in report.columns %}
+        <th{% if c.format == "currency" %} class="mig-num"{% endif %}>{{ c.label }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for band in report.bands %}
+        {% for r in band.rows %}
+        {% set disp = r.get("__disp", {}) %}
+        <tr>
+          {% for c in report.columns %}
+          <td{% if c.format == "currency" %} class="mig-num"{% endif %}>{{ disp.get(c.attr_name, "") }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="invoice-total">
+    <span>{{ report.grand_total_label }}</span>
+    <span>{{ report.grand_totals.get("extended_price", "") }}</span>
+  </div>
+  {% else %}
+  <div class="report-header">
+    <h1 class="report-title">{{ report.title }}</h1>
+    <p class="report-meta">{{ app_title }} &middot; Generated {{ report.generated_at_utc }} &middot; {{ report.total_rows }} record(s){% if report.date_filter %} &middot; {{ report.date_filter.label }}{% endif %}</p>
+  </div>
+  <table class="report-table">
+    <thead>
+      <tr>
+        {% for c in report.columns %}
+        <th{% if c.format == "currency" %} class="mig-num"{% endif %}>{{ c.label }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for band in report.bands %}
+        {% if report.is_banded %}
+        <tr class="report-group-header">
+          <td colspan="{{ report.columns | length }}">{{ report.group_by_label }}: {{ band.group_key }}</td>
+        </tr>
+        {% endif %}
+        {% for r in band.rows %}
+        {% set disp = r.get("__disp", {}) %}
+        <tr>
+          {% for c in report.columns %}
+          <td{% if c.format == "currency" %} class="mig-num"{% endif %}>{{ disp.get(c.attr_name, "") }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+        {% if report.is_banded and band.subtotals %}
+        <tr class="report-subtotal">
+          {% for c in report.columns %}
+          <td{% if c.format == "currency" or c.attr_name in band.subtotals %} class="mig-num"{% endif %}>
+            {% if loop.first and c.attr_name not in band.subtotals %}{{ band.subtotal_label }}{% elif c.attr_name in band.subtotals %}{{ band.subtotals[c.attr_name] }}{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endif %}
+      {% endfor %}
+      {% if report.grand_totals %}
+      <tr class="report-grand-total">
+        {% for c in report.columns %}
+        <td{% if c.format == "currency" or c.attr_name in report.grand_totals %} class="mig-num"{% endif %}>
+          {% if loop.first and c.attr_name not in report.grand_totals %}{{ report.grand_total_label }}{% elif c.attr_name in report.grand_totals %}{{ report.grand_totals[c.attr_name] }}{% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+  {% endif %}
+</body>
+</html>

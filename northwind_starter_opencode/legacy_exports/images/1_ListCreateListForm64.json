@@ -1,0 +1,12 @@
+﻿{
+  "Info": {
+    "Class": "clsDbSharedImage",
+    "Description": "Shared Image Gallery Item"
+  },
+  "Items": {
+    "Name": "1_ListCreateListForm64",
+    "FileName": "Resource.png",
+    "Extension": "png",
+    "ContentHash": "e5178d2"
+  }
+}

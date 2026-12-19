@@ -1,0 +1,53 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner, record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ form_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% set rec_pk = record.get(pk_attr) %}
+{% if not embedded %}
+{% call page_header(form_meta.label, "Single Form") %}{% endcall %}
+{% endif %}
+<div id="mig-form-action-banner-sfrm_main_menu_reports" class="mig-action-banner"></div>
+{% if banner %}{{ alert_banner(banner[0], banner[1], banner[2]) }}{% endif %}
+{% if errors %}{{ alert_banner("error", "Please fix the highlighted fields", errors.values() | join(" · ")) }}{% endif %}
+<form
+  id="bound-form-sfrm_main_menu_reports"
+  method="post"
+  novalidate
+  data-can-edit="{{ 'true' if can_edit else 'false' }}"
+  action="/apps/general_services/northwind_starter_antigravity/forms/sfrm_main_menu_reports{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-post="/apps/general_services/northwind_starter_antigravity/forms/sfrm_main_menu_reports{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-target="{% if embedded %}closest .mig-acc-subform{% else %}#mig-workspace{% endif %}"
+>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+  {% if record.get("version") %}<input type="hidden" name="version" value="{{ record.get('version') }}">{% endif %}
+  <div class="mig-canvas-scroll">
+    <div class="mig-acc-form-frame" style="width:576px;">
+      <div class="mig-canvas-section" style="width:576px;height:380px;background-color:#ffffff;">
+    <div class="mig-acc-shape" style="left:16px;top:292px;width:240px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:16px;top:64px;width:240px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:16px;top:120px;width:240px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:16px;top:176px;width:240px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:16px;top:236px;width:240px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:304px;top:64px;width:218px;height:144px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:0px;top:0px;width:576px;height:58px;background-color:#737373;"></div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:308px;top:24px;width:224px;height:28px;font-size:19px;font-weight:400;color:#ffffff;text-align:left;">Enter Criteria</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:20px;top:24px;width:224px;height:28px;font-size:19px;font-weight:400;color:#ffffff;text-align:left;">Select Report</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:312px;top:68px;width:200px;height:24px;font-size:13px;font-weight:400;color:#f2f2f2;text-align:left;">Selected Report:</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:312px;top:92px;width:200px;height:23px;font-size:13px;font-weight:400;color:#f2f2f2;text-align:left;">[report title]</div>
+    <label class="mig-acc-field-label" for="field-txt_start_date" style="left:320px;top:140px;width:92px;height:24px;font-size:12px;font-weight:400;color:#f2f2f2;justify-content:flex-end;">Start Date</label>
+    <input id="field-txt_start_date" type="text" name="txt_start_date" class="mig-canvas-item mig-canvas-input{% if errors.get("txt_start_date") %} mig-acc-input-invalid{% endif %}" style="left:416px;top:140px;width:86px;height:24px;font-size:13px !important;" title="{{ errors.get("txt_start_date", "") }}" value="{{ record.get("txt_start_date", "") if record.get("txt_start_date") is not none else "" }}">
+    <label class="mig-acc-field-label" for="field-txt_end_date" style="left:320px;top:168px;width:92px;height:24px;font-size:12px;font-weight:400;color:#f2f2f2;justify-content:flex-end;">End Date</label>
+    <input id="field-txt_end_date" type="text" name="txt_end_date" class="mig-canvas-item mig-canvas-input{% if errors.get("txt_end_date") %} mig-acc-input-invalid{% endif %}" style="left:416px;top:168px;width:86px;height:24px;font-size:13px !important;" title="{{ errors.get("txt_end_date", "") }}" value="{{ record.get("txt_end_date", "") if record.get("txt_end_date") is not none else "" }}">
+    <a class="mig-acc-btn mig-acc-btn-link mig-canvas-item" style="left:536px;top:8px;width:64px;height:28px;color:#0563c1;font-size:13px;font-weight:400;text-decoration:underline;" title="Northwind Traders Form Documentation" href="https://support.microsoft.com/office/northwind-2-0-starter-edition-680fb3f0-48c5-4fa7-a789-a2f9b941015f" target="_blank" rel="noopener noreferrer">Info</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:28px;top:74px;width:224px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" href="/apps/general_services/northwind_starter_antigravity/reports/rpt_sales_by_employee/print" target="_blank">Monthly Orders per Employee</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:28px;top:130px;width:224px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" href="/apps/general_services/northwind_starter_antigravity/reports/rpt_sales_by_product/print" target="_blank">Monthly Orders per Product</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:28px;top:184px;width:224px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" href="/apps/general_services/northwind_starter_antigravity/reports/rpt_sales_by_product_quarterly/print" target="_blank">Quarterly Orders per Product</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:28px;top:244px;width:224px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" href="/apps/general_services/northwind_starter_antigravity/reports/rpt_employee_email_list/print" target="_blank">Employee Email List</a>
+    <a class="mig-acc-btn mig-acc-btn-transparent mig-canvas-item" style="left:424px;top:260px;min-width:96px;width:auto;height:28px;color:#1f2937;font-size:13px;font-weight:400;" href="/apps/general_services/northwind_starter_antigravity/reports/rpt_sales_by_employee/print" target="_blank">Preview</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:28px;top:296px;width:224px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" href="/apps/general_services/northwind_starter_antigravity/reports/rpt_employee_phone_list/print" target="_blank">Employee Phone List</a>
+  </div>
+      
+    </div>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+﻿SELECT
+  Employees.EmployeeID,
+  Employees.FirstName,
+  Employees.LastName,
+  Employees.EmailAddress,
+  Employees.JobTitle,
+  Employees.WindowsUserName,
+  Employees.FullNameLNFN,
+  Employees.FullNameFNLN
+FROM
+  Employees;

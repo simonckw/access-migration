@@ -1,0 +1,45 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner, record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ form_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% set rec_pk = record.get(pk_attr) %}
+{% if not embedded %}
+{% call page_header(form_meta.label, "Single Form") %}{% endcall %}
+{% endif %}
+<div id="mig-form-action-banner-frm_admin" class="mig-action-banner"></div>
+{% if banner %}{{ alert_banner(banner[0], banner[1], banner[2]) }}{% endif %}
+{% if errors %}{{ alert_banner("error", "Please fix the highlighted fields", errors.values() | join(" · ")) }}{% endif %}
+<form
+  id="bound-form-frm_admin"
+  method="post"
+  novalidate
+  data-can-edit="{{ 'true' if can_edit else 'false' }}"
+  action="/apps/general_services/northwind_starter_antigravity/forms/frm_admin{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-post="/apps/general_services/northwind_starter_antigravity/forms/frm_admin{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-target="{% if embedded %}closest .mig-acc-subform{% else %}#mig-workspace{% endif %}"
+>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+  {% if record.get("version") %}<input type="hidden" name="version" value="{{ record.get('version') }}">{% endif %}
+  <div class="mig-canvas-scroll">
+    <div class="mig-acc-form-frame" style="width:1076px;">
+      <div class="mig-canvas-section" style="width:1076px;height:600px;background-color:#ffffff;">
+    <div class="mig-acc-shape" style="left:8px;top:12px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:68px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:124px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:180px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-acc-shape" style="left:8px;top:244px;width:212px;height:56px;background-color:#4472c4;"></div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:24px;top:44px;width:188px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">{{ form_extra.get('lbl_system_settings_sub', 'Count: 0') }}</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:24px;top:100px;width:188px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">{{ form_extra.get('lbl_internet_orders_sub', 'Last 30 days: 0') }}</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:24px;top:156px;width:189px;height:20px;font-size:13px;font-weight:400;color:#ffffff;text-align:left;">{{ form_extra.get('lbl_reset_dates_sub', '') }}</div>
+    <div id="subform-host-frm_admin" class="mig-acc-subform" style="left:240px;top:12px;width:812px;height:576px;" hx-get="/apps/general_services/northwind_starter_antigravity/forms/sfrm_admin_system_settings?embedded=1" hx-target="this" hx-trigger="load" hx-swap="innerHTML"></div>
+    <button type="button" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:20px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-subform-switch data-target-form="sfrm_admin_system_settings" hx-get="/apps/general_services/northwind_starter_antigravity/forms/sfrm_admin_system_settings?embedded=1" hx-target="#subform-host-frm_admin" hx-swap="innerHTML">System Settings</button>
+    <button type="button" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:76px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-subform-switch data-target-form="sfrm_admin_internet_orders" hx-get="/apps/general_services/northwind_starter_antigravity/forms/sfrm_admin_internet_orders?embedded=1" hx-target="#subform-host-frm_admin" hx-swap="innerHTML">Internet Orders</button>
+    <button type="button" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:132px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-subform-switch data-target-form="sfrm_admin_reset_dates" hx-get="/apps/general_services/northwind_starter_antigravity/forms/sfrm_admin_reset_dates?embedded=1" hx-target="#subform-host-frm_admin" hx-swap="innerHTML">Reset Dates</button>
+    <button type="button" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:188px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-subform-switch data-target-form="sfrm_admin_delete_test_data" hx-get="/apps/general_services/northwind_starter_antigravity/forms/sfrm_admin_delete_test_data?embedded=1" hx-target="#subform-host-frm_admin" hx-swap="innerHTML">Delete Test Data</button>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:24px;top:252px;width:188px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" data-mig-doc-tab-trigger data-tab-key="forms:frm_about" data-tab-kind="forms" href="/apps/general_services/northwind_starter_antigravity/forms/frm_about" hx-get="/apps/general_services/northwind_starter_antigravity/forms/frm_about" hx-target="#mig-workspace" hx-push-url="true">About Northwind</a>
+  </div>
+      
+    </div>
+  </div>
+</form>
+{% endblock %}

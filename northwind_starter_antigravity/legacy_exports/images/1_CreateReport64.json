@@ -1,0 +1,12 @@
+﻿{
+  "Info": {
+    "Class": "clsDbSharedImage",
+    "Description": "Shared Image Gallery Item"
+  },
+  "Items": {
+    "Name": "1_CreateReport64",
+    "FileName": "Resource.png",
+    "Extension": "png",
+    "ContentHash": "447eb36"
+  }
+}

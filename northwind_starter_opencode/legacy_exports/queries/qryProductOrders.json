@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryProductOrders"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "ExtendedPrice": {
+        "ColumnWidth": 1815,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 252
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Orders",
+          "Alias": "",
+          "Left": 526,
+          "Top": 94,
+          "Right": 670,
+          "Bottom": 238,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Products",
+          "Alias": "",
+          "Left": 131,
+          "Top": 57,
+          "Right": 275,
+          "Bottom": 201,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "OrderDetails",
+          "Alias": "",
+          "Left": 324,
+          "Top": 40,
+          "Right": 468,
+          "Bottom": 198,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

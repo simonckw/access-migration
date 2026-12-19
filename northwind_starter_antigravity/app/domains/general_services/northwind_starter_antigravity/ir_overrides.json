@@ -1,0 +1,246 @@
+{
+  "display_name": "Northwind Traders Starter Edition 2.5",
+  "exclude_columns": [
+    "Employees.Attachments"
+  ],
+  "startup_form": "frm_main_menu",
+  "startup_preference": {
+    "form_slug": "frm_welcome",
+    "table_slug": "system_settings",
+    "pk_value": 5,
+    "value_attr": "setting_value",
+    "checkbox_attr": "show_welcome",
+    "true_value": "-1",
+    "false_value": "0"
+  },
+  "forms": {
+    "frm_main_menu": {
+      "dynamic_labels": {
+        "lblOrdersSub": "{{ form_extra.get('lbl_orders_sub', 'Open: 0') }}",
+        "lblAddOrderSub": "{{ form_extra.get('lbl_add_order_sub', '') }}",
+        "lblCustomersSub": "{{ form_extra.get('lbl_customers_sub', '') }}",
+        "lblEmployeesSub": "{{ form_extra.get('lbl_employees_sub', '') }}",
+        "lblProductsSub": "{{ form_extra.get('lbl_products_sub', '') }}"
+      }
+    },
+    "frm_admin": {
+      "dynamic_labels": {
+        "lblSystemSettingsSub": "{{ form_extra.get('lbl_system_settings_sub', 'Count: 0') }}",
+        "lblInternetOrdersSub": "{{ form_extra.get('lbl_internet_orders_sub', 'Last 30 days: 0') }}",
+        "lblResetDatesSub": "{{ form_extra.get('lbl_reset_dates_sub', '') }}"
+      }
+    },
+    "frm_order_details": {
+      "table": "orders",
+      "close_target_form_slug": "frm_main_menu"
+    },
+    "frm_customer_detail": {
+      "close_target_form_slug": "frm_customer_list",
+      "force_visible_buttons": [
+        "cmdEmailList",
+        "cmdAddCustomer",
+        "cmdDeleteCustomer"
+      ]
+    },
+    "frm_customer_list": {
+      "detail_form_slug": "frm_customer_detail",
+      "detail_pk_attr": "customer_id"
+    },
+    "frm_product_detail": {
+      "close_target_form_slug": "frm_main_menu"
+    },
+    "frm_welcome": {
+      "close_target_form_slug": "frm_main_menu"
+    },
+    "frm_about": {
+      "close_target_form_slug": "frm_admin"
+    },
+    "sfrm_main_menu_order_list": {
+      "detail_form_slug": "frm_order_details",
+      "detail_pk_attr": "order_id",
+      "option_group_modes": {
+        "mode": "filter",
+        "options": {
+          "1": {"field": "status_id", "op": "!=", "value": 1},
+          "2": {"field": "order_date", "op": "last_n_days", "days": 30},
+          "3": {"field": "employee_id", "op": "==", "extra_key": "current_employee_id"}
+        }
+      }
+    },
+    "sfrm_main_menu_product_list": {
+      "detail_form_slug": "frm_product_detail",
+      "detail_pk_attr": "product_id"
+    },
+    "sfrm_orders_most_recent": {
+      "detail_form_slug": "frm_order_details",
+      "detail_pk_attr": "order_id",
+      "option_group_modes": {
+        "mode": "query",
+        "options": {
+          "1": {"query_slug": "qry_orders_most_recent_order_date"},
+          "2": {"query_slug": "qry_orders_most_recent_modified_on"},
+          "3": {"query_slug": "qry_orders_most_recent_customer"},
+          "4": {"query_slug": "qry_orders_most_recent_employee"}
+        }
+      }
+    },
+    "sfrm_orders_by_customer": {
+      "detail_form_slug": "frm_order_details",
+      "detail_pk_attr": "order_id"
+    },
+    "sfrm_customer_detail_order_list": {
+      "detail_form_slug": "frm_order_details",
+      "detail_pk_attr": "order_id"
+    },
+    "sfrm_employee_detail_order_list": {
+      "detail_form_slug": "frm_order_details",
+      "detail_pk_attr": "order_id"
+    }
+  },
+  "button_actions": {
+    "frm_main_menu.cmdOrders": {
+      "kind": "switch_subform",
+      "target_slug": "sfrm_main_menu_order_list"
+    },
+    "frm_main_menu.cmdReports": {
+      "kind": "switch_subform",
+      "target_slug": "sfrm_main_menu_reports"
+    },
+    "frm_main_menu.cmdProducts": {
+      "kind": "switch_subform",
+      "target_slug": "sfrm_main_menu_product_list"
+    },
+    "frm_main_menu.cmdLearn": {
+      "kind": "switch_subform",
+      "target_slug": "sfrm_main_menu_learn"
+    },
+    "frm_admin.cmdSystemSettings": {
+      "kind": "switch_subform",
+      "target_slug": "sfrm_admin_system_settings"
+    },
+    "frm_admin.cmdInternetOrders": {
+      "kind": "switch_subform",
+      "target_slug": "sfrm_admin_internet_orders"
+    },
+    "frm_admin.cmdResetDates": {
+      "kind": "switch_subform",
+      "target_slug": "sfrm_admin_reset_dates"
+    },
+    "frm_admin.cmdDeleteTestData": {
+      "kind": "switch_subform",
+      "target_slug": "sfrm_admin_delete_test_data"
+    },
+    "frm_order_details.cmdCreateInvoice": {
+      "kind": "form_action",
+      "action": "invoice",
+      "with_pk": true
+    },
+    "frm_order_details.cmdShipOrder": {
+      "kind": "form_action",
+      "action": "ship",
+      "with_pk": true,
+      "confirm": "Was the order shipped today?"
+    },
+    "frm_order_details.cmdReceivePayment": {
+      "kind": "form_action",
+      "action": "pay",
+      "with_pk": true,
+      "confirm": "Was the order paid today?"
+    },
+    "frm_order_details.cmdCloseOrder": {
+      "kind": "form_action",
+      "action": "close",
+      "with_pk": true,
+      "confirm": "Close this order?"
+    },
+    "frm_order_details.cmdDeleteOrder": {
+      "kind": "form_action",
+      "action": "delete_order",
+      "with_pk": true,
+      "confirm": "Are you sure you want to permanently delete this order?"
+    },
+    "frm_customer_detail.cmdAddCustomer": {
+      "kind": "new_record"
+    },
+    "frm_customer_detail.cmdDeleteCustomer": {
+      "kind": "form_action",
+      "action": "delete_customer",
+      "with_pk": true,
+      "confirm": "Delete this customer?"
+    },
+    "frm_customer_detail.cmdEmail": {
+      "kind": "form_action",
+      "action": "email_customer",
+      "with_pk": true
+    },
+    "frm_customer_detail.cmdClickToMap": {
+      "kind": "form_action",
+      "action": "map_customer",
+      "with_pk": true
+    },
+    "frm_customer_detail.cmdEmailList": {
+      "kind": "form_action",
+      "action": "email_customer_list"
+    },
+    "frm_customer_list.cmdAddNew": {
+      "kind": "open_form",
+      "target_slug": "frm_customer_detail",
+      "data_mode": "add"
+    },
+    "frm_customer_list.cmdLabelWizard": {
+      "kind": "retired",
+      "reason": "MS Access Label Wizard retired per ASM-05; use External Data -> Export Excel."
+    },
+    "frm_product_detail.cmdDeleteProduct": {
+      "kind": "form_action",
+      "action": "delete_product",
+      "with_pk": true,
+      "confirm": "Delete this product?"
+    },
+    "frm_login.cmdLogin": {
+      "kind": "form_action",
+      "action": "login"
+    },
+    "sfrm_admin_internet_orders.cmdCreate": {
+      "kind": "form_action",
+      "action": "create_orders"
+    },
+    "sfrm_admin_reset_dates.cmdResetDates": {
+      "kind": "form_action",
+      "action": "reset_dates"
+    },
+    "sfrm_admin_delete_test_data.cmdRemoveTestData": {
+      "kind": "form_action",
+      "action": "remove_test_data",
+      "confirm": "This will permanently delete all test data. Are you sure?"
+    },
+    "sfrm_main_menu_product_list.cmdExport": {
+      "kind": "hyperlink",
+      "href": "/apps/general_services/northwind_starter_antigravity/tables/products/export.xlsx"
+    },
+    "sfrm_main_menu_reports.cmdSalesByemployeeReport": {
+      "kind": "open_report",
+      "target_slug": "rpt_sales_by_employee"
+    },
+    "sfrm_main_menu_reports.cmdSalesByProductReportMonthly": {
+      "kind": "open_report",
+      "target_slug": "rpt_sales_by_product"
+    },
+    "sfrm_main_menu_reports.cmdSalesByProductReportQuarterly": {
+      "kind": "open_report",
+      "target_slug": "rpt_sales_by_product_quarterly"
+    },
+    "sfrm_main_menu_reports.cmdEmployeeEmailList": {
+      "kind": "open_report",
+      "target_slug": "rpt_employee_email_list"
+    },
+    "sfrm_main_menu_reports.cmdEmployeePhoneList": {
+      "kind": "open_report",
+      "target_slug": "rpt_employee_phone_list"
+    },
+    "sfrm_main_menu_reports.cmdPreviewReport": {
+      "kind": "open_report",
+      "target_slug": "rpt_sales_by_employee"
+    }
+  }
+}

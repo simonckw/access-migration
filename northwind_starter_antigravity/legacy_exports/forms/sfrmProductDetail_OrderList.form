@@ -1,0 +1,276 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    AllowEdits = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ViewsAllowed =2
+    RecordLocks =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =7458
+    DatasheetFontHeight =11
+    ItemSuffix =42
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0xa49568c655dbe540
+    End
+    RecordSource ="qryProductOrders"
+    DatasheetFontName ="Calibri"
+    AllowFormView =0
+    FilterOnLoad =0
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    TotalsRow =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            SizeMode =3
+            PictureAlignment =2
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =0
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =2
+            BackTint =20.0
+        End
+        Begin Section
+            Height =1680
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =3720
+                    Height =360
+                    ColumnWidth =1440
+                    TabIndex =1
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtOrderDate"
+                    ControlSource ="OrderDate"
+                    Format ="Short Date"
+                    StatusBarText ="Date the order was placed (with Time component)"
+
+                    DatasheetCaption ="Order Date"
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =1
+                    ColumnEnd =1
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =3780
+                    Top =420
+                    Height =360
+                    ColumnWidth =1155
+                    TabIndex =2
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtQuantity"
+                    ControlSource ="Quantity"
+                    AggregateType =0
+
+                    DatasheetCaption ="Quantity"
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =2
+                    ColumnEnd =2
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =3780
+                    Top =840
+                    Height =360
+                    ColumnWidth =1305
+                    TabIndex =3
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtUnitPrice"
+                    ControlSource ="UnitPrice"
+                    Format ="$#,##0.00;-$#,##0.00"
+
+                    DatasheetCaption ="Unit Price"
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =3
+                    ColumnEnd =3
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =3780
+                    Top =1320
+                    Width =1560
+                    Height =360
+                    ColumnWidth =1815
+                    TabIndex =4
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtExtendedPrice"
+                    ControlSource ="ExtendedPrice"
+                    Format ="$#,##0.00;-$#,##0.00"
+                    AggregateType =0
+
+                    DatasheetCaption ="Total"
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =4
+                    ColumnEnd =4
+                End
+                Begin TextBox
+                    FontUnderline = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =960
+                    Top =600
+                    Width =900
+                    Height =360
+                    ColumnWidth =1185
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtOrderID"
+                    ControlSource ="OrderID"
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="OpenForm"
+                            Argument ="frmOrderDetails"
+                            Argument ="0"
+                            Argument =""
+                            Argument ="\"[OrderID] = \" & [OrderID]"
+                            Argument ="1"
+                            Argument ="3"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"txtOrderID\" Event=\"OnClick\" xmlns=\"http://schemas.micros"
+                                "oft.com/office/accessservices/2009/11/application\"><Statements><Action Name=\"O"
+                                "penForm\"><Argument Name=\"FormNam"
+                        End
+                        Begin
+                            Comment ="_AXL:e\">frmOrderDetails</Argument><Argument Name=\"WhereCondition\">\"[OrderID]"
+                                " = \" &amp; [OrderID]</Argument><Argument Name=\"DataMode\">Edit</Argument><Argu"
+                                "ment Name=\"WindowMode\">Dialog</Argument></Action></Statements></UserInterfaceM"
+                                "acro>"
+                        End
+                    End
+
+                    DatasheetCaption ="Order ID"
+                    DisplayAsHyperlink =2
+                    RowStart =1
+                    RowEnd =1
+                    ForeThemeColorIndex =10
+                    ForeTint =100.0
+                End
+            End
+        End
+        Begin FormFooter
+            Visible = NotDefault
+            Height =360
+            Name ="FormFooter"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            Begin
+                Begin TextBox
+                    Visible = NotDefault
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =300
+                    Height =360
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    BackColor =62207
+                    Name ="txtProductID"
+                    ControlSource ="ProductID"
+
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =5
+                    ColumnEnd =5
+                    BackThemeColorIndex =-1
+                End
+            End
+        End
+    End
+End

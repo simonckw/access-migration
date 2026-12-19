@@ -1,0 +1,834 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    AutoCenter = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =13200
+    DatasheetFontHeight =11
+    ItemSuffix =203
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x20859dddb206e640
+    End
+    Caption ="Order {0}"
+    DatasheetFontName ="Calibri"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            ForeColor =-1
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            SizeMode =3
+            PictureAlignment =2
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            FontSize =11
+            FontWeight =400
+            FontName ="Calibri"
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin CheckBox
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =2
+            ForeShade =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Subform
+            BorderLineStyle =0
+            BorderThemeColorIndex =1
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            BorderShade =65.0
+            ShowPageHeaderAndPageFooter =1
+        End
+        Begin Tab
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =3
+            BackThemeColorIndex =1
+            BackShade =85.0
+            BorderLineStyle =0
+            BorderThemeColorIndex =2
+            BorderTint =60.0
+            HoverThemeColorIndex =1
+            PressedThemeColorIndex =1
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+        End
+        Begin Page
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Attachment
+            BackStyle =0
+            BorderLineStyle =0
+            PictureSizeMode =3
+            Width =4800
+            Height =3840
+            LabelX =-1800
+            AddColon =0
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =1200
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            BackShade =45.0
+            Begin
+                Begin Image
+                    PictureType =2
+                    Left =120
+                    Top =60
+                    Width =720
+                    Height =720
+                    BorderColor =10921638
+                    Name ="imgNorthwindTradersLogo"
+                    ControlTipText ="Northwind Traders Logo"
+                    Picture ="NW2Logo"
+                    GroupTable =2
+                    GridlineColor =10921638
+                    TabIndex =2
+                    LayoutGroup =1
+                    GroupTable =2
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =900
+                    Top =60
+                    Width =5220
+                    Height =720
+                    FontSize =18
+                    FontWeight =700
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Auto_Header0"
+                    Caption ="Title"
+                    FontName ="Calibri Light"
+                    GroupTable =2
+                    GridlineColor =10921638
+                    ColumnStart =1
+                    ColumnEnd =1
+                    LayoutGroup =1
+                    ThemeFontIndex =0
+                    BorderThemeColorIndex =2
+                    BorderTint =100.0
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                    GroupTable =2
+                End
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    Top =840
+                    Width =13200
+                    Height =360
+                    BorderColor =12632256
+                    Name ="boxHeaderControls"
+                    HorizontalAnchor =2
+                    BackThemeColorIndex =4
+                    BorderThemeColorIndex =-1
+                    BorderShade =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                End
+                Begin Image
+                    PictureType =2
+                    Left =12780
+                    Top =120
+                    Width =360
+                    Height =360
+                    BorderColor =10921638
+                    Name ="imgHelp"
+                    ControlTipText ="Northwind Traders Form Documentation"
+                    Picture ="Help"
+                    HyperlinkAddress ="https://support.microsoft.com/topic/40c61470-c7c4-4fdb-9f90-d9af2a807c7a"
+                    GridlineColor =10921638
+                    HorizontalAnchor =1
+                    TabIndex =3
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    Left =60
+                    Top =840
+                    Width =1920
+                    FontSize =13
+                    FontWeight =700
+                    Name ="cmdAddOrder"
+                    Caption ="Header Button"
+                    GridlineColor =10921638
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =6720
+                    Top =120
+                    Width =1803
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Command198"
+                    Caption ="Header Button"
+                    TopPadding =0
+                    BottomPadding =10
+                    GridlineColor =-2147483609
+                    HorizontalAnchor =1
+                    VerticalAnchor =1
+                    CursorOnHover =1
+                    PictureCaptionArrangement =4
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                    Shape =0
+                    Gradient =0
+                    BackColor =4342085
+                    BackThemeColorIndex =-1
+                    BackTint =100.0
+                    BorderColor =-2147483611
+                    BorderThemeColorIndex =-1
+                    BorderTint =100.0
+                    ThemeFontIndex =-1
+                    HoverThemeColorIndex =1
+                    HoverTint =100.0
+                    HoverShade =60.0
+                    PressedThemeColorIndex =1
+                    PressedShade =60.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                End
+            End
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =6120
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            BackThemeColorIndex =1
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =60
+                    Top =3840
+                    Width =3120
+                    Height =300
+                    FontSize =9
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    BorderColor =8355711
+                    ForeColor =8355711
+                    Name ="Label152"
+                    Caption ="TIP: Use Shift+F2 for Zoom window"
+                    BottomPadding =150
+                    GridlineColor =10921638
+                    RowStart =3
+                    RowEnd =3
+                    ForeTint =50.0
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =1740
+                    Top =1080
+                    Width =1500
+                    Height =360
+                    LeftMargin =29
+                    TopMargin =22
+                    RightMargin =29
+                    BottomMargin =22
+                    BorderColor =10921638
+                    ForeColor =4210752
+                    Name ="OrderID"
+                    BottomPadding =150
+                    GridlineColor =10921638
+                    RowStart =3
+                    RowEnd =3
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =60
+                            Top =1080
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            BorderColor =8355711
+                            ForeColor =5855577
+                            Name ="Label9"
+                            Caption ="Textbox"
+                            BottomPadding =150
+                            GridlineColor =10921638
+                            RowStart =3
+                            RowEnd =3
+                        End
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    TextAlign =1
+                    ColumnCount =2
+                    Left =1740
+                    Top =1560
+                    Width =3240
+                    Height =360
+                    TabIndex =1
+                    BorderColor =10921638
+                    Name ="CustomerID"
+                    RowSourceType ="Table/Query"
+                    RowSource ="qrycboCustomers"
+                    ColumnWidths ="0;1440"
+                    StatusBarText ="Select from the dropdown, or type a new Customer Name."
+                    BottomPadding =150
+                    GridlineColor =10921638
+                    ListItemsEditForm ="frmCompanyDetail"
+                    LeftMargin =29
+                    TopMargin =22
+                    RightMargin =29
+                    BottomMargin =22
+                    RowStart =5
+                    RowEnd =5
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ForeThemeColorIndex =0
+                    ForeTint =75.0
+                    ForeShade =100.0
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =60
+                            Top =1560
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            BorderColor =8355711
+                            ForeColor =5855577
+                            Name ="Label15"
+                            Caption ="Combobox"
+                            BottomPadding =150
+                            GridlineColor =10921638
+                            RowStart =5
+                            RowEnd =5
+                        End
+                    End
+                End
+                Begin TextBox
+                    EnterKeyBehavior = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =87
+                    TextAlign =1
+                    Left =60
+                    Top =2880
+                    Width =4920
+                    Height =960
+                    TabIndex =2
+                    LeftMargin =29
+                    TopMargin =22
+                    RightMargin =29
+                    BottomMargin =22
+                    BorderColor =10921638
+                    ForeColor =4210752
+                    Name ="Notes"
+                    ControlSource ="Notes"
+                    BottomPadding =150
+                    GridlineColor =10921638
+                    TextFormat =1
+                    RowStart =6
+                    RowEnd =6
+                    ColumnStart =3
+                    ColumnEnd =3
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            TextAlign =1
+                            Left =60
+                            Top =2520
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            BorderColor =8355711
+                            ForeColor =5855577
+                            Name ="Label48"
+                            Caption ="MultiLine Text"
+                            BottomPadding =150
+                            GridlineColor =10921638
+                            RowStart =6
+                            RowEnd =6
+                            ColumnStart =2
+                            ColumnEnd =2
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =60
+                    Top =4260
+                    Width =2700
+                    Height =360
+                    FontSize =14
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblOrderLineItems"
+                    Caption ="SubTitle"
+                    GridlineColor =10921638
+                    BorderThemeColorIndex =1
+                    BorderTint =100.0
+                    BorderShade =95.0
+                    ForeThemeColorIndex =4
+                    ForeTint =100.0
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =60
+                    Top =540
+                    Width =2160
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="cmdCreateInvoice"
+                    Caption ="Workflow Button"
+                    ControlTipText ="After creating an order, you can print the Invoice report"
+                    GridlineColor =10921638
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                    ForeShade =95.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin TextBox
+                    FontUnderline = NotDefault
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7800
+                    Top =1080
+                    Width =480
+                    Height =360
+                    TabIndex =4
+                    LeftMargin =29
+                    TopMargin =22
+                    RightMargin =29
+                    BottomMargin =22
+                    BorderColor =10921638
+                    Name ="Text199"
+                    ControlSource ="OrderID"
+                    GridlineColor =10921638
+                    DisplayAsHyperlink =2
+                    ForeThemeColorIndex =10
+                    ForeTint =100.0
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =5940
+                            Top =1080
+                            Width =1800
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            BorderColor =8355711
+                            ForeColor =5855577
+                            Name ="Label200"
+                            Caption ="Hyperlink Textbox"
+                            BottomPadding =150
+                            GridlineColor =10921638
+                            RowStart =3
+                            RowEnd =3
+                        End
+                    End
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =7800
+                    Top =1620
+                    Width =240
+                    Height =300
+                    TabIndex =5
+                    BorderColor =10921638
+                    Name ="chkDiscontinued"
+                    ControlSource ="Discontinued"
+                    GridlineColor =10921638
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =6420
+                            Top =1560
+                            Width =1320
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            BorderColor =8355711
+                            ForeColor =5855577
+                            Name ="lblDiscontinued"
+                            Caption ="Discontinued"
+                            GridlineColor =10921638
+                            BackThemeColorIndex =-1
+                            ForeThemeColorIndex =-1
+                        End
+                    End
+                End
+                Begin Tab
+                    OverlapFlags =85
+                    Left =5640
+                    Top =2400
+                    Width =6540
+                    Height =3360
+                    TabIndex =6
+                    Name ="tabProducts"
+                    GridlineColor =10921638
+                    HorizontalAnchor =2
+                    VerticalAnchor =2
+                    ThemeFontIndex =1
+                    BackColor =14277081
+                    BorderThemeColorIndex =4
+                    BorderTint =100.0
+                    HoverForeColor =4210752
+                    PressedForeColor =4210752
+                    ForeColor =4210752
+                    Begin
+                        Begin Page
+                            OverlapFlags =87
+                            AccessKey =86
+                            Left =5690
+                            Top =2810
+                            Width =6440
+                            Height =2880
+                            BorderColor =10921638
+                            Name ="pgVendors"
+                            Caption ="Product &Vendors"
+                            UnicodeAccessKey =86
+                            GridlineColor =10921638
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =215
+                                    Left =5820
+                                    Top =2810
+                                    Width =6179
+                                    Height =2880
+                                    BorderColor =10921638
+                                    Name ="ctlVendorSubform"
+                                    GridlineColor =10921638
+                                    HorizontalAnchor =2
+                                    VerticalAnchor =2
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =215
+                            AccessKey =67
+                            Left =5690
+                            Top =2810
+                            Width =6440
+                            Height =2880
+                            BorderColor =10921638
+                            Name ="pgOrders"
+                            Caption ="&Customer Orders"
+                            UnicodeAccessKey =67
+                            GridlineColor =10921638
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =5820
+                                    Top =2820
+                                    Width =6299
+                                    Height =2220
+                                    BorderColor =10921638
+                                    Name ="ctlOrderSubform"
+                                    GridlineColor =10921638
+                                    HorizontalAnchor =2
+                                    VerticalAnchor =2
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =215
+                            AccessKey =80
+                            Left =5690
+                            Top =2809
+                            Width =6440
+                            Height =2881
+                            BorderColor =10921638
+                            Name ="PgPurchaseOrders"
+                            Caption ="&Purchase Orders"
+                            UnicodeAccessKey =80
+                            GridlineColor =10921638
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =5759
+                                    Top =2809
+                                    Width =6299
+                                    Height =1810
+                                    BorderColor =10921638
+                                    Name ="ctlPOSubform"
+                                    GridlineColor =10921638
+                                    HorizontalAnchor =2
+                                    VerticalAnchor =2
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =215
+                            AccessKey =83
+                            Left =5690
+                            Top =2809
+                            Width =6440
+                            Height =2881
+                            BorderColor =10921638
+                            Name ="pgInventory"
+                            Caption ="&Stock Takes"
+                            UnicodeAccessKey =83
+                            GridlineColor =10921638
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =5759
+                                    Top =2809
+                                    Width =6299
+                                    Height =2530
+                                    BorderColor =10921638
+                                    Name ="ctlInventorySubform"
+                                    GridlineColor =10921638
+                                    HorizontalAnchor =2
+                                    VerticalAnchor =2
+                                End
+                            End
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =540
+            BackColor =-2147483612
+            Name ="FormFooter"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            Begin
+                Begin TextBox
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =3
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =1560
+                    Top =120
+                    Width =11580
+                    Height =315
+                    FontSize =9
+                    LeftMargin =29
+                    TopMargin =22
+                    RightMargin =29
+                    BottomMargin =22
+                    ForeColor =8355711
+                    Name ="txtModified"
+                    ControlSource ="=RecordModifiedString([AddedBy],[AddedOn],[ModifiedBy],[ModifiedOn])"
+                    GridlineColor =10921638
+                    HorizontalAnchor =1
+                    VerticalAnchor =1
+                    BorderThemeColorIndex =0
+                    BorderTint =50.0
+                    BorderShade =100.0
+                    ForeTint =50.0
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "_Design.cls"

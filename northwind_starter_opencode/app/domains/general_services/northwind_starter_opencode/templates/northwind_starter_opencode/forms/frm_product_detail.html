@@ -1,0 +1,60 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner, record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ form_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% set rec_pk = record.get(pk_attr) %}
+{% if not embedded %}<span class="mig-page-title" hidden>{{ form_meta.label }}</span>{% endif %}
+<div id="mig-form-action-banner-frm_product_detail" class="mig-action-banner"></div>
+{% if banner %}{{ alert_banner(banner[0], banner[1], banner[2]) }}{% endif %}
+{% if errors %}{{ alert_banner("error", "Please fix the highlighted fields", errors.values() | join(" · ")) }}{% endif %}
+<form
+  id="bound-form-frm_product_detail"
+  method="post"
+  novalidate
+  data-can-edit="{{ 'true' if can_edit else 'false' }}"
+  action="/apps/general_services/northwind_starter_opencode/forms/frm_product_detail{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-post="/apps/general_services/northwind_starter_opencode/forms/frm_product_detail{% if rec_pk %}/{{ rec_pk }}{% endif %}"
+  hx-target="{% if embedded %}closest .mig-acc-subform{% else %}#mig-workspace{% endif %}"
+>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+  {% if record.get("version") %}<input type="hidden" name="version" value="{{ record.get('version') }}">{% endif %}
+  <div class="mig-canvas-scroll">
+    <div class="mig-acc-form-frame" style="width:996px;">
+      <div class="mig-canvas-section mig-canvas-section-header" style="width:996px;height:88px;background-color:#737373;">
+    <div class="mig-acc-shape" style="left:2px;top:60px;width:994px;height:28px;background-color:#4472c4;border:1px solid #c0c0c0;"></div>
+    <img class="mig-acc-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxMAAAsTAQCanBgAAAfxSURBVEhLXVZrbBTXFb53XvuY9a7f7we2qQnBuwFDgThpiqIoIRJqpfyg6kNCDXHTVGmV/ohaNT9K86jUVgp9qVWkKqV/ktaqKhJEShL4E0oIWBtKGjsEYxxs8HPtfc3szszOzO1373iN4ezsnXte95x7zrlnLm340i89n1DCGAYOTIxijmEjxgjjE5D4C2iAVIG212TmivVrXEGSJEo7dv/G9QIxYQJr8JGLBFTKTfPVOGGduxGEd6GKsTsz+UHHEOSD1SEnw0LfY7/zPB80RZKSm9tjkRDYJbuSLZQKpmVajll2nIoHSQUS66p82WAP3GLYNnZMHn+4wt7ve+Biok+QOZMb2PqNP8MAEEWWHh/aOtDT0lynx/VQTVSNRVVZkQlzYWa1UM7kilnDyhXtpXxxPmPeXC6sFEqm5coS7ajznhhaqGtqSE9HTl5gCEx7U+ye7oaBznpF01WPCQOSxOPBjXPrrs9sx1V8oik0Hg3XxaNbeppkirBCXVIVqqhUlVmuXJqeX/3w4/OP9p1wvFJIfnj/Q4f27egKa2rFYW5Fort++DdEiBug0kOd3QObsINYXNciYTmiyZqiqArRVCmkyYyxom0v561buUKmULqVLd5aMWYzRaNs72zxHuyxU4OD58YXT3zmLhed3tbE1s76LR0NdO/zb1QN0K80dm7uaY7FVCaTomObjlOw7FWznCtZC3kTo4VkUDguI+3VIiCtMfm5B2ornj84OKhp6unxhVdPToANPoTpnhdGgQTJg16FMdfzQVc4E0KCE7CDxOFflQ+gKy6NbNddz0smU4qijH2x8soJGOAiiDo9//nsH858NrNiBv5UNYP3Ou1OZmCFnws+bzQze6fHKoRtq29qksKT4dhfavuQTySUO2kYRRyD549f+nwhz8WhKF5CNyj7KnaXgTUiiV75pOn1YxXK7pW0XhJZ6O05/v0RyfcgjbLmllAbRx5PSUhoSFVCCjLLk8tHlc85BRMVE8gItMoNCbprwxEUIuKBRSPlMo1oQoAviB0YsAHOL85cuTwXbOIOWPNT+LxxOwI4tWvleu+tT+HtYHeP4jFb1v6Y2KYxXjmyCBE3ALg4l7uybASZBQqe5bELs9ls2QkEeLyqzULgwZ/uqansran4Pkumkqhqx/MOvzOpyogNCwwUuW93A9fECxv/+QeTU1mTUzZmJGhOYjYctYeiDmo9mYQBxWds5PQUwg7AoeSnVyjdBWtEsEd2dGE7CrqGJmNU8fAJ0gAKPJbDytr5F/YYVDTB4pLQYkUj++IrnCVWNdRQ969eZD5vHgF01oRDGj8Va3jgOpVSp97uWbiJeZvsJqhb/NpjsqahhyhwS5VkyhsjL1PTNFd/dsQ4NgrFaDjqhtSu7xxkriuSwQEn6P0lkzdS7gROp0QRDk3t/ujD2kymXEb0yIJHj5FouyanaJRRf1f6rUuGM5EtTeUtnmRWKs8NP+ItZTc1NmpoA4xJP32OTU/T1hY2t0hqYlTXWaFAE3EG7tQ0HbrP//XvSdmCC1eXljD+ydTyvtSk0O1M93zrwLV/h5rqEH/H96WzS/mzhrP41JPCXQH4Ynx1mCYSJDVIGmvJapbcv5MO9BM9QrdsxuqkvZXo0TVhQj6VQuXmeLglFuuo1ToTWledW7IRRGQb/Y0+e3YcrefQ00/WzM6t7QDQUE9clzgoUBwhtGyVB6dskXicFA3a2sxu3OQBDnYQVudfP1qJRlP3bkP2EUj0alE+PFmKpirb//FGYnbudloBK6vS4W+RSJRdm6b93WTXTvK/cYbTD/0bM2z0bd4EqsCsSuLoa4s/+ZELh/DxxA+ZFn7CmNRI3E2X0kup5OJ9KTekCRUOLFtg84t0Z5K0teHTR3SdbyWXo62tRLR3LkNIaM+Qfc9muWBq0zNVGj4c8HZNhs7l86/NrGLmquo3j7xUv7QcMPiikMGIddF2xaefVFx8WlFY4GMPDTK1/vnX/4xdoBKam5ca3EZ5hFlEDeMYBMvQkmn8az53o4SPG/EQAX7C+YmFl4M1ofYI5HisUQ+X8lah4vG4wjC/SbBnu+py12d+PLxfk0Kg9KpqtxeG87te+F7q6W8HBiR49kRb7dfbEhFF1pmv+37Md3XPfSSu7U+Ek5qc1KRBjQ6FlUPN+nBMeTCm3h9T6xjE/Asrhrm8qptSpEjUok+yTm2e1RcYwhKsDrjd7MYNK523kKHgXvPdzkRwTwq43GdCpqaupdNp1F7WY9ct3AvIgF0qnv8EXJ/5/Q0N3SQMhVxrLNvfxnVQaSYOmljAcP2xQrk/qkVF/TVqCi8IDnxpWJIl+c2/v1lxKhwRJLwT8URLa0uASBKaBdqTYppGJpMBBbG+vQPARofvmArAheXixTEUKxjXJq9dnbx64MABf71r8X2vqeixGOajo6PPPPMDadbxb9jicfwv8Nhi5A/jlIBlM6DXbV7kIm7ULJUyy5n1fiWg6hCnMcuy0+mPuei51VLQbUXkN0AgXyVyTJIq//0IVQsztsV/tYnaahjJxMSEUTR27/kydGK6XlMTz+ZyjY2NtIjKA8AzboNXn/BrXVGAICBj6XNnfX7PZKfPnDl16t3fHn21go4i4OTJd+bn50eeOoy5rusrq9mDBw9evnyZt2EJ9wskVqLiZijKHkYwEQ8oXCagw5Tg7tu37+WXX0Inh2AAyBCAC4mnt3fTe++963nu/wFHrLVQ/67mSwAAAABJRU5ErkJggg==" alt="" style="left:8px;top:4px;width:48px;height:48px;object-fit:contain;">
+    <div class="mig-canvas-item mig-canvas-label" style="left:62px;top:4px;width:322px;height:48px;font-family:'Calibri Light',var(--mig-font-sans);font-size:24px;font-weight:700;color:#ffffff;text-align:left;">Product Details</div>
+    <label for="hdr-frm_product_detail-cbofindproduct" class="mig-acc-field-label" style="left:20px;top:64px;width:107px;height:21px;font-size:17px;color:#ffffff;">Go to Product:</label>
+    <a class="mig-acc-btn mig-acc-btn-link mig-canvas-item" style="left:960px;top:12px;width:64px;height:24px;color:#0563c1;font-size:13px;font-weight:400;text-decoration:underline;" title="Northwind Traders Form Documentation" href="https://support.microsoft.com/office/northwind-2-0-starter-edition-products-e439ac0c-5f0f-4d3c-a485-87f842f29daf" target="_blank" rel="noopener noreferrer">Info</a>
+    <a class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:680px;top:64px;width:112px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" href="/apps/general_services/northwind_starter_opencode/forms/frm_product_detail?mode=new" hx-get="/apps/general_services/northwind_starter_opencode/forms/frm_product_detail?mode=new" hx-target="#mig-workspace">Add Product</a>
+    {% if can_edit and rec_pk %}<button type="submit" form="bound-form-frm_product_detail" formaction="/apps/general_services/northwind_starter_opencode/forms/frm_product_detail/{{ rec_pk }}/delete" class="mig-acc-btn mig-acc-btn-solid mig-canvas-item" style="left:848px;top:64px;width:124px;height:24px;background-color:#4472c4;color:#ffffff;font-size:17px;font-weight:700;" onclick="return window.confirm('Delete this record?')">Delete Product</button>{% endif %}
+  </div>
+    <div class="mig-canvas-section" style="width:996px;height:264px;background-color:#ffffff;">
+    <div class="mig-canvas-item mig-canvas-label" style="left:228px;top:208px;width:208px;height:20px;font-size:12px;font-weight:400;text-align:right;">TIP: Use Shift+F2 for Zoom window</div>
+    <label class="mig-acc-field-label" for="field-product_code" style="left:16px;top:20px;width:128px;height:24px;font-size:12px;font-weight:400;color:#595959;justify-content:flex-end;">Product Code</label>
+    <input id="field-product_code" type="text" name="product_code" required class="mig-canvas-item mig-canvas-input{% if errors.get("product_code") %} mig-acc-input-invalid{% endif %}" style="left:148px;top:20px;width:144px;height:24px;font-size:13px !important;" title="{{ errors.get("product_code", "") }}" value="{{ record.get("product_code", "") if record.get("product_code") is not none else "" }}">
+    <div class="mig-acc-readonly" style="left:468px;top:20px;width:520px;height:24px;" title="=&quot;Orders for &quot; &amp; Nz([ProductName],&quot;this product&quot;)">Orders for {{ record.get('product_name') or 'this product' }}</div>
+    <label class="mig-acc-field-label" for="field-product_name" style="left:16px;top:52px;width:128px;height:24px;font-size:12px;font-weight:400;color:#595959;justify-content:flex-end;">Product Name</label>
+    <input id="field-product_name" type="text" name="product_name" required class="mig-canvas-item mig-canvas-input{% if errors.get("product_name") %} mig-acc-input-invalid{% endif %}" style="left:148px;top:52px;width:288px;height:24px;font-size:13px !important;" title="{{ errors.get("product_name", "") }}" value="{{ record.get("product_name", "") if record.get("product_name") is not none else "" }}">
+    <label class="mig-acc-field-label" for="field-product_description" style="left:16px;top:84px;width:128px;height:68px;font-size:12px;font-weight:400;color:#595959;justify-content:flex-end;">Product Description</label>
+    {% if can_edit %}<textarea id="field-product_description" name="product_description" class="mig-canvas-item mig-canvas-input{% if errors.get("product_description") %} mig-acc-input-invalid{% endif %}" style="left:148px;top:84px;width:288px;height:124px;font-size:13px !important;resize:none;" title="{{ errors.get("product_description", "") }}">{{ record.get("product_description", "") if record.get("product_description") is not none else "" }}</textarea>{% else %}<textarea id="field-product_description" name="product_description" style="display:none;">{{ record.get("product_description", "") if record.get("product_description") is not none else "" }}</textarea><div class="mig-canvas-item mig-acc-richtext" style="left:148px;top:84px;width:288px;height:124px;font-size:13px !important;resize:none;overflow:auto;background:#ffffff;border:none;">{{ record.get("product_description", "") | safe }}</div>{% endif %}
+    <label class="mig-acc-field-label" for="field-unit_price" style="left:16px;top:232px;width:128px;height:24px;font-size:12px;font-weight:400;color:#595959;justify-content:flex-end;">Unit Price</label>
+    <input id="field-unit_price" type="number" name="unit_price" step="any" required class="mig-canvas-item mig-canvas-input{% if errors.get("unit_price") %} mig-acc-input-invalid{% endif %}" style="left:148px;top:232px;width:144px;height:24px;font-size:13px !important;" title="{{ errors.get("unit_price", "") }}" value="{{ record.get("unit_price", "") if record.get("unit_price") is not none else "" }}">
+    <div class="mig-acc-subform" style="left:468px;top:44px;width:520px;height:212px;">{% if record.get("product_id") is not none %}<div hx-get="/apps/general_services/northwind_starter_opencode/forms/sfrm_product_detail_order_list?embedded=1&filter_field=product_id&filter_value={{ record.get("product_id", "") }}" hx-target="this" hx-trigger="load" hx-swap="innerHTML"></div>{% else %}<div class="mig-doc-loading">Save or select a record to view sfrmProductDetail_OrderList.</div>{% endif %}</div>
+  </div>
+    <div class="mig-canvas-section" style="width:996px;height:24px;">
+    <div class="mig-acc-readonly" style="left:272px;top:0px;width:716px;height:22px;" title="=IIf(Nz([AddedBy],&quot;)&gt;&quot;,&quot;Added by &quot; &amp; [AddedBy],&quot;) &amp; IIf(Nz([AddedOn],0)&gt;0,&quot; on &quot; &amp; [AddedOn] &amp; &quot;;&quot;,&quot;) &amp; IIf(Nz([ModifiedBy],&quot;)&gt;&quot;,&quot; Last changed by &quot; &amp; [ModifiedBy],&quot;) &amp; IIf(Nz([ModifiedOn],0)&gt;0,&quot; on &quot; &amp; [ModifiedOn],&quot;)">{% set _ab = record.get('added_by') or '' %}{% set _ao = record.get('added_on') or '' %}{% set _mb = record.get('modified_by') or '' %}{% set _mo = record.get('modified_on') or '' %}{% if _ab %}Added by {{ _ab }}{% endif %}{% if _ao %} on {{ _ao }}{% endif %}{% if _mb %}; Last changed by {{ _mb }}{% endif %}{% if _mo %} on {{ _mo }}{% endif %}</div>
+  </div>
+      {{ record_navigation_bar(
+      mode="form",
+      caption="Product",
+      nav_id="nav-form-frm_product_detail",
+      form_base_url="/apps/general_services/northwind_starter_opencode/forms/frm_product_detail",
+      record_nav=record_nav,
+      can_add=can_edit,
+      new_url="/apps/general_services/northwind_starter_opencode/forms/frm_product_detail?mode=new",
+    ) }}
+    </div>
+  </div>
+</form>
+{% endblock %}

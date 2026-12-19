@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.0",
+  "app_count": 1,
+  "domains": [
+    "general_services"
+  ],
+  "apps": [
+    {
+      "slug": "northwind_starter_opencode",
+      "display_name": "Northwind Traders Starter Edition 2.5",
+      "domain": "general_services",
+      "archetype": 3,
+      "entry_type": "oltp_web_app",
+      "criticality_tier": "tier_2_operational",
+      "business_owner_sam": "tbd_owner",
+      "status": "active",
+      "mount_path": "/apps/general_services/northwind_starter_opencode/",
+      "allowed_ad_groups": [
+        "GRP_APP_NORTHWIND_STARTER_OPENCODE_ADMIN",
+        "GRP_APP_NORTHWIND_STARTER_OPENCODE_EDITOR",
+        "GRP_APP_NORTHWIND_STARTER_OPENCODE_VIEWER"
+      ],
+      "ad_groups": {
+        "admin": "GRP_APP_NORTHWIND_STARTER_OPENCODE_ADMIN",
+        "editor": "GRP_APP_NORTHWIND_STARTER_OPENCODE_EDITOR",
+        "viewer": "GRP_APP_NORTHWIND_STARTER_OPENCODE_VIEWER"
+      },
+      "security_status": "deferred_for_prod",
+      "oceanbase_tenant": "ob_tenant_01",
+      "schema_name": "ACCESS_NORTHWIND_STARTER_OPENCODE",
+      "rls_enabled": false,
+      "reporting": {
+        "enabled": true,
+        "source_layer": "oceanbase_ro_view",
+        "html_report_views": true,
+        "excel_download_enabled": true,
+        "excel_upload_enabled": true,
+        "excel_roundtrip_enabled": true,
+        "pdf_engines": [
+          "weasyprint",
+          "typst"
+        ]
+      }
+    }
+  ]
+}

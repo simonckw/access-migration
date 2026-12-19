@@ -1,0 +1,220 @@
+{
+  "app_slug": "northwind_starter_antigravity",
+  "oceanbase_schema": "ACCESS_NORTHWIND_STARTER_ANTIGRAVITY",
+  "all_passed": true,
+  "tables": [
+    {
+      "legacy_table": "Customers",
+      "target_table": "CUSTOMERS",
+      "source_rows": 8,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 8,
+      "numeric_sums": {
+        "CUSTOMER_ID": {
+          "source_sum": "36",
+          "target_sum": "36"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {
+        "CUSTOMER_NAME": 0,
+        "PRIMARY_CONTACT_LAST_NAME": 0,
+        "PRIMARY_CONTACT_FIRST_NAME": 0,
+        "PRIMARY_CONTACT_JOB_TITLE": 0,
+        "BUSINESS_PHONE": 0,
+        "STATE": 0,
+        "ZIP": 0
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "legacy_table": "Employees",
+      "target_table": "EMPLOYEES",
+      "source_rows": 11,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 11,
+      "numeric_sums": {
+        "EMPLOYEE_ID": {
+          "source_sum": "66",
+          "target_sum": "66"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {
+        "FIRST_NAME": 0,
+        "LAST_NAME": 0,
+        "JOB_TITLE": 0,
+        "PRIMARY_PHONE": 0,
+        "SECONDARY_PHONE": 0,
+        "TITLE": 0,
+        "WINDOWS_USER_NAME": 0
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "legacy_table": "NorthwindFeatures",
+      "target_table": "NORTHWIND_FEATURES",
+      "source_rows": 34,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 34,
+      "numeric_sums": {
+        "NORTHWIND_FEATURES_ID": {
+          "source_sum": "651",
+          "target_sum": "651"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {},
+      "passed": true,
+      "failures": []
+    },
+    {
+      "legacy_table": "OrderStatus",
+      "target_table": "ORDER_STATUS",
+      "source_rows": 5,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 5,
+      "numeric_sums": {
+        "STATUS_ID": {
+          "source_sum": "15",
+          "target_sum": "15"
+        },
+        "SORT_ORDER": {
+          "source_sum": "135",
+          "target_sum": "135"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {
+        "STATUS_CODE": 0,
+        "STATUS_NAME": 0
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "legacy_table": "Products",
+      "target_table": "PRODUCTS",
+      "source_rows": 43,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 43,
+      "numeric_sums": {
+        "PRODUCT_ID": {
+          "source_sum": "981",
+          "target_sum": "981"
+        },
+        "UNIT_PRICE": {
+          "source_sum": "627.06",
+          "target_sum": "627.06"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {
+        "PRODUCT_CODE": 0,
+        "PRODUCT_NAME": 0
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "legacy_table": "SystemSettings",
+      "target_table": "SYSTEM_SETTINGS",
+      "source_rows": 4,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 4,
+      "numeric_sums": {
+        "SETTING_ID": {
+          "source_sum": "16",
+          "target_sum": "16"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {
+        "SETTING_NAME": 0
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "legacy_table": "Welcome",
+      "target_table": "WELCOME",
+      "source_rows": 1,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 1,
+      "numeric_sums": {
+        "ID": {
+          "source_sum": "1",
+          "target_sum": "1"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {},
+      "passed": true,
+      "failures": []
+    },
+    {
+      "legacy_table": "Orders",
+      "target_table": "ORDERS",
+      "source_rows": 38,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 38,
+      "numeric_sums": {
+        "ORDER_ID": {
+          "source_sum": "1582",
+          "target_sum": "1582"
+        },
+        "EMPLOYEE_ID": {
+          "source_sum": "261",
+          "target_sum": "261"
+        },
+        "CUSTOMER_ID": {
+          "source_sum": "185",
+          "target_sum": "185"
+        },
+        "STATUS_ID": {
+          "source_sum": "112",
+          "target_sum": "112"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {},
+      "passed": true,
+      "failures": []
+    },
+    {
+      "legacy_table": "OrderDetails",
+      "target_table": "ORDER_DETAILS",
+      "source_rows": 90,
+      "skipped_empty_pk_rows": 0,
+      "target_rows": 90,
+      "numeric_sums": {
+        "ORDER_DETAIL_ID": {
+          "source_sum": "8392",
+          "target_sum": "8392"
+        },
+        "ORDER_ID": {
+          "source_sum": "4164",
+          "target_sum": "4164"
+        },
+        "PRODUCT_ID": {
+          "source_sum": "1645",
+          "target_sum": "1645"
+        },
+        "QUANTITY": {
+          "source_sum": "2573",
+          "target_sum": "2573"
+        },
+        "UNIT_PRICE": {
+          "source_sum": "1518.49",
+          "target_sum": "1518.49"
+        }
+      },
+      "boolean_distributions": {},
+      "rtrim_trimmed_source_rows": {},
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

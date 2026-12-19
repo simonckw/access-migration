@@ -1,0 +1,52 @@
+{
+  "_comment": "Default Migration Factory effort calibration weights (hours) for OceanBase Oracle Mode + Oracle 23ai Free Docker + FastAPI/HTMX/Tabulator + WeasyPrint/Typst + openpyxl + Corporate S3 (ASM-04/ASM-05: zero Tableau/end-user ad-hoc SQL). Recalibrate after Pilot Apps #1-#3 (GOV-002 Section 3).",
+  "hours_per_person_day": 8.0,
+  "uncertainty_bands": {
+    "low_multiplier": 0.75,
+    "likely_multiplier": 1.0,
+    "high_multiplier": 1.4
+  },
+  "fixed_wave0_platform_hours": {
+    "oracle_dev_and_oceanbase_htap_setup": 120.0,
+    "domain_monolith_and_auth_shell": 100.0,
+    "valkey_celery_s3_pdf_pipeline": 60.0,
+    "portal_rls_and_ci_gates_setup": 56.0
+  },
+  "archetype_overrides": {
+    "archetype_0_retire_archive_hours": 3.0,
+    "archetype_1_marginal_multiplier": 0.3,
+    "compiled_binary_or_failed_export_base_hours": 120.0
+  },
+  "per_db_fixed_overhead_hours": {
+    "2": 8.0,
+    "3a": 10.0,
+    "3b": 14.0,
+    "3c": 24.0,
+    "4": 24.0
+  },
+  "feature_hours": {
+    "local_or_split_table": 0.75,
+    "mvf_table_surcharge": 2.5,
+    "data_macro_table_surcharge": 3.5,
+    "external_odbc_table_mapping": 0.5,
+    "unique_external_odbc_source_integration": 12.0,
+    "query_lane_1": 0.35,
+    "query_lane_2": 1.5,
+    "query_lane_3_crosstab_report": 2.0,
+    "query_lane_4_action": 2.0,
+    "sql_trap_surcharge": 0.5,
+    "simple_form": 3.0,
+    "complex_form": 10.0,
+    "standard_report": 5.0,
+    "banded_typst_report": 10.0,
+    "macro": 1.0,
+    "vba_per_100_loc": 1.75,
+    "vba_trap_file_surcharge": 1.5,
+    "com_outlook_surcharge": 8.0,
+    "com_excel_surcharge": 8.0,
+    "com_fso_unc_surcharge": 6.0,
+    "win32_or_activex_surcharge": 40.0,
+    "rls_vpd_security_surcharge": 6.0,
+    "asm01_blob_remediation_surcharge": 16.0
+  }
+}

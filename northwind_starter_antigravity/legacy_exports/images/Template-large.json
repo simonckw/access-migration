@@ -1,0 +1,12 @@
+﻿{
+  "Info": {
+    "Class": "clsDbSharedImage",
+    "Description": "Shared Image Gallery Item"
+  },
+  "Items": {
+    "Name": "Template-large",
+    "FileName": "Resource.png",
+    "Extension": "png",
+    "ContentHash": "94fce9e"
+  }
+}

@@ -1,0 +1,823 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    RecordSelectors = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    KeyPreview = NotDefault
+    OrderByOn = NotDefault
+    AllowDesignChanges = NotDefault
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =10981
+    DatasheetFontHeight =11
+    ItemSuffix =212
+    Right =50000
+    Bottom =50000
+    OrderBy ="ProductName"
+    RecSrcDt = Begin
+        0x4554a77eccdde540
+    End
+    RecordSource ="qryProducts"
+    Caption ="Product List"
+    DatasheetFontName ="Calibri"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            SizeMode =3
+            PictureAlignment =2
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            FontSize =11
+            FontWeight =400
+            FontName ="Calibri"
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin OptionButton
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin TextBox
+            Visible = NotDefault
+            AutoLabel = NotDefault
+            AddColon = NotDefault
+            FontUnderline = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            Height =360
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =10
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =2
+            ForeShade =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =1476
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            BackShade =45.0
+            Begin
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    Top =900
+                    Width =10981
+                    Height =576
+                    BorderColor =12632256
+                    Name ="Box229"
+                    GridlineColor =0
+                    HorizontalAnchor =2
+                    BackThemeColorIndex =4
+                    BorderThemeColorIndex =-1
+                    BorderShade =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =2
+                    Left =180
+                    Top =870
+                    Width =1350
+                    Height =570
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label128"
+                    Caption =" Product Code"
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =2
+                    Left =1590
+                    Top =870
+                    Width =2310
+                    Height =570
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label129"
+                    Caption ="Product Name"
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =2
+                    Left =3960
+                    Top =870
+                    Width =3480
+                    Height =570
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label130"
+                    Caption ="Product Description"
+                    HorizontalAnchor =2
+                    ColumnStart =2
+                    ColumnEnd =2
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =2
+                    Left =7500
+                    Top =870
+                    Width =1065
+                    Height =570
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label131"
+                    Caption ="Unit Price"
+                    HorizontalAnchor =1
+                    ColumnStart =3
+                    ColumnEnd =3
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =2
+                    Left =8630
+                    Top =870
+                    Width =990
+                    Height =570
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label149"
+                    Caption ="Qty Sold"
+                    HorizontalAnchor =1
+                    ColumnStart =4
+                    ColumnEnd =4
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =2
+                    Left =9680
+                    Top =870
+                    Width =1190
+                    Height =570
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label150"
+                    Caption ="Sold This Week"
+                    HorizontalAnchor =1
+                    ColumnStart =5
+                    ColumnEnd =5
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Image
+                    PictureAlignment =0
+                    PictureType =2
+                    Left =120
+                    Top =60
+                    Width =720
+                    Height =720
+                    BorderColor =0
+                    Name ="imgNorthwindTradersLogo"
+                    ControlTipText ="Northwind Traders Logo"
+                    Picture ="NW2Logo"
+
+                    TabIndex =3
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                    BorderShade =100.0
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =930
+                    Top =60
+                    Width =3265
+                    Height =720
+                    FontSize =18
+                    FontWeight =700
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Auto_Header0"
+                    Caption ="Products"
+                    FontName ="Calibri Light"
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ThemeFontIndex =0
+                    BorderThemeColorIndex =2
+                    BorderTint =100.0
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    AccessKey =69
+                    Left =8340
+                    Top =120
+                    Width =2085
+                    Height =405
+                    FontSize =13
+                    FontWeight =700
+                    Name ="cmdExport"
+                    Caption ="&Export to File"
+                    UnicodeAccessKey =69
+                    HorizontalAnchor =1
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="OutputTo"
+                            Argument ="1"
+                            Argument ="qryProducts"
+                            Argument =""
+                            Argument =""
+                            Argument ="0"
+                            Argument =""
+                            Argument ="0"
+                            Argument ="0"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdExport\" Event=\"OnClick\" xmlns=\"http://schemas.microso"
+                                "ft.com/office/accessservices/2009/11/application\"><Statements><Action Name=\"Ex"
+                                "portWithFormatting\"><Argument Na"
+                        End
+                        Begin
+                            Comment ="_AXL:me=\"ObjectType\">Query</Argument><Argument Name=\"ObjectName\">qryProducts"
+                                "</Argument><Argument Name=\"Encoding\">0</Argument></Action></Statements></UserI"
+                                "nterfaceMacro>"
+                        End
+                    End
+
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =4342085
+                    BackThemeColorIndex =-1
+                    BackTint =100.0
+                    BorderColor =-2147483611
+                    BorderThemeColorIndex =-1
+                    BorderTint =100.0
+                    HoverThemeColorIndex =1
+                    HoverTint =100.0
+                    HoverShade =60.0
+                    PressedThemeColorIndex =1
+                    PressedShade =60.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    AccessKey =65
+                    Left =5880
+                    Top =120
+                    Width =2100
+                    Height =405
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="cmdAddProduct"
+                    Caption ="&Add Product"
+                    ControlTipText ="Add a new Product"
+                    UnicodeAccessKey =65
+                    HorizontalAnchor =1
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="OpenForm"
+                            Argument ="frmProductDetail"
+                            Argument ="0"
+                            Argument =""
+                            Argument =""
+                            Argument ="-1"
+                            Argument ="0"
+                        End
+                        Begin
+                            Action ="GoToRecord"
+                            Argument ="2"
+                            Argument ="frmProductDetail"
+                            Argument ="5"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdAddProduct\" Event=\"OnClick\" xmlns=\"http://schemas.mic"
+                                "rosoft.com/office/accessservices/2009/11/application\"><Statements><Action Name="
+                                "\"OpenForm\"><Argument Name=\"Form"
+                        End
+                        Begin
+                            Comment ="_AXL:Name\">frmProductDetail</Argument></Action><Action Name=\"GoToRecord\"><Arg"
+                                "ument Name=\"ObjectType\">Form</Argument><Argument Name=\"ObjectName\">frmProduc"
+                                "tDetail</Argument><Argument Name=\"Record\">New</Argument></Action></Statements>"
+                                "</UserInterfaceMacro>"
+                        End
+                    End
+
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =4342085
+                    BackThemeColorIndex =-1
+                    BackTint =100.0
+                    BorderColor =-2147483611
+                    BorderThemeColorIndex =-1
+                    BorderTint =100.0
+                    HoverThemeColorIndex =1
+                    HoverTint =100.0
+                    HoverShade =60.0
+                    PressedThemeColorIndex =1
+                    PressedShade =60.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                End
+                Begin CommandButton
+                    FontUnderline = NotDefault
+                    OverlapFlags =85
+                    AccessKey =73
+                    PictureType =2
+                    Left =10500
+                    Top =120
+                    Width =360
+                    TabIndex =2
+                    Name ="cmdInfo"
+                    Caption ="&Info"
+                    ControlTipText ="Northwind Traders Form Documentation"
+                    Picture ="Help"
+                    HyperlinkAddress ="https://support.microsoft.com/office/northwind-2-0-starter-edition-products-e439"
+                        "ac0c-5f0f-4d3c-a485-87f842f29daf"
+                    UnicodeAccessKey =73
+                    HorizontalAnchor =1
+                    BackStyle =0
+
+                    ForeThemeColorIndex =10
+                    ForeTint =100.0
+                    Gradient =0
+                    OldBorderStyle =0
+                End
+            End
+        End
+        Begin Section
+            Height =420
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            Begin
+                Begin TextBox
+                    Visible = NotDefault
+                    Locked = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =180
+                    Width =1350
+                    ColumnOrder =0
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtProductCode"
+                    ControlSource ="ProductCode"
+                    StatusBarText ="Short unique code for each product"
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="OpenForm"
+                            Argument ="frmProductDetail"
+                            Argument ="0"
+                            Argument =""
+                            Argument ="=\"[ProductID]=\" & [ProductID]"
+                            Argument ="-1"
+                            Argument ="0"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"txtProductCode\" Event=\"OnClick\" xmlns=\"http://schemas.mi"
+                                "crosoft.com/office/accessservices/2009/11/application\"><Statements><Action Name"
+                                "=\"OpenForm\"><Argument Name=\"For"
+                        End
+                        Begin
+                            Comment ="_AXL:mName\">frmProductDetail</Argument><Argument Name=\"WhereCondition\">=\"[Pr"
+                                "oductID]=\" &amp; [ProductID]</Argument></Action></Statements></UserInterfaceMac"
+                                "ro>"
+                        End
+                    End
+
+                    DisplayAsHyperlink =1
+                    RowStart =1
+                    RowEnd =1
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Locked = NotDefault
+                    FontUnderline = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1590
+                    Width =2310
+                    ColumnOrder =1
+                    TabIndex =1
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtProductName"
+                    ControlSource ="ProductName"
+
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ForeThemeColorIndex =0
+                    ForeTint =75.0
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Locked = NotDefault
+                    FontUnderline = NotDefault
+                    EnterKeyBehavior = NotDefault
+                    ScrollBars =2
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =3960
+                    Width =3480
+                    ColumnOrder =2
+                    TabIndex =2
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtProductDescription"
+                    ControlSource ="ProductDescription"
+                    TextFormat =1
+                    HorizontalAnchor =2
+
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =2
+                    ColumnEnd =2
+                    ForeThemeColorIndex =0
+                    ForeTint =75.0
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Locked = NotDefault
+                    FontUnderline = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7500
+                    Width =1065
+                    ColumnOrder =3
+                    TabIndex =3
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtUnitPrice"
+                    ControlSource ="UnitPrice"
+                    Format ="$#,##0.00;-$#,##0.00"
+                    HorizontalAnchor =1
+
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =3
+                    ColumnEnd =3
+                    ForeThemeColorIndex =0
+                    ForeTint =75.0
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Locked = NotDefault
+                    FontUnderline = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =8630
+                    Width =990
+                    ColumnOrder =4
+                    TabIndex =4
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtQtySold"
+                    ControlSource ="QtySold"
+                    HorizontalAnchor =1
+
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =4
+                    ColumnEnd =4
+                    ForeThemeColorIndex =0
+                    ForeTint =75.0
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Locked = NotDefault
+                    FontUnderline = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =9680
+                    Width =1190
+                    ColumnWidth =1830
+                    ColumnOrder =5
+                    TabIndex =5
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtSoldThisWeek"
+                    ControlSource ="SoldThisWeek"
+                    HorizontalAnchor =1
+
+                    RowStart =1
+                    RowEnd =1
+                    ColumnStart =5
+                    ColumnEnd =5
+                    ForeThemeColorIndex =0
+                    ForeTint =75.0
+                End
+            End
+        End
+        Begin FormFooter
+            Height =480
+            Name ="FormFooter"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =4
+            Begin
+                Begin TextBox
+                    Visible = NotDefault
+                    FontUnderline = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =215
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =900
+                    Top =45
+                    Width =570
+                    Height =315
+                    ColumnOrder =0
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtTotalCount"
+                    ControlSource ="=Count([ProductID])"
+
+                    ForeThemeColorIndex =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            TextAlign =2
+                            Left =120
+                            Top =45
+                            Width =795
+                            Height =315
+                            FontSize =12
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lblCount"
+                            Caption ="Count:"
+                            ForeThemeColorIndex =1
+                            ForeTint =100.0
+                            ForeShade =85.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    FontUnderline = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =8775
+                    Top =60
+                    Width =990
+                    Height =315
+                    ColumnOrder =1
+                    TabIndex =1
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtSumSold"
+                    ControlSource ="=Sum([QtySold])"
+                    HorizontalAnchor =1
+
+                    ForeThemeColorIndex =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =7740
+                            Top =60
+                            Width =795
+                            Height =315
+                            FontSize =12
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lblTotals"
+                            Caption ="Totals:"
+                            HorizontalAnchor =1
+                            ForeThemeColorIndex =1
+                            ForeTint =100.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    FontUnderline = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =9825
+                    Top =60
+                    Width =990
+                    Height =315
+                    ColumnOrder =2
+                    TabIndex =2
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtSumSoldWeek"
+                    ControlSource ="=Sum([SoldThisWeek])"
+                    HorizontalAnchor =1
+
+                    ForeThemeColorIndex =1
+                End
+                Begin TextBox
+                    FontUnderline = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1560
+                    Top =60
+                    ColumnOrder =3
+                    TabIndex =3
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    BackColor =62207
+                    Name ="txtProductID"
+                    ControlSource ="ProductID"
+
+                    RowStart =1
+                    RowEnd =1
+                    BackThemeColorIndex =-1
+                    ForeThemeColorIndex =0
+                End
+            End
+        End
+    End
+End

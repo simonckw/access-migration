@@ -1,0 +1,157 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}
+{% block title %}External Data — Export — {{ app_title }}{% endblock %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner %}
+{% block content %}
+{% call page_header("External Data — Export", "Export authorized tables, queries, or reports to external files") %}
+  {% if ext_cfg.is_enabled("saved_exports") %}
+  <a class="mig-btn mig-btn-secondary" href="{{ mount_prefix }}/external-data/saved/exports" hx-get="{{ mount_prefix }}/external-data/saved/exports" hx-target="#mig-workspace" hx-push-url="true">Saved Exports</a>
+  {% endif %}
+{% endcall %}
+
+{% if banner %}
+  {{ alert_banner(banner[0], banner[1], banner[2]) }}
+{% endif %}
+
+{% if email_result %}
+<div class="mig-card">
+  <h2 class="mig-page-title" style="font-size:0.98rem;margin-bottom:0.4rem;">Email Export Ready ({{ email_result.row_count }} row(s))</h2>
+  <p class="mig-page-subtitle" style="margin-bottom:0.6rem;">
+    {% if email_result.smtp_sent %}
+      {{ email_result.smtp_note }}
+    {% else %}
+      Download the generated file and open your desktop email client with pre-filled subject/body:
+    {% endif %}
+  </p>
+  <div class="mig-form-toolbar">
+    <a class="mig-btn mig-btn-primary" href="{{ email_result.mailto_url }}">Open Email Client (mailto:)</a>
+    <a class="mig-btn mig-btn-secondary" href="{{ email_result.download_url }}">Open Attachment Export ({{ email_result.filename }})</a>
+  </div>
+</div>
+{% endif %}
+
+<div class="mig-card">
+  <form id="ext-export-form" method="post" action="{{ mount_prefix }}/external-data/export/run">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token | default('') }}">
+    <div class="mig-form-grid">
+      <div class="mig-field">
+        <label for="ext-exp-format">Export Format<span class="mig-required">*</span></label>
+        <select id="ext-exp-format" name="format" onchange="window.MigShell && window.MigShell.toggleExternalFormatOptions('export', this.value)">
+          {% set fmt_names = {
+            "excel": "Excel Workbook (.xlsx)",
+            "csv": "Text / CSV (.csv / .tsv)",
+            "pdf": "PDF Document (.pdf)",
+            "xml": "XML Data (.xml)",
+            "word": "Word Document (.docx / Mail Merge)",
+            "html": "HTML Document (.html)",
+            "email": "Email (mailto: / SMTP Relay)"
+          } %}
+          {% for fmt in enabled_formats %}
+          <option value="{{ fmt }}" {% if selected_format == fmt %}selected{% endif %}>{{ fmt_names.get(fmt, fmt | upper) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mig-field">
+        <label for="ext-exp-obj-type">Source Object Type<span class="mig-required">*</span></label>
+        <select id="ext-exp-obj-type" name="object_type" onchange="window.MigShell && window.MigShell.syncExportObjectSelect(this.value)">
+          <option value="table" {% if selected_object_type == "table" %}selected{% endif %}>Table</option>
+          {% if export_objects.queries %}
+          <option value="query" {% if selected_object_type == "query" %}selected{% endif %}>Saved Query</option>
+          {% endif %}
+          {% if export_objects.reports %}
+          <option value="report" {% if selected_object_type == "report" %}selected{% endif %}>Report</option>
+          {% endif %}
+        </select>
+      </div>
+
+      <div class="mig-field mig-field-full">
+        <label for="ext-exp-obj-slug">Source Object<span class="mig-required">*</span></label>
+        <select id="ext-exp-obj-slug" name="object_slug" required>
+          <optgroup label="Tables" data-obj-group="table">
+            {% for t in export_objects.tables %}
+            <option value="{{ t.slug }}" data-obj-type="table" {% if selected_object_type == "table" and selected_object_slug == t.slug %}selected{% endif %}>{{ t.label }}</option>
+            {% endfor %}
+          </optgroup>
+          {% if export_objects.queries %}
+          <optgroup label="Saved Queries" data-obj-group="query">
+            {% for q in export_objects.queries %}
+            <option value="{{ q.slug }}" data-obj-type="query" {% if selected_object_type == "query" and selected_object_slug == q.slug %}selected{% endif %}>{{ q.label }}</option>
+            {% endfor %}
+          </optgroup>
+          {% endif %}
+          {% if export_objects.reports %}
+          <optgroup label="Reports" data-obj-group="report">
+            {% for r in export_objects.reports %}
+            <option value="{{ r.slug }}" data-obj-type="report" {% if selected_object_type == "report" and selected_object_slug == r.slug %}selected{% endif %}>{{ r.label }}</option>
+            {% endfor %}
+          </optgroup>
+          {% endif %}
+        </select>
+      </div>
+
+      <!-- CSV Options -->
+      <div class="mig-field" data-ext-exp-opt="csv" {% if selected_format != "csv" %}hidden style="display:none;"{% endif %}>
+        <label for="ext-exp-delim">Delimiter</label>
+        <select id="ext-exp-delim" name="delimiter">
+          {% set pre_delim = (prefill_spec.get("options") or {}).get("delimiter", ",") %}
+          <option value="," {% if pre_delim == "," %}selected{% endif %}>Comma (,)</option>
+          <option value="tab" {% if pre_delim in ("tab", "\t") %}selected{% endif %}>Tab (\t)</option>
+          <option value=";" {% if pre_delim == ";" %}selected{% endif %}>Semicolon (;)</option>
+          <option value="|" {% if pre_delim == "|" %}selected{% endif %}>Pipe (|)</option>
+        </select>
+      </div>
+      <div class="mig-field" data-ext-exp-opt="csv" {% if selected_format != "csv" %}hidden style="display:none;"{% endif %}>
+        <label for="ext-exp-enc">Text Encoding</label>
+        <select id="ext-exp-enc" name="encoding">
+          <option value="utf-8-sig" selected>UTF-8 with BOM (Excel-friendly)</option>
+          <option value="utf-8">UTF-8</option>
+          <option value="cp1252">Windows-1252 (ANSI)</option>
+        </select>
+      </div>
+
+      <!-- PDF / HTML Options -->
+      <div class="mig-field" data-ext-exp-opt="pdf html" {% if selected_format not in ("pdf", "html") %}hidden style="display:none;"{% endif %}>
+        <label for="ext-exp-orient">Page Orientation</label>
+        <select id="ext-exp-orient" name="orientation">
+          <option value="landscape" selected>Landscape</option>
+          <option value="portrait">Portrait</option>
+        </select>
+      </div>
+
+      <!-- Word Mail Merge Option -->
+      <div class="mig-field mig-field-checkbox" data-ext-exp-opt="word" {% if selected_format != "word" %}hidden style="display:none;"{% endif %}>
+        <input id="ext-exp-mm" type="checkbox" name="mail_merge_csv" value="1">
+        <label for="ext-exp-mm">Export as Word Mail-Merge CSV Data Source instead of .docx table</label>
+      </div>
+
+      <!-- Email Options -->
+      <div class="mig-field" data-ext-exp-opt="email" {% if selected_format != "email" %}hidden style="display:none;"{% endif %}>
+        <label for="ext-exp-email-to">Recipient Email(s)</label>
+        <input id="ext-exp-email-to" type="text" name="email_to" placeholder="recipient@company.com">
+      </div>
+      <div class="mig-field" data-ext-exp-opt="email" {% if selected_format != "email" %}hidden style="display:none;"{% endif %}>
+        <label for="ext-exp-email-sub">Subject</label>
+        <input id="ext-exp-email-sub" type="text" name="email_subject" placeholder="Dataset Export">
+      </div>
+
+      {% if ext_cfg.is_enabled("saved_exports") and ext_cfg.spec_storage_mode != "client_folder" %}
+      <div class="mig-field mig-field-checkbox">
+        <input id="ext-exp-save" type="checkbox" name="save_spec" value="1">
+        <label for="ext-exp-save">Save export steps to local folder</label>
+      </div>
+      <div class="mig-field">
+        <label for="ext-exp-spec-name">Saved Export Name</label>
+        <input id="ext-exp-spec-name" type="text" name="spec_name" value="{{ prefill_spec.get('name', '') }}" placeholder="e.g. Monthly Active Export">
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="mig-form-footer">
+      {% if ext_cfg.is_enabled("saved_exports") and ext_cfg.spec_storage_mode != "server_folder" %}
+      <button type="button" class="mig-btn mig-btn-secondary" onclick="window.MigShell && window.MigShell.downloadWizardSpec('export', '{{ app_slug }}')">Save Spec to PC (.json)</button>
+      {% endif %}
+      <button type="submit" class="mig-btn mig-btn-primary">Run Export</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

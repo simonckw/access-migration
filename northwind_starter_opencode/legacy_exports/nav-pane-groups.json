@@ -1,0 +1,1032 @@
+﻿{
+  "Info": {
+    "Class": "clsDbNavPaneGroup",
+    "Description": "Navigation Pane Custom Groups"
+  },
+  "Items": {
+    "Categories": [
+      {
+        "Name": "Northwind Traders 2.5",
+        "Flags": 0,
+        "Position": 2,
+        "Groups": [
+          {
+            "Name": "Admin",
+            "Flags": 2,
+            "Position": 1,
+            "Objects": [
+              {
+                "Name": "frmAbout",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              },
+              {
+                "Name": "frmAdmin",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "sfrmAdmin_DeleteTestData",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "sfrmAdmin_InternetOrders",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "sfrmAdmin_ResetDates",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "sfrmAdmin_SystemSettings",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "sfrmMainMenu_Learn",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 10
+              },
+              {
+                "Name": "NorthwindFeatures",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              },
+              {
+                "Name": "SystemSettings",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 8
+              },
+              {
+                "Name": "qryProductDetail",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 9
+              },
+              {
+                "Name": "qrySystemSettings",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              }
+            ]
+          },
+          {
+            "Name": "Customers",
+            "Flags": 2,
+            "Position": 2,
+            "Objects": [
+              {
+                "Name": "frmCustomerDetail",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "frmCustomerList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              },
+              {
+                "Name": "sfrmCustomerDetail_OrderList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "sfrmCustomerDetail_ProductList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "Customers",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              },
+              {
+                "Name": "qryCustomerList",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "qryCustomerProductSummary",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "qryOrders",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              }
+            ]
+          },
+          {
+            "Name": "Employees",
+            "Flags": 2,
+            "Position": 3,
+            "Objects": [
+              {
+                "Name": "frmEmployeeDetail",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "sfrmEmployeeDetail_OrderList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "Employees",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              },
+              {
+                "Name": "qryEmployeeDetails",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "qryEmployeeList",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "qryOrders",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              }
+            ]
+          },
+          {
+            "Name": "Main Menu",
+            "Flags": 2,
+            "Position": 4,
+            "Objects": [
+              {
+                "Name": "frmMainMenu",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "sfrmMainMenu_OrderList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "sfrmMainMenu_ProductList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "macMainMenu_UpdateSubs",
+                "Type": -32766,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "qryActiveCustomers",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              }
+            ]
+          },
+          {
+            "Name": "Orders",
+            "Flags": 2,
+            "Position": 5,
+            "Objects": [
+              {
+                "Name": "frmOrderDetails",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "sfrmAdmin_InternetOrders",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 8
+              },
+              {
+                "Name": "sfrmCustomerDetail_OrderList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 18
+              },
+              {
+                "Name": "sfrmEmployeeDetail_OrderList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              },
+              {
+                "Name": "sfrmMainMenu_OrderList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "sfrmOrderDetails",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              },
+              {
+                "Name": "sfrmOrders_ByCustomer",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "sfrmOrders_MostRecent",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              },
+              {
+                "Name": "sfrmProductDetail_OrderList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 22
+              },
+              {
+                "Name": "macFilterOrders",
+                "Type": -32766,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "modOrders",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "OrderDetails",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 23
+              },
+              {
+                "Name": "Orders",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 24
+              },
+              {
+                "Name": "OrderStatus",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 25
+              },
+              {
+                "Name": "qrycboCustomers",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 16
+              },
+              {
+                "Name": "qrycboEmployees",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 17
+              },
+              {
+                "Name": "qrycboOrderStatus",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 9
+              },
+              {
+                "Name": "qrycboProducts",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 11
+              },
+              {
+                "Name": "qryOrder",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 12
+              },
+              {
+                "Name": "qryOrderDetails",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 15
+              },
+              {
+                "Name": "qryOrders",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 13
+              },
+              {
+                "Name": "qryOrders_MostRecent_Customer",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 19
+              },
+              {
+                "Name": "qryOrders_MostRecent_Employee",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 20
+              },
+              {
+                "Name": "qryOrders_MostRecent_ModifiedOn",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 21
+              },
+              {
+                "Name": "qryOrders_MostRecent_OrderDate",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 14
+              },
+              {
+                "Name": "qryOrderTotal",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 10
+              }
+            ]
+          },
+          {
+            "Name": "Products",
+            "Flags": 2,
+            "Position": 6,
+            "Objects": [
+              {
+                "Name": "frmProductDetail",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "sfrmCustomerDetail_ProductList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              },
+              {
+                "Name": "sfrmMainMenu_ProductList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "sfrmProductDetail_OrderList",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 8
+              },
+              {
+                "Name": "Products",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 9
+              },
+              {
+                "Name": "qrycboProducts",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "qryCustomerProductSummary",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              },
+              {
+                "Name": "qryProductDetail",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "qryProductOrders",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "qryProducts",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              }
+            ]
+          },
+          {
+            "Name": "Programming",
+            "Flags": 2,
+            "Position": 7,
+            "Objects": [
+              {
+                "Name": "_Design",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 11
+              },
+              {
+                "Name": "AutoExec",
+                "Type": -32766,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              },
+              {
+                "Name": "macMainMenu_UpdateSubs",
+                "Type": -32766,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 9
+              },
+              {
+                "Name": "macOrderDetails_SetColor",
+                "Type": -32766,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              },
+              {
+                "Name": "_Design",
+                "Type": -32764,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 12
+              },
+              {
+                "Name": "clsErrorHandler",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "modDAO",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "modDebug",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "modFiles",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 10
+              },
+              {
+                "Name": "modGlobal",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "modOrders",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 8
+              },
+              {
+                "Name": "modStartup",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              },
+              {
+                "Name": "modTableDataMacro",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              }
+            ]
+          },
+          {
+            "Name": "Queries",
+            "Flags": 2,
+            "Position": 8,
+            "Objects": [
+              {
+                "Name": "qryActiveCustomers",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 22
+              },
+              {
+                "Name": "qrycboCustomers",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "qrycboEmployees",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "qrycboOrderStatus",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "qrycboProducts",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "qryCustomerList",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "qryCustomerProductSummary",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              },
+              {
+                "Name": "qryDistinctProductsThisWeek",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              },
+              {
+                "Name": "qryEmployeeDetails",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              },
+              {
+                "Name": "qryEmployeeList",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 8
+              },
+              {
+                "Name": "qryEmployeeLogin",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 9
+              },
+              {
+                "Name": "qryInvoice",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 10
+              },
+              {
+                "Name": "qryOrder",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 11
+              },
+              {
+                "Name": "qryOrderDetails",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 12
+              },
+              {
+                "Name": "qryOrders",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 13
+              },
+              {
+                "Name": "qryOrders_MostRecent_OrderDate",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 23
+              },
+              {
+                "Name": "qryProductDetail",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 14
+              },
+              {
+                "Name": "qryProductOrders",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 15
+              },
+              {
+                "Name": "qryProducts",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 16
+              },
+              {
+                "Name": "qryrptEmployeeEmailList",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 17
+              },
+              {
+                "Name": "qryrptEmployeePhoneList",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 18
+              },
+              {
+                "Name": "qrySales_SalesRep",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 19
+              },
+              {
+                "Name": "qrySales_YTD",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 20
+              },
+              {
+                "Name": "qrySystemSettings",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 21
+              }
+            ]
+          },
+          {
+            "Name": "Reports",
+            "Flags": 2,
+            "Position": 9,
+            "Objects": [
+              {
+                "Name": "sfrmMainMenu_Reports",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              },
+              {
+                "Name": "rpt_Employee_Email_List",
+                "Type": -32764,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "rpt_Employee_Phone_List",
+                "Type": -32764,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "rptInvoice",
+                "Type": -32764,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "rptSalesByEmployee",
+                "Type": -32764,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              },
+              {
+                "Name": "rptSalesByProduct",
+                "Type": -32764,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 8
+              },
+              {
+                "Name": "rptSalesByProductQuarterly",
+                "Type": -32764,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 9
+              },
+              {
+                "Name": "qryrptEmployeeEmailList",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "qryrptEmployeePhoneList",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "qryrptSalesByEmployee",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 10
+              },
+              {
+                "Name": "qryrptSalesByProduct",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              }
+            ]
+          },
+          {
+            "Name": "Startup",
+            "Flags": 2,
+            "Position": 10,
+            "Objects": [
+              {
+                "Name": "frmCredentials",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              },
+              {
+                "Name": "frmHidden",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              },
+              {
+                "Name": "frmLogin",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "frmNorthwindFeatures",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 8
+              },
+              {
+                "Name": "frmStartup",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "frmWelcome",
+                "Type": -32768,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              },
+              {
+                "Name": "AutoExec",
+                "Type": -32766,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "modStartup",
+                "Type": -32761,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "Welcome",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 9
+              },
+              {
+                "Name": "qryEmployeeLogin",
+                "Type": 5,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              }
+            ]
+          },
+          {
+            "Name": "Tables",
+            "Flags": 2,
+            "Position": 11,
+            "Objects": [
+              {
+                "Name": "Customers",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 5
+              },
+              {
+                "Name": "Employees",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 4
+              },
+              {
+                "Name": "NorthwindFeatures",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 8
+              },
+              {
+                "Name": "OrderDetails",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 0
+              },
+              {
+                "Name": "Orders",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 3
+              },
+              {
+                "Name": "OrderStatus",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 1
+              },
+              {
+                "Name": "Products",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 2
+              },
+              {
+                "Name": "SystemSettings",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 6
+              },
+              {
+                "Name": "Welcome",
+                "Type": 1,
+                "Flags": 0,
+                "Icon": 0,
+                "Position": 7
+              }
+            ]
+          },
+          {
+            "Name": "Unassigned Objects",
+            "Flags": 4,
+            "Position": 12,
+            "Objects": [
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryOrders"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 199
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Orders",
+          "Alias": "",
+          "Left": 253,
+          "Top": 25,
+          "Right": 430,
+          "Bottom": 229,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Customers",
+          "Alias": "",
+          "Left": 491,
+          "Top": 170,
+          "Right": 635,
+          "Bottom": 314,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "OrderStatus",
+          "Alias": "",
+          "Left": 34,
+          "Top": 128,
+          "Right": 161,
+          "Bottom": 266,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryOrderTotal",
+          "Alias": "",
+          "Left": 36,
+          "Top": 10,
+          "Right": 158,
+          "Bottom": 112,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qrycboEmployees",
+          "Alias": "",
+          "Left": 499,
+          "Top": 5,
+          "Right": 643,
+          "Bottom": 149,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

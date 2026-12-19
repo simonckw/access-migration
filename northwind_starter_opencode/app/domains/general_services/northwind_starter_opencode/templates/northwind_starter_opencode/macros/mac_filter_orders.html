@@ -1,0 +1,27 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import page_header, alert_banner %}
+{% if not is_htmx_partial %}{% block title %}{{ macro_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% call page_header(macro_meta.label, "Macro Governance Panel") %}
+  <span class="mig-badge">{{ macro_meta.classification }}</span>
+{% endcall %}
+
+{% if macro_meta.classification == "asm05_prohibited" %}
+  {{ alert_banner("conflict", "Retired per ASM-05", "Dynamic user-saved SQL filter macros (ApplyFilter) are retired. Use Tabulator headerFilter or request an IT-authored view.") }}
+{% elif macro_meta.classification == "ui_only" %}
+  {{ alert_banner("info", "UI-Only Macro", "Documented in UI_MACRO_NOTES.md; navigation and control actions are handled directly by the web shell.") }}
+{% else %}
+  {{ alert_banner("info", "Business Macro — Stage 4b Implementation Hook", "Port workflow steps into services/domain_service.py with AUDIT_FIELD_LOG before enabling execution.") }}
+{% endif %}
+
+<div class="mig-card">
+  <strong>Detected Legacy Actions</strong>
+  <ul>
+    {% for act in macro_meta.actions %}
+    <li><code>{{ act }}</code></li>
+    {% else %}
+    <li>No actions parsed.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

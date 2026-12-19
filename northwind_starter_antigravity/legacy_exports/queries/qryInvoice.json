@@ -1,0 +1,74 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryInvoice"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 194
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Orders",
+          "Alias": "",
+          "Left": 220,
+          "Top": 23,
+          "Right": 364,
+          "Bottom": 225,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "OrderDetails",
+          "Alias": "",
+          "Left": 409,
+          "Top": 16,
+          "Right": 553,
+          "Bottom": 160,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Customers",
+          "Alias": "",
+          "Left": 18,
+          "Top": 16,
+          "Right": 176,
+          "Bottom": 254,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Products",
+          "Alias": "",
+          "Left": 589,
+          "Top": 9,
+          "Right": 733,
+          "Bottom": 157,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Employees",
+          "Alias": "",
+          "Left": 421,
+          "Top": 169,
+          "Right": 565,
+          "Bottom": 246,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

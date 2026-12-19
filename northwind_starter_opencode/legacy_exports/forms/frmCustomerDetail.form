@@ -1,0 +1,1139 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    AutoCenter = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =18360
+    DatasheetFontHeight =11
+    ItemSuffix =239
+    Right =50000
+    Bottom =50000
+    AfterInsert ="[Event Procedure]"
+    BeforeDelConfirm ="[Event Procedure]"
+    AfterDelConfirm ="[Event Procedure]"
+    RecSrcDt = Begin
+        0xab610e146fdde540
+    End
+    RecordSource ="qryCustomerList"
+    Caption ="Customer Details"
+    OnCurrent ="[Event Procedure]"
+    OnDelete ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Calibri"
+    OnLoad ="[Event Procedure]"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    NavigationCaption ="Customers"
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            SizeMode =3
+            PictureAlignment =2
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            FontSize =11
+            FontWeight =400
+            FontName ="Calibri"
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =2
+            ForeShade =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Subform
+            BorderLineStyle =0
+            BorderThemeColorIndex =1
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            BorderShade =65.0
+            ShowPageHeaderAndPageFooter =1
+        End
+        Begin Attachment
+            BackStyle =0
+            BorderLineStyle =0
+            PictureSizeMode =3
+            Width =4800
+            Height =3840
+            LabelX =-1800
+            AddColon =0
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =1260
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            BackShade =45.0
+            Begin
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    Top =840
+                    Width =18360
+                    Height =420
+                    BorderColor =12632256
+                    Name ="boxHeaderControls"
+                    GridlineColor =0
+                    HorizontalAnchor =2
+                    BackThemeColorIndex =4
+                    BorderThemeColorIndex =-1
+                    BorderShade =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                End
+                Begin Image
+                    PictureType =2
+                    Left =120
+                    Top =60
+                    Width =720
+                    Height =720
+                    Name ="imgNorthwindTradersLogo"
+                    ControlTipText ="Northwind Traders Logo"
+                    Picture ="NW2Logo"
+                    TabIndex =4
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =930
+                    Top =60
+                    Width =4140
+                    Height =720
+                    FontSize =18
+                    FontWeight =700
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Auto_Header0"
+                    Caption ="Customer Details"
+                    FontName ="Calibri Light"
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ThemeFontIndex =0
+                    BorderThemeColorIndex =2
+                    BorderTint =100.0
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin CommandButton
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    AccessKey =65
+                    Left =13740
+                    Top =900
+                    Width =1800
+                    FontSize =13
+                    FontWeight =700
+                    Name ="cmdAddCustomer"
+                    Caption ="&Add Customer"
+                    OnClick ="[Event Procedure]"
+                    UnicodeAccessKey =65
+                    HorizontalAnchor =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    Left =240
+                    Top =900
+                    Width =2880
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="cmdEmailList"
+                    Caption ="Email Customer List"
+                    StatusBarText ="Email"
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =4
+                        Begin
+                            Action ="RunCommand"
+                            Argument ="173"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdEmailList\" Event=\"OnClick\" xmlns=\"http://schemas.micr"
+                                "osoft.com/office/accessservices/2009/11/application\"><Statements><Action Name=\""
+                                "RunMenuCommand\"><Argument Name="
+                        End
+                        Begin
+                            Comment ="_AXL:\"Command\">Send</Argument></Action></Statements></UserInterfaceMacro>"
+                        End
+                    End
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    AccessKey =68
+                    Left =16080
+                    Top =900
+                    Width =2160
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="cmdDeleteCustomer"
+                    Caption ="&Delete Customer"
+                    OnClick ="[Event Procedure]"
+                    UnicodeAccessKey =68
+                    HorizontalAnchor =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    FontUnderline = NotDefault
+                    OverlapFlags =85
+                    AccessKey =73
+                    PictureType =2
+                    Left =17759
+                    Top =240
+                    Width =360
+                    TabIndex =3
+                    Name ="cmdInfo"
+                    Caption ="&Info"
+                    ControlTipText ="Northwind Traders Form Documentation"
+                    Picture ="Help"
+                    HyperlinkAddress ="https://support.microsoft.com/office/northwind-2-0-starter-edition-customers-2cf"
+                        "0c7b1-fe43-4abe-95ad-d8b142378cae"
+                    UnicodeAccessKey =73
+                    HorizontalAnchor =1
+                    BackStyle =0
+                    ForeThemeColorIndex =10
+                    ForeTint =100.0
+                    Gradient =0
+                    OldBorderStyle =0
+                End
+            End
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =7260
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            BackThemeColorIndex =1
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =9840
+                    Top =3000
+                    Width =3120
+                    Height =300
+                    FontSize =9
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblZoomTip"
+                    Caption ="TIP: Use Shift+F2 for Zoom window"
+                    BottomPadding =150
+                    RowStart =3
+                    RowEnd =3
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =6360
+                    Top =1200
+                    Width =3240
+                    Height =360
+                    ColumnOrder =1
+                    TabIndex =8
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtPrimaryContactLastName"
+                    ControlSource ="PrimaryContactLastName"
+                    BottomPadding =150
+                    RowStart =2
+                    RowEnd =2
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =4680
+                            Top =1200
+                            Width =1620
+                            Height =300
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="lbltxtPrimaryContactLastName"
+                            Caption ="Last Name"
+                            BottomPadding =150
+                            RowStart =2
+                            RowEnd =2
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =6360
+                    Top =720
+                    Width =3240
+                    Height =360
+                    ColumnOrder =0
+                    TabIndex =7
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtPrimaryContactFirstName"
+                    ControlSource ="PrimaryContactFirstName"
+                    BottomPadding =150
+                    RowStart =3
+                    RowEnd =3
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =4680
+                            Top =720
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="lbltxtPrimaryContactFirstName"
+                            Caption ="First Name"
+                            BottomPadding =150
+                            RowStart =3
+                            RowEnd =3
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =6360
+                    Top =2160
+                    Width =2640
+                    Height =360
+                    ColumnWidth =2400
+                    ColumnOrder =3
+                    TabIndex =10
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtPrimaryContactEmailAddress"
+                    ControlSource ="PrimaryContactEmailAddress"
+                    BottomPadding =150
+                    RowStart =4
+                    RowEnd =4
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =4680
+                            Top =2160
+                            Width =1620
+                            Height =300
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="lbltxtEmailAddress"
+                            Caption ="Email Address"
+                            BottomPadding =150
+                            RowStart =4
+                            RowEnd =4
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =6360
+                    Top =1680
+                    Width =3240
+                    Height =360
+                    ColumnWidth =2295
+                    ColumnOrder =2
+                    TabIndex =9
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtPrimaryContactJobTitle"
+                    ControlSource ="PrimaryContactJobTitle"
+                    BottomPadding =150
+                    RowStart =5
+                    RowEnd =5
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =4680
+                            Top =1680
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="lbltxtPrimaryContactJobTitle"
+                            Caption ="Job Title"
+                            BottomPadding =150
+                            RowStart =5
+                            RowEnd =5
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =6360
+                    Top =2640
+                    Width =3240
+                    Height =360
+                    ColumnOrder =4
+                    TabIndex =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtBusinessPhone"
+                    ControlSource ="BusinessPhone"
+                    InputMask ="000\\-000\\-0000\\ CCCCCCCC;;"
+                    BottomPadding =150
+                    RowStart =6
+                    RowEnd =6
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =4680
+                            Top =2640
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="lbltxtBusinessPhone"
+                            Caption ="Business Phone"
+                            BottomPadding =150
+                            RowStart =6
+                            RowEnd =6
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    EnterKeyBehavior = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =87
+                    TextAlign =1
+                    Left =9840
+                    Top =1800
+                    Width =8340
+                    Height =1200
+                    ColumnOrder =7
+                    TabIndex =14
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtNotes"
+                    ControlSource ="Notes"
+                    ControlTipText ="TIP: Use Shift+F2 for Zoom window"
+                    BottomPadding =150
+                    RowStart =6
+                    RowEnd =6
+                    ColumnStart =3
+                    ColumnEnd =3
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            TextAlign =1
+                            Left =9840
+                            Top =1440
+                            Width =840
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="lbltxtNotes"
+                            Caption ="Notes"
+                            BottomPadding =150
+                            RowStart =6
+                            RowEnd =6
+                            ColumnStart =2
+                            ColumnEnd =2
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =5460
+                    Top =180
+                    Width =1980
+                    Height =420
+                    FontSize =14
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblDetailHeaderPrimaryContact"
+                    Caption ="Primary Contact"
+                    BorderThemeColorIndex =1
+                    BorderTint =100.0
+                    BorderShade =95.0
+                    ForeThemeColorIndex =4
+                    ForeTint =100.0
+                End
+                Begin Subform
+                    OverlapFlags =87
+                    Left =660
+                    Top =4080
+                    Width =7620
+                    Height =3060
+                    TabIndex =16
+                    Name ="sfrmCustomerDetail_OrderList"
+                    SourceObject ="Form.sfrmCustomerDetail_OrderList"
+                    LinkChildFields ="CustomerID"
+                    LinkMasterFields ="CustomerID"
+                    VerticalAnchor =2
+                End
+                Begin TextBox
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =660
+                    Top =3660
+                    Width =7620
+                    Height =420
+                    ColumnOrder =9
+                    FontSize =14
+                    TabIndex =15
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    BorderColor =15921906
+                    Name ="lblDetailHeaderCustomerOrders"
+                    ControlSource ="=\"Orders for \" & [CustomerName]"
+                    BorderShade =95.0
+                    ForeThemeColorIndex =4
+                    ForeTint =100.0
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1320
+                    Top =1200
+                    Width =3240
+                    Height =360
+                    ColumnWidth =3915
+                    TabIndex =1
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtCustomerName"
+                    ControlSource ="CustomerName"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =120
+                            Top =1200
+                            Width =1140
+                            Height =300
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lbltxtCustomerName"
+                            Caption ="Customer"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1320
+                    Top =1680
+                    Width =3240
+                    Height =360
+                    ColumnWidth =1920
+                    TabIndex =2
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtAddress"
+                    ControlSource ="Address"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =120
+                            Top =1680
+                            Width =1140
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lbltxtAddress"
+                            Caption ="Address"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1320
+                    Top =2160
+                    Width =3240
+                    Height =360
+                    TabIndex =3
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtCity"
+                    ControlSource ="City"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =120
+                            Top =2160
+                            Width =1140
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lbltxtCity"
+                            Caption ="City"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1320
+                    Top =2640
+                    Width =780
+                    Height =360
+                    TabIndex =4
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtState"
+                    ControlSource ="State"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =120
+                            Top =2640
+                            Width =1140
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lbltxtState"
+                            Caption ="State"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2760
+                    Top =2640
+                    Width =1800
+                    Height =360
+                    TabIndex =5
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtZip"
+                    ControlSource ="Zip"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =2280
+                            Top =2640
+                            Width =420
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lbltxtZip"
+                            Caption ="Zip"
+                        End
+                    End
+                End
+                Begin TextBox
+                    FontUnderline = NotDefault
+                    IsHyperlink = NotDefault
+                    OverlapFlags =93
+                    IMESentenceMode =3
+                    Left =10740
+                    Top =600
+                    Width =4380
+                    Height =360
+                    ColumnWidth =3795
+                    TabIndex =13
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtWebsite"
+                    ControlSource ="Website"
+                    StatusBarText ="Ctrl + Click takes you to the webpage"
+                    OnDblClick ="[Event Procedure]"
+                    ControlTipText ="Ctrl + Click takes you to the webpage"
+                    ForeThemeColorIndex =10
+                    ForeTint =100.0
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =9840
+                            Top =600
+                            Width =840
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lbltxtWebsite"
+                            Caption ="Website"
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1020
+                    Top =180
+                    Width =1200
+                    Height =420
+                    FontSize =14
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblDetailHeaderCustomer"
+                    Caption ="Customer"
+                    BorderThemeColorIndex =1
+                    BorderTint =100.0
+                    BorderShade =95.0
+                    ForeThemeColorIndex =4
+                    ForeTint =100.0
+                End
+                Begin Subform
+                    OverlapFlags =87
+                    Left =9840
+                    Top =4080
+                    Width =8340
+                    Height =3060
+                    TabIndex =18
+                    Name ="sfrmCustomerDetail_ProductList"
+                    SourceObject ="Form.sfrmCustomerDetail_ProductList"
+                    LinkChildFields ="CustomerID"
+                    LinkMasterFields ="CustomerID"
+                    VerticalAnchor =2
+                End
+                Begin TextBox
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =9840
+                    Top =3660
+                    Width =8340
+                    Height =420
+                    FontSize =14
+                    TabIndex =17
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    BorderColor =15921906
+                    Name ="lblDetailHeaderCustomerProducts"
+                    ControlSource ="=\"Products for \" & [CustomerName]"
+                    BorderShade =95.0
+                    ForeThemeColorIndex =4
+                    ForeTint =100.0
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    AccessKey =77
+                    Left =1320
+                    Top =3060
+                    Width =3240
+                    FontSize =14
+                    TabIndex =6
+                    Name ="cmdClickToMap"
+                    Caption ="Click to &Map"
+                    OnClick ="[Event Procedure]"
+                    UnicodeAccessKey =77
+                    GridlineColor =-2147483609
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                    Shape =0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =0
+                    BorderThemeColorIndex =-1
+                    BorderTint =100.0
+                    ThemeFontIndex =-1
+                    HoverColor =12874308
+                    HoverTint =100.0
+                    PressedColor =16777215
+                    PressedThemeColorIndex =-1
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =100.0
+                    PressedForeColor =16777215
+                    PressedForeThemeColorIndex =-1
+                    PressedForeTint =100.0
+                    Overlaps =1
+                End
+                Begin Label
+                    OverlapFlags =87
+                    TextAlign =1
+                    Left =10740
+                    Top =960
+                    Width =3120
+                    Height =300
+                    FontSize =9
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblWebsiteTip"
+                    Caption ="TIP: Right Click to Edit the Hyperlink"
+                    BottomPadding =150
+                    RowStart =3
+                    RowEnd =3
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =1320
+                    Top =720
+                    Height =360
+                    LeftMargin =29
+                    TopMargin =21
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtCustomerID"
+                    ControlSource ="CustomerID"
+                    DatasheetCaption ="CustomerID"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =60
+                            Top =720
+                            Width =1200
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lblCustomerID"
+                            Caption ="CustomerID"
+                        End
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =9120
+                    Top =2160
+                    Width =480
+                    TabIndex =11
+                    Name ="cmdEmail"
+                    OnClick ="[Event Procedure]"
+                    ImageData = Begin
+                        0x2800000010000000100000000100200000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x000000000000000000000000727272ff727272ff727272ff727272ff727272ff ,
+                        0x727272ff727272ff727272ff727272ff727272ff727272ff727272ff727272ff ,
+                        0x727272ff0000000000000000727272ffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0x727272ff0000000000000000727272ffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0x727272ff0000000000000000727272ffffffffffb3b3b3ffb3b3b3ffb3b3b3ff ,
+                        0xb3b3b3ffb3b3b3ffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0x727272ff0000000000000000727272ffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0x727272ff0000000000000000727272ffffffffffb3b3b3ffb3b3b3ffb3b3b3ff ,
+                        0xb3b3b3ffb3b3b3ffb3b3b3ffffffffffffffffffffffffffffffffffffffffff ,
+                        0x727272ff0000000000000000727272ffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffb17d4affb17d4affffffffff ,
+                        0x727272ff0000000000000000727272ffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffb17d4affb17d4affffffffff ,
+                        0x727272ff0000000000000000727272ffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0x727272ff0000000000000000727272ff727272ff727272ff727272ff727272ff ,
+                        0x727272ff727272ff727272ff727272ff727272ff727272ff727272ff727272ff ,
+                        0x727272ff00000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    Gradient =0
+                    BackThemeColorIndex =1
+                    BackTint =100.0
+                End
+            End
+        End
+        Begin FormFooter
+            Height =315
+            Name ="FormFooter"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =3
+            Begin
+                Begin TextBox
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =3
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =7440
+                    Width =10740
+                    Height =315
+                    FontSize =9
+                    LeftMargin =44
+                    TopMargin =22
+                    RightMargin =44
+                    BottomMargin =30
+                    ForeColor =8355711
+                    Name ="txtModified"
+                    ControlSource ="=IIf(Nz([AddedBy],\"\")>\"\",\"Added by \" & [AddedBy],\"\") & IIf(Nz([AddedOn],"
+                        "0)>0,\" on \" & [AddedOn] & \";\",\"\") & IIf(Nz([ModifiedBy],\"\")>\"\",\" Last"
+                        " changed by \" & [ModifiedBy],\"\") & IIf(Nz([ModifiedOn],0)>0,\" on \" & [Modif"
+                        "iedOn],\"\")"
+                    HorizontalAnchor =1
+                    VerticalAnchor =1
+                    BorderThemeColorIndex =0
+                    BorderTint =50.0
+                    BorderShade =100.0
+                    ForeTint =50.0
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "frmCustomerDetail.cls"

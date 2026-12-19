@@ -1,0 +1,195 @@
+{# Reusable Enterprise UI Macros (SPEC-07) — import via {% from "ui_shell/macros.html" import ... %} #}
+
+{% macro page_header(title, subtitle="") -%}
+<div class="mig-page-header">
+  <div>
+    <h1 class="mig-page-title">{{ title }}</h1>
+    {% if subtitle %}<p class="mig-page-subtitle">{{ subtitle }}</p>{% endif %}
+  </div>
+  {% if caller is defined %}
+  <div class="mig-page-actions">{{ caller() }}</div>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro alert_banner(kind, title, message="") -%}
+<div class="mig-alert mig-alert-{{ kind }}" role="alert">
+  <strong>{{ title }}</strong>{% if message %} — {{ message }}{% endif %}
+  {% if caller is defined %}{{ caller() }}{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro status_badge(label, tone="neutral") -%}
+<span class="mig-badge{% if tone != 'neutral' %} mig-badge-{{ tone }}{% endif %}">{{ label }}</span>
+{%- endmacro %}
+
+{% macro form_field(name, label, value="", field_type="text", required=False, error="", readonly=False, full_width=False, placeholder="") -%}
+<div class="mig-field{% if full_width %} mig-field-full{% endif %}">
+  <label for="field-{{ name }}">{{ label }}{% if required %}<span class="mig-required">*</span>{% endif %}</label>
+  {% if field_type == "textarea" %}
+  <textarea id="field-{{ name }}" name="{{ name }}" rows="3"{% if required %} required{% endif %}{% if readonly %} readonly{% endif %}{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}>{{ value if value is not none else "" }}</textarea>
+  {% else %}
+  <input
+    id="field-{{ name }}"
+    name="{{ name }}"
+    type="{{ 'text' if field_type == 'search' else field_type }}"
+    value="{{ value if value is not none else '' }}"
+    {% if required %}required{% endif %}
+    {% if readonly %}readonly{% endif %}
+    {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+  >
+  {% endif %}
+  {% if error %}<span class="mig-field-error">{{ error }}</span>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro empty_state(title, description="") -%}
+<div class="mig-empty-state">
+  <strong>{{ title }}</strong>
+  {% if description %}<p class="mig-page-subtitle">{{ description }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{# Shared MS Access-Style Bottom Record Navigation Bar (FIND-039) — reused by Bound Forms, Tables, and Datasheets #}
+{% macro record_navigation_bar(
+    mode="form",
+    caption="Record",
+    nav_id="",
+    form_base_url="",
+    record_nav=None,
+    can_add=False,
+    new_url="",
+    new_onclick="",
+    grid_selector="",
+    api_url=""
+) -%}
+{% set rn = record_nav or {} %}
+{% set total_val = rn.get("total", 0) %}
+{% set pos_val = rn.get("pos", 0) %}
+{% set search_q = rn.get("search_q", "") or "" %}
+{% set is_filtered = rn.get("is_filtered", False) or (search_q != "") %}
+{% set q_suffix = ("?q=" ~ (search_q | urlencode)) if search_q else "" %}
+<div
+  {% if nav_id %}id="{{ nav_id }}"{% endif %}
+  class="mig-acc-nav-bar mig-record-nav"
+  data-mig-record-nav-bar
+  data-nav-mode="{{ mode }}"
+  {% if grid_selector %}data-grid-selector="{{ grid_selector }}"{% endif %}
+  {% if api_url %}data-api-url="{{ api_url }}"{% endif %}
+  {% if form_base_url %}data-form-base-url="{{ form_base_url }}"{% endif %}
+  {% if search_q %}data-search-q="{{ search_q }}"{% endif %}
+>
+  <div class="mig-acc-nav-group">
+    <span class="mig-acc-nav-caption">{{ caption }}:</span>
+    {% if mode == "form" %}
+      {% if rn.get("first_pk") is not none and (pos_val > 1 or pos_val == 0) %}
+        <a class="mig-acc-nav-btn" data-nav-action="first" title="First Record" aria-label="First Record" href="{{ form_base_url }}/{{ rn.first_pk }}{{ q_suffix }}" hx-get="{{ form_base_url }}/{{ rn.first_pk }}{{ q_suffix }}" hx-target="#mig-workspace" hx-push-url="true">&#124;&#9664;</a>
+      {% else %}
+        <button type="button" class="mig-acc-nav-btn" data-nav-action="first" title="First Record" aria-label="First Record" disabled>&#124;&#9664;</button>
+      {% endif %}
+
+      {% if rn.get("prev_pk") is not none %}
+        <a class="mig-acc-nav-btn" data-nav-action="prev" title="Previous Record" aria-label="Previous Record" href="{{ form_base_url }}/{{ rn.prev_pk }}{{ q_suffix }}" hx-get="{{ form_base_url }}/{{ rn.prev_pk }}{{ q_suffix }}" hx-target="#mig-workspace" hx-push-url="true">&#9664;</a>
+      {% elif pos_val == 0 and rn.get("last_pk") is not none %}
+        <a class="mig-acc-nav-btn" data-nav-action="prev" title="Previous Record" aria-label="Previous Record" href="{{ form_base_url }}/{{ rn.last_pk }}{{ q_suffix }}" hx-get="{{ form_base_url }}/{{ rn.last_pk }}{{ q_suffix }}" hx-target="#mig-workspace" hx-push-url="true">&#9664;</a>
+      {% else %}
+        <button type="button" class="mig-acc-nav-btn" data-nav-action="prev" title="Previous Record" aria-label="Previous Record" disabled>&#9664;</button>
+      {% endif %}
+
+      <input
+        type="text"
+        inputmode="numeric"
+        class="mig-acc-nav-pos"
+        data-nav-pos
+        value="{{ pos_val if pos_val else (total_val + 1 if total_val else 0) }}"
+        aria-label="Current record number"
+        title="Current record — type a number and press Enter"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();var b=this.closest('[data-mig-record-nav-bar]');window.MigShell&&b&&window.MigShell.jumpFormRecord(b.getAttribute('data-form-base-url')||'',this.value,b.getAttribute('data-search-q')||'');}"
+      >
+      <span class="mig-acc-nav-total">of <span data-nav-total>{{ total_val }}</span></span>
+
+      {% if rn.get("next_pk") is not none %}
+        <a class="mig-acc-nav-btn" data-nav-action="next" title="Next Record" aria-label="Next Record" href="{{ form_base_url }}/{{ rn.next_pk }}{{ q_suffix }}" hx-get="{{ form_base_url }}/{{ rn.next_pk }}{{ q_suffix }}" hx-target="#mig-workspace" hx-push-url="true">&#9654;</a>
+      {% else %}
+        <button type="button" class="mig-acc-nav-btn" data-nav-action="next" title="Next Record" aria-label="Next Record" disabled>&#9654;</button>
+      {% endif %}
+
+      {% if rn.get("last_pk") is not none and (pos_val == 0 or pos_val < total_val) %}
+        <a class="mig-acc-nav-btn" data-nav-action="last" title="Last Record" aria-label="Last Record" href="{{ form_base_url }}/{{ rn.last_pk }}{{ q_suffix }}" hx-get="{{ form_base_url }}/{{ rn.last_pk }}{{ q_suffix }}" hx-target="#mig-workspace" hx-push-url="true">&#9654;&#124;</a>
+      {% else %}
+        <button type="button" class="mig-acc-nav-btn" data-nav-action="last" title="Last Record" aria-label="Last Record" disabled>&#9654;&#124;</button>
+      {% endif %}
+
+      {% if can_add and new_url %}
+        <a class="mig-acc-nav-btn mig-acc-nav-new" data-nav-action="new" title="New (blank) record" aria-label="New (blank) record" href="{{ new_url }}" hx-get="{{ new_url }}" hx-target="#mig-workspace">&#9654;&#42;</a>
+      {% else %}
+        <button type="button" class="mig-acc-nav-btn mig-acc-nav-new" data-nav-action="new" title="New (blank) record" aria-label="New (blank) record" disabled>&#9654;&#42;</button>
+      {% endif %}
+    {% else %}
+      <button type="button" class="mig-acc-nav-btn" data-nav-action="first" title="First Record" aria-label="First Record" disabled>&#124;&#9664;</button>
+      <button type="button" class="mig-acc-nav-btn" data-nav-action="prev" title="Previous Record" aria-label="Previous Record" disabled>&#9664;</button>
+      <input
+        type="text"
+        inputmode="numeric"
+        class="mig-acc-nav-pos"
+        data-nav-pos
+        value="0"
+        aria-label="Current record number"
+        title="Current record — type a number and press Enter"
+      >
+      <span class="mig-acc-nav-total">of <span data-nav-total>0</span></span>
+      <button type="button" class="mig-acc-nav-btn" data-nav-action="next" title="Next Record" aria-label="Next Record" disabled>&#9654;</button>
+      <button type="button" class="mig-acc-nav-btn" data-nav-action="last" title="Last Record" aria-label="Last Record" disabled>&#9654;&#124;</button>
+      {% if can_add and new_onclick %}
+        <button type="button" class="mig-acc-nav-btn mig-acc-nav-new" data-nav-action="new" title="New (blank) record" aria-label="New (blank) record" onclick="{{ new_onclick }}">&#9654;&#42;</button>
+      {% elif can_add and new_url %}
+        <a class="mig-acc-nav-btn mig-acc-nav-new" data-nav-action="new" title="New (blank) record" aria-label="New (blank) record" data-mig-doc-tab-trigger href="{{ new_url }}" hx-get="{{ new_url }}" hx-target="#mig-workspace" hx-push-url="true">&#9654;&#42;</a>
+      {% else %}
+        <button type="button" class="mig-acc-nav-btn mig-acc-nav-new" data-nav-action="new" title="New (blank) record" aria-label="New (blank) record" disabled>&#9654;&#42;</button>
+      {% endif %}
+    {% endif %}
+
+    <span class="mig-acc-nav-sep" aria-hidden="true"></span>
+
+    {% if mode == "form" %}
+      {% if is_filtered %}
+        <a class="mig-acc-nav-filter is-filtered" data-nav-filter-btn title="Click to clear filter" href="{{ form_base_url }}" hx-get="{{ form_base_url }}" hx-target="#mig-workspace" hx-push-url="true">&#9906; Filtered</a>
+      {% else %}
+        <button type="button" class="mig-acc-nav-filter" data-nav-filter-btn title="No active filter" disabled>&#9906; No Filter</button>
+      {% endif %}
+    {% else %}
+      <button type="button" class="mig-acc-nav-filter" data-nav-filter-btn title="Toggle active filter" disabled>&#9906; No Filter</button>
+      <span class="mig-acc-nav-sel" data-nav-sel-wrap hidden>
+        <span data-nav-sel-count>0 selected</span>
+        <button type="button" class="mig-acc-nav-sel-clear" data-nav-sel-clear title="Clear row selection" aria-label="Clear selection">&times;</button>
+      </span>
+    {% endif %}
+  </div>
+
+  <div class="mig-acc-nav-group">
+    {% if mode == "form" %}
+      <input
+        type="text"
+        autocomplete="off"
+        class="mig-acc-nav-search"
+        data-nav-search
+        value="{{ search_q }}"
+        placeholder="Search"
+        aria-label="Search records"
+        title="Search across records and press Enter"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();var b=this.closest('[data-mig-record-nav-bar]');window.MigShell&&b&&window.MigShell.searchFormRecords(b.getAttribute('data-form-base-url')||'',this.value);}"
+      >
+    {% else %}
+      <input
+        type="text"
+        autocomplete="off"
+        class="mig-acc-nav-search"
+        data-nav-search
+        placeholder="Search"
+        aria-label="Search records"
+        title="Search across records"
+      >
+    {% endif %}
+  </div>
+</div>
+{%- endmacro %}

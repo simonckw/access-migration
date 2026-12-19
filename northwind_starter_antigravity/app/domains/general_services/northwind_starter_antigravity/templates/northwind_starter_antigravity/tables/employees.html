@@ -1,0 +1,433 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ table_meta.title }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+<span class="mig-page-title" hidden>{{ table_meta.title }}</span>
+<div class="mig-acc-form-frame is-full-width mig-grid-access-nav">
+  <div id="grid-employees" class="tabulator"></div>
+  {{ record_navigation_bar(
+    mode="grid",
+    caption="Record",
+    nav_id="nav-table-employees",
+    can_add=can_edit,
+    new_onclick="openCreateModal_employees()",
+    grid_selector="#grid-employees",
+    api_url="/apps/general_services/northwind_starter_antigravity/api/tables/employees",
+  ) }}
+</div>
+
+<script>
+(function () {
+  const apiUrl = "/apps/general_services/northwind_starter_antigravity/api/tables/employees";
+  const pkField = "employee_id";
+  const csrfToken = "{{ csrf_token | default('') }}";
+  const columns = [
+  {
+    "title": "EmployeeID",
+    "field": "employee_id",
+    "width": 122,
+    "minWidth": 122,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "hozAlign": "right",
+    "cssClass": "mig-num"
+  },
+  {
+    "title": "First Name",
+    "field": "first_name",
+    "width": 145,
+    "minWidth": 122,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "Last Name",
+    "field": "last_name",
+    "width": 145,
+    "minWidth": 114,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "NameFirstLast",
+    "field": "full_name_fnln",
+    "width": 146,
+    "minWidth": 146,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "NameLastFirst",
+    "field": "full_name_lnfn",
+    "width": 146,
+    "minWidth": 146,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "Email",
+    "field": "email_address",
+    "width": 287,
+    "minWidth": 85,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "Job Title",
+    "field": "job_title",
+    "width": 209,
+    "minWidth": 114,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "Primary Phone",
+    "field": "primary_phone",
+    "width": 146,
+    "minWidth": 146,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "Secondary Phone",
+    "field": "secondary_phone",
+    "width": 162,
+    "minWidth": 162,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "Title",
+    "field": "title",
+    "width": 145,
+    "minWidth": 85,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "list",
+    "editorParams": {
+      "values": [
+        "Mr.",
+        "Ms.",
+        "Dr."
+      ],
+      "clearable": true
+    }
+  },
+  {
+    "title": "Notes",
+    "field": "notes",
+    "width": 227,
+    "minWidth": 85,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "WindowsUserName",
+    "field": "windows_user_name",
+    "width": 162,
+    "minWidth": 162,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "AddedBy",
+    "field": "added_by",
+    "width": 98,
+    "minWidth": 98,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "AddedOn",
+    "field": "added_on",
+    "width": 98,
+    "minWidth": 98,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migDate",
+    "editor": "date"
+  },
+  {
+    "title": "ModifiedBy",
+    "field": "modified_by",
+    "width": 220,
+    "minWidth": 122,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "ModifiedOn",
+    "field": "modified_on",
+    "width": 122,
+    "minWidth": 122,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migDate",
+    "editor": "date"
+  }
+];
+  const modalFields = [
+  {
+    "field": "first_name",
+    "title": "First Name",
+    "py_type": "str",
+    "nullable": false,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "last_name",
+    "title": "Last Name",
+    "py_type": "str",
+    "nullable": false,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "full_name_fnln",
+    "title": "NameFirstLast",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "full_name_lnfn",
+    "title": "NameLastFirst",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "email_address",
+    "title": "Email",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "job_title",
+    "title": "Job Title",
+    "py_type": "str",
+    "nullable": false,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "primary_phone",
+    "title": "Primary Phone",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "secondary_phone",
+    "title": "Secondary Phone",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "title",
+    "title": "Title",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [
+      "Mr.",
+      "Ms.",
+      "Dr."
+    ],
+    "default_value": null
+  },
+  {
+    "field": "notes",
+    "title": "Notes",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "windows_user_name",
+    "title": "WindowsUserName",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "added_by",
+    "title": "AddedBy",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "added_on",
+    "title": "AddedOn",
+    "py_type": "datetime",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "modified_by",
+    "title": "ModifiedBy",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "modified_on",
+    "title": "ModifiedOn",
+    "py_type": "datetime",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  }
+];
+  columns.forEach(function (c) {
+    if (c.editor === "date" && window.MigShell && window.MigShell.dateEditor) {
+      c.editor = window.MigShell.dateEditor;
+    }
+  });
+
+  let grid = null;
+  const gridOpts = {
+    ajaxURL: apiUrl,
+    ajaxResponse: function (_url, _params, resp) {
+      if (grid && grid._migRecordNavUpdateMeta) grid._migRecordNavUpdateMeta(resp);
+      return resp;
+    },
+    layout: "fitDataFill",
+    resizableColumns: true,
+    headerTooltip: true,
+    height: "calc(100vh - 235px)",
+    pagination: true,
+    paginationMode: "remote",
+    paginationSize: 100,
+    filterMode: "remote",
+    sortMode: "remote",
+    headerFilterLiveFilterDelay: 250,
+    placeholder: "No matching records found.",
+    columns: columns,
+  };
+  grid = (window.MigShell && window.MigShell.mountTabulator)
+    ? window.MigShell.mountTabulator("#grid-employees", gridOpts)
+    : new Tabulator("#grid-employees", gridOpts);
+  grid._migEditableFields = modalFields;
+  grid._migPkField = pkField;
+  grid._migReadOnly = false;
+
+  if (window.MigShell && window.MigShell.attachGridRecordNav) {
+    window.MigShell.attachGridRecordNav(grid, "#nav-table-employees", {apiUrl: apiUrl, pageSize: 100});
+  }
+
+  grid.on("cellEdited", async function (cell) {
+    const row = cell.getRow().getData();
+    const field = cell.getField();
+    const rawVal = cell.getValue();
+    const sendVal = rawVal === "" ? null : rawVal;
+    const res = await fetch(apiUrl + "/" + encodeURIComponent(row[pkField]), {
+      method: "PATCH",
+      headers: {"Content-Type": "application/json", "X-CSRF-Token": csrfToken},
+      body: JSON.stringify({[field]: sendVal, version: row.version}),
+    });
+    if (res.ok) {
+      const updated = await res.json();
+      cell.getRow().update(updated);
+      if (window.MigShell) window.MigShell.showToast({message: "Saved", level: "success"});
+    } else if (res.status === 409) {
+      if (window.MigShell) window.MigShell.showToast({message: "Conflict: record modified by another user. Reloading...", level: "warning"});
+      grid.replaceData();
+    } else {
+      cell.restoreOldValue();
+      if (window.MigShell) window.MigShell.showToast({message: "Validation failed (" + res.status + ")", level: "error"});
+    }
+  });
+
+  window.openCreateModal_employees = function () {
+    const modal = document.getElementById("modal-container");
+    if (!modal) return;
+    const fieldsHtml = (window.MigShell && window.MigShell.renderCreateModalFields)
+      ? window.MigShell.renderCreateModalFields(modalFields)
+      : modalFields.map(function (f) {
+          const t = (f.py_type === "date" || f.py_type === "datetime") ? "date" : "text";
+          return '<div class="mig-field"><label>' + f.title + '</label><input type="' + t + '" name="' + f.field + '"></div>';
+        }).join("");
+    modal.innerHTML =
+      '<div class="mig-modal-backdrop" onclick="if(event.target===this)this.parentElement.innerHTML=\'\'">' +
+      '<div class="mig-modal-card"><h2 class="mig-page-title" style="margin-bottom:0.75rem;">New ' + "Employees" + '</h2>' +
+      '<form id="create-form-employees" class="mig-form-grid">' + fieldsHtml +
+      '<div class="mig-field-full mig-form-footer">' +
+      '<button type="button" class="mig-btn mig-btn-secondary" onclick="document.getElementById(\'modal-container\').innerHTML=\'\'">Cancel</button>' +
+      '<button type="submit" class="mig-btn mig-btn-primary">Save</button>' +
+      '</div></form></div></div>';
+    const form = document.getElementById("create-form-employees");
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const payload = {};
+      new FormData(form).forEach(function (v, k) { if (String(v).trim() !== "") payload[k] = v; });
+      const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "X-CSRF-Token": csrfToken},
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        modal.innerHTML = "";
+        grid.replaceData();
+        if (window.MigShell) window.MigShell.showToast({message: "Record created", level: "success"});
+      } else {
+        if (window.MigShell) window.MigShell.showToast({message: "Save failed (" + res.status + ")", level: "error"});
+      }
+    });
+  };
+})();
+</script>
+{% endblock %}

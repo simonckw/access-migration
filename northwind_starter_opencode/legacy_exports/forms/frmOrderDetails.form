@@ -1,0 +1,1190 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    PopUp = NotDefault
+    AutoCenter = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    PictureAlignment =2
+    PictureSizeMode =1
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =18360
+    DatasheetFontHeight =11
+    ItemSuffix =207
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    AfterInsert ="macMainMenu_UpdateSubs"
+    AfterDelConfirm ="macMainMenu_UpdateSubs"
+    Filter ="OrderID = 142"
+    RecSrcDt = Begin
+        0xb8c3c3e211e0e540
+    End
+    RecordSource ="qryOrder"
+    Caption ="Order Details"
+    OnCurrent ="macOrderDetails_SetColor"
+    DatasheetFontName ="Calibri"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    NavigationCaption ="Order"
+    AfterUpdateEmMacro = Begin
+        Version =196611
+        ColumnsShown =0
+        Begin
+            Action ="Requery"
+            Argument ="sfrmOrder"
+        End
+        Begin
+            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                "nterfaceMacro Event=\"AfterUpdate\" xmlns=\"http://schemas.microsoft.com/office/"
+                "accessservices/2009/11/application\"><Statements><Action Name=\"Requery\"><Argum"
+                "ent Name=\"ControlName\">sfrmOrde"
+        End
+        Begin
+            Comment ="_AXL:r</Argument></Action></Statements></UserInterfaceMacro>"
+        End
+    End
+    BeforeInsertEmMacro = Begin
+        Version =196611
+        ColumnsShown =4
+        Begin
+            Action ="SetValue"
+            Argument ="[EmployeeID]"
+            Argument ="[TempVars]![UserID]"
+        End
+        Begin
+            Action ="SetValue"
+            Argument ="[StatusID]"
+            Argument ="3"
+        End
+        Begin
+            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                "nterfaceMacro Event=\"BeforeInsert\" xmlns=\"http://schemas.microsoft.com/office"
+                "/accessservices/2009/11/application\"><Statements><Action Name=\"SetValue\"><Arg"
+                "ument Name=\"Item\">[EmployeeID]<"
+        End
+        Begin
+            Comment ="_AXL:/Argument><Argument Name=\"Expression\">[TempVars]![UserID]</Argument></Act"
+                "ion><Action Name=\"SetValue\"><Argument Name=\"Item\">[StatusID]</Argument><Argu"
+                "ment Name=\"Expression\">3</Argument></Action></Statements></UserInterfaceMacro>"
+        End
+    End
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    PictureSizeMode =1
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            SizeMode =3
+            PictureAlignment =2
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            FontSize =11
+            FontWeight =400
+            FontName ="Calibri"
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin OptionButton
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =2
+            ForeShade =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Subform
+            BorderLineStyle =0
+            BorderThemeColorIndex =1
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            BorderShade =65.0
+            ShowPageHeaderAndPageFooter =1
+        End
+        Begin Attachment
+            BackStyle =0
+            BorderLineStyle =0
+            PictureSizeMode =3
+            Width =4800
+            Height =3840
+            LabelX =-1800
+            AddColon =0
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =1260
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            BackShade =45.0
+            Begin
+                Begin Image
+                    PictureType =2
+                    Left =120
+                    Top =60
+                    Width =720
+                    Height =720
+                    Name ="imgNorthwindTradersLogo"
+                    ControlTipText ="Northwind Traders Logo"
+                    Picture ="NW2Logo"
+                    TabIndex =3
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =930
+                    Top =60
+                    Width =3120
+                    Height =720
+                    FontSize =18
+                    FontWeight =700
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Auto_Header0"
+                    Caption ="Order Details"
+                    FontName ="Calibri Light"
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ThemeFontIndex =0
+                    BorderThemeColorIndex =2
+                    BorderTint =100.0
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    Top =840
+                    Width =18360
+                    Height =420
+                    BorderColor =12632256
+                    Name ="Box229"
+                    GridlineColor =0
+                    HorizontalAnchor =2
+                    BackThemeColorIndex =4
+                    BorderThemeColorIndex =-1
+                    BorderShade =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =65
+                    Left =14940
+                    Top =900
+                    FontSize =13
+                    FontWeight =700
+                    Name ="cmdAddOrder"
+                    Caption ="&Add Order"
+                    UnicodeAccessKey =65
+                    HorizontalAnchor =1
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="GoToRecord"
+                            Argument ="-1"
+                            Argument =""
+                            Argument ="5"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdAddOrder\" Event=\"OnClick\" xmlns=\"http://schemas.micro"
+                                "soft.com/office/accessservices/2009/11/application\"><Statements><Action Name=\""
+                                "GoToRecord\"><Argument Name=\"Reco"
+                        End
+                        Begin
+                            Comment ="_AXL:rd\">New</Argument></Action></Statements></UserInterfaceMacro>"
+                        End
+                    End
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =68
+                    Left =16620
+                    Top =900
+                    Width =1620
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="cmdDeleteOrder"
+                    Caption ="&Delete Order"
+                    OnClick ="[Event Procedure]"
+                    UnicodeAccessKey =68
+                    HorizontalAnchor =1
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    FontUnderline = NotDefault
+                    OverlapFlags =85
+                    AccessKey =73
+                    PictureType =2
+                    Left =17879
+                    Top =180
+                    Width =360
+                    TabIndex =2
+                    Name ="cmdInfo"
+                    Caption ="&Info"
+                    ControlTipText ="Northwind Traders Form Documentation"
+                    Picture ="Help"
+                    HyperlinkAddress ="https://support.microsoft.com/office/northwind-2-0-starter-edition-orders-fc9fb4"
+                        "fc-e2b6-47f8-b934-0d2e04f6116e"
+                    UnicodeAccessKey =73
+                    HorizontalAnchor =1
+                    BackStyle =0
+                    ForeThemeColorIndex =10
+                    ForeTint =100.0
+                    Gradient =0
+                    OldBorderStyle =0
+                End
+            End
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =7320
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            BackThemeColorIndex =1
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =3
+                    Left =1920
+                    Top =3780
+                    Width =3120
+                    Height =300
+                    FontSize =9
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label152"
+                    Caption ="TIP: Use Shift+F2 for Zoom window"
+                    BottomPadding =150
+                    RowStart =3
+                    RowEnd =3
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =1800
+                    Top =1080
+                    Height =360
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtOrderID"
+                    ControlSource ="OrderID"
+                    LeftPadding =0
+                    TopPadding =0
+                    RightPadding =0
+                    BottomPadding =0
+                    RowStart =3
+                    RowEnd =3
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =840
+                            Top =1080
+                            Width =900
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label9"
+                            Caption ="Order ID"
+                            LeftPadding =0
+                            TopPadding =0
+                            RightPadding =0
+                            BottomPadding =0
+                            RowStart =3
+                            RowEnd =3
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =7080
+                    Top =1080
+                    Width =1500
+                    Height =360
+                    ColumnWidth =2400
+                    TabIndex =3
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtOrderDate"
+                    ControlSource ="OrderDate"
+                    Format ="Short Date"
+                    BottomPadding =150
+                    ShowDatePicker =0
+                    RowStart =4
+                    RowEnd =4
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =5640
+                            Top =1080
+                            Width =1380
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label12"
+                            Caption ="Order Date"
+                            BottomPadding =150
+                            RowStart =4
+                            RowEnd =4
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =7080
+                    Top =1560
+                    Width =1500
+                    Height =360
+                    TabIndex =4
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtShippedDate"
+                    ControlSource ="ShippedDate"
+                    Format ="Short Date"
+                    BottomPadding =150
+                    ShowDatePicker =0
+                    RowStart =6
+                    RowEnd =6
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =5640
+                            Top =1560
+                            Width =1380
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label18"
+                            Caption ="Shipped Date"
+                            BottomPadding =150
+                            RowStart =6
+                            RowEnd =6
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =7080
+                    Top =2040
+                    Width =1500
+                    Height =360
+                    TabIndex =5
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtPaidDate"
+                    ControlSource ="PaidDate"
+                    Format ="Short Date"
+                    BottomPadding =150
+                    ShowDatePicker =0
+                    RowStart =7
+                    RowEnd =7
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =5640
+                            Top =2040
+                            Width =1380
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label21"
+                            Caption ="Paid Date"
+                            BottomPadding =150
+                            RowStart =7
+                            RowEnd =7
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin TextBox
+                    EnterKeyBehavior = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =87
+                    TextAlign =1
+                    Left =120
+                    Top =2880
+                    Width =4920
+                    Height =900
+                    TabIndex =7
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtNotes"
+                    ControlSource ="Notes"
+                    BottomPadding =150
+                    TextFormat =1
+                    RowStart =6
+                    RowEnd =6
+                    ColumnStart =3
+                    ColumnEnd =3
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            TextAlign =1
+                            Left =120
+                            Top =2520
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label48"
+                            Caption ="Notes"
+                            BottomPadding =150
+                            RowStart =6
+                            RowEnd =6
+                            ColumnStart =2
+                            ColumnEnd =2
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin Subform
+                    OverlapFlags =87
+                    Left =9060
+                    Top =480
+                    Width =9180
+                    Height =6720
+                    TabIndex =9
+                    Name ="sfrmOrder"
+                    SourceObject ="Form.sfrmOrders_MostRecent"
+                    VerticalAnchor =2
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            TextAlign =1
+                            Left =9060
+                            Top =120
+                            Width =1740
+                            Height =360
+                            FontSize =14
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lblRecentOrders"
+                            Caption ="Recent Orders"
+                            BorderThemeColorIndex =1
+                            BorderTint =100.0
+                            BorderShade =95.0
+                            ForeThemeColorIndex =4
+                            ForeTint =100.0
+                        End
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    TextAlign =1
+                    ColumnCount =2
+                    Left =1800
+                    Top =2040
+                    Width =3240
+                    Height =360
+                    TabIndex =2
+                    Name ="cboEmployeeID"
+                    ControlSource ="EmployeeID"
+                    RowSourceType ="Table/Query"
+                    RowSource ="qrycboEmployees"
+                    ColumnWidths ="0;1440"
+                    BottomPadding =150
+                    AllowValueListEdits =0
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    RowStart =2
+                    RowEnd =2
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ForeThemeColorIndex =0
+                    ForeTint =75.0
+                    ForeShade =100.0
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =120
+                            Top =2040
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label6"
+                            Caption ="Employee"
+                            BottomPadding =150
+                            RowStart =2
+                            RowEnd =2
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    TextAlign =1
+                    ColumnCount =2
+                    Left =1800
+                    Top =1560
+                    Width =3240
+                    Height =360
+                    TabIndex =1
+                    Name ="cboCustomerID"
+                    ControlSource ="CustomerID"
+                    RowSourceType ="Table/Query"
+                    RowSource ="qrycboCustomers"
+                    ColumnWidths ="0;1440"
+                    StatusBarText ="Select from the dropdown, or type a new Customer Name."
+                    BottomPadding =150
+                    AllowValueListEdits =0
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    RowStart =5
+                    RowEnd =5
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ForeThemeColorIndex =0
+                    ForeTint =75.0
+                    ForeShade =100.0
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =120
+                            Top =1560
+                            Width =1620
+                            Height =360
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label15"
+                            Caption ="Customer"
+                            BottomPadding =150
+                            RowStart =5
+                            RowEnd =5
+                            ForeTint =65.0
+                        End
+                    End
+                End
+                Begin Subform
+                    OverlapFlags =87
+                    Left =120
+                    Top =4440
+                    Width =8460
+                    Height =2760
+                    TabIndex =8
+                    Name ="sfrmOrderDetails"
+                    SourceObject ="Form.sfrmOrderDetails"
+                    LinkChildFields ="OrderID"
+                    LinkMasterFields ="OrderID"
+                    VerticalAnchor =2
+                    Begin
+                        Begin Label
+                            OverlapFlags =95
+                            TextAlign =1
+                            Left =120
+                            Top =4080
+                            Width =2700
+                            Height =360
+                            FontSize =14
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lblOrderLineItems"
+                            Caption ="Order Line Items"
+                            BorderThemeColorIndex =1
+                            BorderTint =100.0
+                            BorderShade =95.0
+                            ForeThemeColorIndex =4
+                            ForeTint =100.0
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =120
+                    Top =60
+                    Width =8460
+                    Height =480
+                    FontSize =18
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    ForeColor =0
+                    Name ="lblWorkflow"
+                    Caption ="-------------------------- Workflow ------------------------------------"
+                    FontName ="Calibri Light"
+                    ThemeFontIndex =0
+                    BorderThemeColorIndex =2
+                    BorderTint =100.0
+                    ForeThemeColorIndex =-1
+                    ForeTint =100.0
+                End
+                Begin CommandButton
+                    OverlapFlags =87
+                    AccessKey =67
+                    Left =120
+                    Top =540
+                    Width =2100
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =10
+                    Name ="cmdCreateInvoice"
+                    Caption ="1: &Create Invoice"
+                    UnicodeAccessKey =67
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0_"
+                            Argument ="[NewRecord]"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="[LocalVars]![__*L0_]"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="MsgBox"
+                            Argument ="First enter the order and line items. Then you can invoice it."
+                            Argument ="-1"
+                            Argument ="3"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="(Not [LocalVars]![__*L0_])"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="RunCommand"
+                            Argument ="97"
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="OpenReport"
+                            Argument ="rptInvoice"
+                            Argument ="2"
+                            Argument =""
+                            Argument ="=\"OrderID=\" & [txtOrderID]"
+                            Argument ="0"
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="SetValue"
+                            Argument ="[StatusID]"
+                            Argument ="2"
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="RunCode"
+                            Argument ="RequeryOrdersList()"
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="RunMacro"
+                            Argument ="macOrderDetails_SetColor"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="False"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdCreateInvoice\" Event=\"OnClick\" xmlns=\"http://schemas."
+                                "microsoft.com/office/accessservices/2009/11/application\"><Statements><Condition"
+                                "alBlock><If><Condition>[NewReco"
+                        End
+                        Begin
+                            Comment ="_AXL:rd]</Condition><Statements><Action Name=\"MessageBox\"><Argument Name=\"Mes"
+                                "sage\">First enter the order and line items. Then you can invoice it.</Argument>"
+                                "<Argument Name=\"Type\">Warning!</Argument></Action></Statements></If><Else><Sta"
+                                "tements><Action Nam"
+                        End
+                        Begin
+                            Comment ="_AXL:e=\"SaveRecord\"/><Action Name=\"OpenReport\"><Argument Name=\"ReportName\""
+                                ">rptInvoice</Argument><Argument Name=\"View\">Print Preview</Argument><Argument "
+                                "Name=\"WhereCondition\">=\"OrderID=\" &amp; [txtOrderID]</Argument></Action><Act"
+                                "ion Name=\"SetValue\"><Argu"
+                        End
+                        Begin
+                            Comment ="_AXL:ment Name=\"Item\">[StatusID]</Argument><Argument Name=\"Expression\">2</Ar"
+                                "gument></Action><Action Name=\"RunCode\"><Argument Name=\"FunctionName\">Requery"
+                                "OrdersList()</Argument></Action><Action Name=\"RunMacro\"><Argument Name=\"Macro"
+                                "Name\">macOrderDetails_Se"
+                        End
+                        Begin
+                            Comment ="_AXL:tColor</Argument></Action></Statements></Else></ConditionalBlock></Statemen"
+                                "ts></UserInterfaceMacro>"
+                        End
+                    End
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =87
+                    AccessKey =83
+                    Left =2400
+                    Top =540
+                    Width =1680
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =11
+                    Name ="cmdShipOrder"
+                    Caption ="2: &Ship Order"
+                    OnClick ="[Event Procedure]"
+                    UnicodeAccessKey =83
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =87
+                    AccessKey =82
+                    Left =4260
+                    Top =540
+                    Width =2340
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =12
+                    Name ="cmdReceivePayment"
+                    Caption ="3: &Receive Payment"
+                    OnClick ="[Event Procedure]"
+                    UnicodeAccessKey =82
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =87
+                    AccessKey =67
+                    Left =6780
+                    Top =540
+                    Width =1800
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =13
+                    Name ="cmdCloseOrder"
+                    Caption ="4: &Close Order"
+                    UnicodeAccessKey =67
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="SetValue"
+                            Argument ="[StatusID]"
+                            Argument ="1"
+                        End
+                        Begin
+                            Action ="MsgBox"
+                            Argument ="The order is closed."
+                            Argument ="-1"
+                            Argument ="4"
+                        End
+                        Begin
+                            Action ="RunMacro"
+                            Argument ="macOrderDetails_SetColor"
+                        End
+                        Begin
+                            Action ="RunCode"
+                            Argument ="RequeryOrdersList()"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdCloseOrder\" Event=\"OnClick\" xmlns=\"http://schemas.mic"
+                                "rosoft.com/office/accessservices/2009/11/application\"><Statements><Action Name="
+                                "\"SetValue\"><Argument Name=\"Item"
+                        End
+                        Begin
+                            Comment ="_AXL:\">[StatusID]</Argument><Argument Name=\"Expression\">1</Argument></Action>"
+                                "<Action Name=\"MessageBox\"><Argument Name=\"Message\">The order is closed.</Arg"
+                                "ument><Argument Name=\"Type\">Information</Argument></Action><Action Name=\"RunM"
+                                "acro\"><Argument Name=\"M"
+                        End
+                        Begin
+                            Comment ="_AXL:acroName\">macOrderDetails_SetColor</Argument></Action><Action Name=\"RunCo"
+                                "de\"><Argument Name=\"FunctionName\">RequeryOrdersList()</Argument></Action></St"
+                                "atements></UserInterfaceMacro>"
+                        End
+                    End
+                    CursorOnHover =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =7080
+                    Top =2520
+                    Width =1500
+                    Height =360
+                    FontWeight =700
+                    TabIndex =6
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtStatusName"
+                    ControlSource ="StatusName"
+                    StatusBarText ="Order Status is advanced by using the Workflow action buttons ."
+                    BottomPadding =150
+                    RowStart =5
+                    RowEnd =5
+                    ColumnStart =1
+                    ColumnEnd =1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =3
+                            Left =5640
+                            Top =2520
+                            Width =1380
+                            Height =360
+                            FontWeight =700
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            ForeColor =5855577
+                            Name ="Label155"
+                            Caption ="Order Status"
+                            BottomPadding =150
+                            RowStart =5
+                            RowEnd =5
+                            ForeTint =65.0
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =315
+            BackColor =-2147483612
+            Name ="FormFooter"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            Begin
+                Begin TextBox
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =3
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =7380
+                    Width =10740
+                    Height =315
+                    FontSize =9
+                    LeftMargin =44
+                    TopMargin =22
+                    RightMargin =44
+                    BottomMargin =30
+                    ForeColor =8355711
+                    Name ="txtModified"
+                    ControlSource ="=IIf(Nz([AddedBy],\"\")>\"\",\"Added by \" & [AddedBy],\"\") & IIf(Nz([AddedOn],"
+                        "0)>0,\" on \" & [AddedOn] & \";\",\"\") & IIf(Nz([ModifiedBy],\"\")>\"\",\" Last"
+                        " changed by \" & [ModifiedBy],\"\") & IIf(Nz([ModifiedOn],0)>0,\" on \" & [Modif"
+                        "iedOn],\"\")"
+                    HorizontalAnchor =1
+                    VerticalAnchor =1
+                    BorderThemeColorIndex =0
+                    BorderTint =50.0
+                    BorderShade =100.0
+                    ForeTint =50.0
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "frmOrderDetails.cls"

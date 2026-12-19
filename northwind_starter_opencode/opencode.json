@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    "FACTORY_AGENTS.md"
+  ],
+  "permission": {
+    "edit": {
+      "*": "allow",
+      "legacy_exports/**": "deny",
+      ".env": "deny",
+      ".env.*": "deny",
+      "**/.env": "deny",
+      "**/.env.*": "deny"
+    }
+  }
+}

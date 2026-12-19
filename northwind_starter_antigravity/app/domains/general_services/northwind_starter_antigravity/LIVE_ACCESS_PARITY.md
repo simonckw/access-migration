@@ -1,0 +1,40 @@
+# Live MS Access Side-by-Side Parity Report (`LIVE_ACCESS_PARITY.md` — `TOOL-05`)
+
+- **Application:** Northwind Traders Starter Edition 2.5 (`northwind_starter_antigravity`)
+- **Date:** `2026-12-19`
+- **Reference MS Access Window:** `Northwind Traders Starter Edition  2.5     Simon Wong` (inspected read-only on Windows via `windows-mcp`)
+- **FastAPI Target:** `http://localhost:8005/apps/general_services/northwind_starter_antigravity/` backed by Oracle 23ai Free (`ACCESS_NORTHWIND_STARTER_ANTIGRAVITY`, 9 tables / 234 rows)
+
+## 1. 7-Track Side-by-Side Validation Results
+
+| Track | Representative Probe(s) | Live MS Access Observed | FastAPI Re-Implementation Observed | Status |
+| :--- | :--- | :--- | :--- | :---: |
+| **1. Shell & Chrome** | `frmMainMenu`, Ribbon, QAT, Custom Nav Pane (`Northwind Traders 2.5`), `/relationships` | Custom Nav Pane groups (`Admin`, `Customers`, `Employees`, `Main Menu`, `Orders`, `Products`, `Programming`, `Queries`, `Reports`, `Startup`, `Tables`), Document Tabs, `frmMainMenu` landing | Identical custom Nav Pane groups, Document Tab Bar, Unified Ribbon (`Home`, `External Data`, `Database Tools`), `/relationships` ERD (`9` tables, `5` FKs), zero JS/HTTP errors | **PASS** |
+| **2. Startup & Identity** | `frmWelcome`, `frmLogin` | `ShowWelcome = -1` (`True`), `Employees` login selector (`11` employees) | `/forms/frm_welcome` checkbox `checked=true` bound to `SystemSettings` ID 5; `/forms/frm_login` renders all 11 employees + `422` validation + `nw_employee_id` cookie | **PASS** |
+| **3. Table Datasheets** | `Customers` (`8` rows), `Orders` (`38` rows) | `8` customers, `38` orders, substring filter & sort | Tabulator grids render `8` customers / `38` orders; `FIND-019` partial substring filter (`"a"` -> `6` matching customers), zero console errors | **PASS** |
+| **4. Saved Queries** | `qryCustomerList`, `qryOrders_MostRecent_OrderDate`, `qryProducts`, `qrySales_YTD`, `qryrptSalesByEmployee`, `qryDistinctProductsThisWeek` | `qryOrders_MostRecent_OrderDate`: top 3 `#73` (`$858.65` Shipped), `#72` (`$1,304.50` New), `#71` (`$1,495.95` New); `Sold this week`: `8` | Exact match on all 30 queries (`61/61` live Oracle execution + `EXPLAIN PLAN`); `qry_sales_ytd = $46,232.96`; `qry_distinct_products_this_week = 8` after Sunday-week fix | **PASS** |
+| **5. Forms & Subforms (RO)** | `frmMainMenu` (KPIs + 4 subform tabs), `frmCustomerList`, `frmCustomerDetail/1`, `frmOrderDetails/73`, `frmEmployeeDetail`, `frmProductDetail`, `frmAdmin` | `frmMainMenu` KPIs: `Open: 36`, `Last new: 1 days ago.`, `All: 8, with Open Orders: 6`, `Count: 11`, `Count: 43, Sold this week: 8`; `sfrmMainMenu_OrderList`: `Open Orders` -> `Count: 36`, `Sum: $45,200.31`; `frmOrderDetails`: `Order Status` shown, `sfrmOrderDetails` product names (`Dried Plums`, `Clam Chowder`, `Syrup`) | All 5 `frmMainMenu` KPIs match Access **100%** after fix; all 4 `frmMainMenu` & `frmAdmin` subform tabs swap cleanly; `sfrmMainMenu_OrderList` `Open Orders` filter & `sfrmOrders_MostRecent` 4-mode switcher wired; `frmOrderDetails` `Order Status` populated; `sfrmOrderDetails` displays product lookup names (`FIND-073`) | **PASS** |
+| **6. Write Workflows & Security** | `frmOrderDetails` (#72 lifecycle + delete guard), `frmCustomerDetail` (#1 guard), `frmProductDetail` (#1 guard), `409` concurrency, `frmAdmin` tools + DB re-seed | Order lifecycle `New -> Invoiced -> Shipped -> Paid -> Closed`; delete blocked once Shipped; customer/product delete blocked when referenced; `1..5` internet order bounds | Executed live against Oracle 23ai Free: `200` on Invoice/Ship/Pay/Close, `422` delete guard on Shipped order / referenced customer / referenced product, `409 Conflict` on stale version `999`, `422` on count `9` / `200` on count `2`, Reset Dates `200`, Remove Test Data `200`; followed by clean re-seed (`load_access_data.py --truncate --verify`: **9/9 tables, 234/234 rows PASS**) | **PASS** |
+| **7. Banded Reports & PDF** | `rptInvoice`, `rptSalesByEmployee`, `rptSalesByProduct`, `rptSalesByProductQuarterly`, `rpt_Employee_Email_List`, `rpt_Employee_Phone_List` | `rptSalesByEmployee` Print Preview: `9` rows — Nov-2026 (`$6,598` Internet Sales + `$398` Nancy Freehafer = `$6,996`), Dec-2026 (`$39,237`), Grand Total **`$46,233`** | Exact match: `9` rows — Nov-2026 (`$6,995.77`), Dec-2026 (`$39,237.19`), Grand Total **`$46,232.96`**; zero `None`/`NaN` strings; WeasyPrint 70.0 PDF (`SafeStaticURLFetcher` SSRF-protected) & `openpyxl` Excel verified across all 6 reports | **PASS** |
+
+## 2. Discrepancies Found & Remediated During Live Validation
+
+1. **Oracle `'WW'` vs. MS Access Sunday-Start Calendar Week (`Sold this week: 21` → `8`):**
+   - **Root Cause:** `domain_service.py` originally counted distinct products in a rolling 7-day window (`21`), and `queries.py` used Oracle `TO_CHAR(d, 'WW')` (Jan-1 anchored 7-day blocks, giving `2`), whereas live Access `macMainMenu_UpdateSubs` uses `DCount("*", "qryDistinctProductsThisWeek")` with Sunday-to-Saturday calendar week (`Format(d, "ww")`, giving **`8`**).
+   - **Fix:** Updated `qry_distinct_products_this_week` and `qry_products` CTE in `queries.py` to NLS-independent Sunday-start week `TRUNC(o.ORDER_DATE + 1, 'IW') - 1 = TRUNC(CURRENT_DATE + 1, 'IW') - 1`, and wired `frmMainMenu` KPI to `execute_saved_query_ext(db, "qry_distinct_products_this_week")`. Verified **`Count: 43, Sold this week: 8`** live against Oracle!
+2. **`sfrmMainMenu_OrderList` Default `Open Orders` Filter (`38` → `36`):**
+   - **Fix:** Configured `option_group_modes` in `ir_overrides.json` for `sfrm_main_menu_order_list` (`Open Orders`: `status_id != 1`, `Recent Orders`: `last_n_days: 30`, `My Orders`: `employee_id == current_employee_id`) and `sfrm_orders_most_recent` (4-way query switcher).
+3. **`frmOrderDetails` Blank `Order Status` Field:**
+   - **Root Cause:** `frm_order_details` is bound to `ORDERS` (which stores `status_id`, not `status_name`).
+   - **Fix:** Populated `defaults: {"status_name": _status_name(db, int(sid))}` in `domain_service.get_form_context` and verified `Shipped` renders on `/forms/frm_order_details/73`.
+4. **`rpt_employee_email_list` / `rpt_employee_phone_list` Blank Employee Name (`FIND-076`):**
+   - **Root Cause:** `parse_access_ir.py` converted table-qualified report `ControlSource` (`Employees.FullNameFNLN`) into `employees_full_name_fnln` instead of stripping the table prefix to `full_name_fnln`.
+   - **Fix:** Fixed upstream in `scripts/parse_access_ir.py` (`FIND-076`), regenerated `report_service_gen.py`, removed the temporary `queries.py` alias, and verified all 11 employee names render cleanly on live Oracle.
+5. **`sfrmOrderDetails` Calculated `Price` Column & `frmProductDetail` Rich-Text Memo (`FIND-076`):**
+   - **Fix:** Promoted upstream in `scripts/generate_from_ir.py` (`FIND-076`) so Mode 1a continuous grids include simple arithmetic calculated Detail controls (`=[txtQuantity]*[txtUnitPrice]` resolved via sibling control-name mapping to `quantity * unit_price` with Tabulator `mutator` + currency formatting) and editable `rich_text: true` memo fields render a `contenteditable="true"` `.mig-acc-richtext` div synced to a hidden `<textarea>`. Also updated generated `/reports/{slug}*` routes and `render_report_pdf_bytes()` to forward `query_params` upstream.
+
+## 3. Approved Exclusions & Minor Authentic/Cosmetic Notes
+
+- **Approved Exclusions:** `Employees.Attachments` (`ASM-01` user-approved exclusion), `_Design` form & report (`ASM-05` design-time template), `frmHidden` (non-visual desktop shutdown guard), `cmdLabelWizard` (`ASM-05` Access Label Wizard retired in favor of External Data Excel export).
+- **Authentic Legacy Text Preserved:** `"Northwoind Employee Email List"` / `"Northwoind Employee Phone List"` reflects the exact `Caption` string in Microsoft's original Northwind 2.5 Starter Edition `.report` files.
+- **Minor Generated-Canvas Polish Notes (Non-Blocking):** Slight right-edge button/label tightness on narrow viewports for `frm_customer_detail` / `frm_employee_detail`.

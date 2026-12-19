@@ -1,0 +1,323 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import alert_banner, record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ form_meta.label }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+{% if not embedded %}<span class="mig-page-title" hidden>{{ form_meta.label }}</span>{% endif %}
+<div id="mig-form-action-banner-sfrm_orders_most_recent" class="mig-action-banner"></div>
+{% if banner %}{{ alert_banner(banner[0], banner[1], banner[2]) }}{% endif %}
+<div class="mig-canvas-scroll">
+  <div class="mig-acc-form-frame is-full-width" style="min-width:596px;">
+    <div class="mig-canvas-section mig-canvas-section-header" style="width:100%;min-width:596px;height:72px;background-color:#737373;">
+    <div class="mig-acc-shape" style="left:0px;right:0px;top:48px;height:24px;background-color:#4472c4;border:1px solid #c0c0c0;"></div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:4px;top:48px;width:48px;height:24px;font-size:16px;font-weight:400;color:#ffffff;text-align:left;">#</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:40px;top:48px;width:100px;height:24px;font-size:16px;font-weight:400;color:#ffffff;text-align:left;">Employee</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:172px;top:48px;width:120px;height:24px;font-size:16px;font-weight:400;color:#ffffff;text-align:left;">Customer</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:316px;top:48px;width:108px;height:24px;font-size:16px;font-weight:400;color:#ffffff;text-align:right;">Order Date</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:428px;top:48px;width:92px;height:24px;font-size:16px;font-weight:400;color:#ffffff;text-align:right;">Order Total</div>
+    <div class="mig-canvas-item mig-canvas-label" style="left:524px;top:48px;width:60px;height:24px;font-size:16px;font-weight:400;color:#ffffff;text-align:left;">Status</div>
+    <div class="mig-filter-group mig-canvas-item" data-mig-filter-group="sfrm_orders_most_recent" style="left:12px;top:4px;width:540px;height:32px;display:flex;align-items:center;gap:14px;background:#454142;color:#ffffff;padding:0 8px;font-size:12px;"><span class="mig-filter-label">Filter by:</span><label class="mig-filter-opt" style="color:#ffffff !important;font-size:13px;display:inline-flex;align-items:center;gap:4px;"><input type="radio" name="filter_grp_sfrm_orders_most_recent" value="1" checked> Order Date</label><label class="mig-filter-opt" style="color:#ffffff !important;font-size:13px;display:inline-flex;align-items:center;gap:4px;"><input type="radio" name="filter_grp_sfrm_orders_most_recent" value="2"> Modified Date</label><label class="mig-filter-opt" style="color:#ffffff !important;font-size:13px;display:inline-flex;align-items:center;gap:4px;"><input type="radio" name="filter_grp_sfrm_orders_most_recent" value="3"> Customer</label><label class="mig-filter-opt" style="color:#ffffff !important;font-size:13px;display:inline-flex;align-items:center;gap:4px;"><input type="radio" name="filter_grp_sfrm_orders_most_recent" value="4"> Employee</label></div>
+  </div>
+    <div class="mig-continuous-grid" style="background:#ffffff;">
+      <div id="grid-form-sfrm_orders_most_recent" class="tabulator"></div>
+    </div>
+    
+    
+    
+  {{ record_navigation_bar(
+    mode="grid",
+    caption="Record",
+    nav_id="nav-form-sfrm_orders_most_recent",
+    grid_selector="#grid-form-sfrm_orders_most_recent",
+    can_add=False,
+  ) }}
+  </div>
+</div>
+<script>
+(function () {
+  const gridId = "grid-form-sfrm_orders_most_recent";
+  const navId = "nav-form-sfrm_orders_most_recent";
+  const isEmbeddedView = {{ 'true' if embedded else 'false' }};
+  const baseGridHeight = "340px";
+  function resolveGridHeight() {
+    if (!isEmbeddedView) return baseGridHeight;
+    const host = document.getElementById(gridId);
+    const sub = host ? host.closest(".mig-acc-subform") : null;
+    if (!sub) return baseGridHeight;
+    const frame = sub.querySelector(".mig-acc-form-frame") || sub;
+    const header = frame.querySelector(".mig-canvas-section-header");
+    const sections = frame.querySelectorAll(".mig-canvas-section");
+    const footer = sections.length > 1 ? sections[sections.length - 1] : null;
+    const nav = sub.querySelector("[data-mig-record-nav-bar]");
+    const used = (header ? header.offsetHeight : 0) + (footer ? footer.offsetHeight : 0) + (nav ? nav.offsetHeight : 0);
+    return Math.max(72, Math.max(0, sub.clientHeight - used - 4));
+  }
+  const allRows = {{ form_grid_rows | default([]) | tojson }};
+  const altRows = {{ form_grid_rows_alt | default({}) | tojson }};
+  const columns = [
+  {
+    "title": "#",
+    "field": "order_id",
+    "width": 78,
+    "minWidth": 78,
+    "headerTooltip": true,
+    "migFormat": "",
+    "editor": "input"
+  },
+  {
+    "title": "Employee",
+    "field": "full_name_fnln",
+    "width": 124,
+    "minWidth": 120,
+    "headerTooltip": true,
+    "migFormat": "",
+    "editor": "input"
+  },
+  {
+    "title": "Customer",
+    "field": "customer_name",
+    "width": 172,
+    "minWidth": 120,
+    "headerTooltip": true,
+    "migFormat": "",
+    "editor": "input"
+  },
+  {
+    "title": "Order Date",
+    "field": "order_date",
+    "width": 80,
+    "minWidth": 80,
+    "headerTooltip": true,
+    "migFormat": "date",
+    "editor": "input"
+  },
+  {
+    "title": "Order Total",
+    "field": "order_total",
+    "width": 92,
+    "minWidth": 92,
+    "headerTooltip": true,
+    "migFormat": "money",
+    "editor": "input"
+  },
+  {
+    "title": "Status",
+    "field": "status_name",
+    "width": 122,
+    "minWidth": 120,
+    "headerTooltip": true,
+    "migFormat": "",
+    "editor": "input"
+  }
+];
+  const filterField = {{ filter_field | default('') | tojson }};
+  const filterValue = {{ filter_value | default('') | tojson }};
+  const formExtra = {{ form_extra | default({}) | tojson }};
+  const optionGroupModes = {"mode": "query", "options": {"1": {"query_slug": "qry_orders_most_recent_order_date"}, "2": {"query_slug": "qry_orders_most_recent_modified_on"}, "3": {"query_slug": "qry_orders_most_recent_customer"}, "4": {"query_slug": "qry_orders_most_recent_employee"}}};
+  const detailFormSlug = "frm_order_details";
+  const detailPkAttr = "order_id";
+  const fmtMoney = function (v) {
+    if (v === null || v === undefined || v === "") return "";
+    const n = Number(v);
+    if (isNaN(n)) return String(v);
+    return new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(n);
+  };
+  const fmtDate = function (v) {
+    if (!v) return "";
+    const s = String(v).slice(0, 10);
+    const parts = s.split("-");
+    if (parts.length === 3) return parts[2] + "/" + parts[1] + "/" + parts[0];
+    return String(v);
+  };
+  columns.forEach(function (c) {
+    const mf = c.migFormat;
+    delete c.migFormat;
+    const mc = c.migCalc;
+    delete c.migCalc;
+    if (mc && mc.left && mc.right) {
+      c.mutator = function (_val, data) {
+        if (!data) return null;
+        const lv = data[mc.left];
+        const rv = data[mc.right];
+        if ((lv === null || lv === undefined || lv === "") && (rv === null || rv === undefined || rv === "")) return null;
+        const a = Number(lv || 0);
+        const b = Number(rv || 0);
+        if (isNaN(a) || isNaN(b)) return null;
+        if (mc.op === "*") return a * b;
+        if (mc.op === "+") return a + b;
+        if (mc.op === "-") return a - b;
+        if (mc.op === "/") return b !== 0 ? a / b : null;
+        return null;
+      };
+    }
+    if (mf === "bool") c.formatter = "tickCross";
+    else if (mf === "money") c.formatter = function (cell) { return fmtMoney(cell.getValue()); };
+    else if (mf === "date") c.formatter = function (cell) { return fmtDate(cell.getValue()); };
+    else if (mf === "richtext") c.formatter = "migRichText";
+  });
+  const lookupOpts = {{ lookup_options | default({}) | tojson }};
+  Object.keys(lookupOpts || {}).forEach(function (attr) {
+    const map = {};
+    (lookupOpts[attr] || []).forEach(function (pair) {
+      if (Array.isArray(pair) && pair.length >= 2) map[String(pair[0])] = String(pair[1]);
+    });
+    columns.forEach(function (c) {
+      if (c && c.field === attr && Object.keys(map).length > 0) {
+        delete c.hozAlign;
+        delete c.cssClass;
+        c.formatter = function (cell) {
+          const v = cell.getValue();
+          if (v === null || v === undefined || v === "") return "";
+          return map[String(v)] || String(v);
+        };
+        c.sorter = function (a, b) {
+          const la = map[String(a)] || String(a);
+          const lb = map[String(b)] || String(b);
+          return la.localeCompare(lb);
+        };
+        c.editor = "list";
+        c.editorParams = { values: map, autocomplete: true, listOnEmpty: true };
+      }
+    });
+  });
+  const baseColumns = columns.map(function (c) { return Object.assign({}, c); });
+  function selectedGroupValue() {
+    const grp = document.querySelector('[data-mig-filter-group="sfrm_orders_most_recent"]');
+    const sel = grp ? grp.querySelector('input[type=radio]:checked') : null;
+    return sel ? sel.value : "1";
+  }
+  function applyOptionFilterRule(rows, rule) {
+    if (!rule || !rule.field) return rows;
+    const fld = rule.field;
+    const op = String(rule.op || "==");
+    const target = rule.extra_key !== undefined ? formExtra[rule.extra_key] : rule.value;
+    if (op === "last_n_days") {
+      const days = Number(rule.days || 30);
+      const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+      return rows.filter(function (r) {
+        const t = new Date(r[fld]).getTime();
+        return !isNaN(t) && t >= cutoff;
+      });
+    }
+    if (rule.extra_key !== undefined && (target === null || target === undefined || target === "")) {
+      return [];
+    }
+    return rows.filter(function (r) {
+      const rv = r[fld];
+      if (op === "==") return String(rv) === String(target);
+      if (op === "!=") return String(rv) !== String(target);
+      if (op === ">") return Number(rv) > Number(target);
+      if (op === ">=") return Number(rv) >= Number(target);
+      if (op === "<") return Number(rv) < Number(target);
+      if (op === "<=") return Number(rv) <= Number(target);
+      if (op === "in" && Array.isArray(target)) return target.map(String).indexOf(String(rv)) >= 0;
+      return true;
+    });
+  }
+  function filteredRows() {
+    const fv = selectedGroupValue();
+    if (optionGroupModes && optionGroupModes.mode === "query") {
+      if (Array.isArray(altRows[fv])) return altRows[fv].slice();
+      return allRows.slice();
+    }
+    let rows = allRows.slice();
+    if (filterField && filterValue !== "") {
+      rows = rows.filter(function (r) { return String(r[filterField]) === String(filterValue); });
+    }
+    if (optionGroupModes && optionGroupModes.mode === "filter" && optionGroupModes.options) {
+      const rule = optionGroupModes.options[fv];
+      if (rule) rows = applyOptionFilterRule(rows, rule);
+    }
+    return rows;
+  }
+  let grid = null;
+  function updateAggregates(rows) {
+    const scope = document.getElementById(gridId) ? (document.getElementById(gridId).closest(".mig-acc-form-frame") || document) : document;
+    const tcEl = scope.querySelector("[data-mig-totals-count]");
+    if (tcEl) tcEl.textContent = String(rows.length);
+    scope.querySelectorAll("[data-mig-aggregate]").forEach(function (el) {
+      const kind = el.getAttribute("data-mig-aggregate");
+      if (kind === "count") {
+        el.textContent = String(rows.length);
+        return;
+      }
+      if (kind === "sum") {
+        const expr = el.getAttribute("data-mig-sum-expr");
+        const fld = el.getAttribute("data-mig-sum-field");
+        let sum = 0;
+        rows.forEach(function (r) {
+          let val = 0;
+          if (expr) {
+            const fs = expr.split("*");
+            val = Number(r[fs[0]] || 0) * Number(r[fs[1]] || 0);
+          } else if (fld) {
+            val = Number(r[fld] || 0);
+          }
+          if (!isNaN(val)) sum += val;
+        });
+        const money = expr || (fld && (fld.indexOf("total") >= 0 || fld.indexOf("price") >= 0));
+        el.textContent = money ? fmtMoney(sum) : String(Math.round(sum * 100) / 100);
+      }
+    });
+  }
+  function mountContinuous() {
+    const fv = selectedGroupValue();
+    const rowsData = filteredRows();
+    updateAggregates(rowsData);
+    const activeColumns = baseColumns.map(function (c) { return Object.assign({}, c); });
+    const optCfg = optionGroupModes && optionGroupModes.options ? optionGroupModes.options[fv] : null;
+    if (optCfg && optCfg.column_swaps) {
+      activeColumns.forEach(function (c) {
+        const swap = optCfg.column_swaps[c.field];
+        if (swap) {
+          if (swap.field) c.field = swap.field;
+          if (swap.title) c.title = swap.title;
+        }
+      });
+    }
+    const opts = {
+      data: rowsData,
+      layout: "fitDataFill",
+      resizableColumns: true,
+      headerTooltip: true,
+      headerVisible: false,
+      height: resolveGridHeight(),
+      placeholder: "No rows.",
+      columns: activeColumns,
+    };
+    grid = (window.MigShell && window.MigShell.mountTabulator)
+      ? window.MigShell.mountTabulator("#" + gridId, opts)
+      : new Tabulator("#" + gridId, opts);
+    if (window.MigShell && window.MigShell.attachGridRecordNav) {
+      window.MigShell.attachGridRecordNav(grid, "#" + navId, {apiUrl: "", pageSize: 100});
+      if (grid._migRecordNavUpdateMeta) {
+        grid._migRecordNavUpdateMeta({data: rowsData, last_row: rowsData.length, last_page: 1});
+      }
+    }
+    const grp = document.querySelector('[data-mig-filter-group="sfrm_orders_most_recent"]');
+    if (grp && !grp.dataset.migBound) {
+      grp.dataset.migBound = "1";
+      grp.querySelectorAll('input[type=radio]').forEach(function (rb) {
+        rb.addEventListener('change', mountContinuous);
+      });
+    }
+    if (detailFormSlug && detailPkAttr) {
+      const _openDetailRow = function (e, row) {
+        if (e && e.target && e.target.closest && e.target.closest(".mig-row-sel-col, .tabulator-row-selection-checkbox")) {
+          return;
+        }
+        const d = row.getData() || {};
+        const pkVal = d[detailPkAttr];
+        if (pkVal !== undefined && pkVal !== null && pkVal !== "") {
+          const url = "/apps/general_services/northwind_starter_antigravity" + "/forms/" + encodeURIComponent(detailFormSlug) + "/" + encodeURIComponent(pkVal);
+          if (window.MigShell && window.MigShell.openDocTab) window.MigShell.openDocTab({url: url, key: "forms:" + detailFormSlug, kind: "forms", forceReload: true});
+          else window.location.href = url;
+        }
+      };
+      grid.on("rowDblClick", _openDetailRow);
+      grid.on("rowClick", _openDetailRow);
+    }
+  }
+  mountContinuous();
+})();
+</script>
+{% endblock %}

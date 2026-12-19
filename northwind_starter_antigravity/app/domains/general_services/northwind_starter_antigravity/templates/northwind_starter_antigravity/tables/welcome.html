@@ -1,0 +1,212 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ table_meta.title }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+<span class="mig-page-title" hidden>{{ table_meta.title }}</span>
+<div class="mig-acc-form-frame is-full-width mig-grid-access-nav">
+  <div id="grid-welcome" class="tabulator"></div>
+  {{ record_navigation_bar(
+    mode="grid",
+    caption="Record",
+    nav_id="nav-table-welcome",
+    can_add=can_edit,
+    new_onclick="openCreateModal_welcome()",
+    grid_selector="#grid-welcome",
+    api_url="/apps/general_services/northwind_starter_antigravity/api/tables/welcome",
+  ) }}
+</div>
+
+<script>
+(function () {
+  const apiUrl = "/apps/general_services/northwind_starter_antigravity/api/tables/welcome";
+  const pkField = "id";
+  const csrfToken = "{{ csrf_token | default('') }}";
+  const columns = [
+  {
+    "title": "ID",
+    "field": "id",
+    "width": 96,
+    "minWidth": 85,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "hozAlign": "right",
+    "cssClass": "mig-num"
+  },
+  {
+    "title": "Welcome",
+    "field": "welcome",
+    "width": 266,
+    "minWidth": 98,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "About",
+    "field": "about",
+    "width": 291,
+    "minWidth": 85,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "Learn",
+    "field": "learn",
+    "width": 280,
+    "minWidth": 85,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "DataMacro",
+    "field": "data_macro",
+    "width": 280,
+    "minWidth": 114,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  }
+];
+  const modalFields = [
+  {
+    "field": "welcome",
+    "title": "Welcome",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "about",
+    "title": "About",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "learn",
+    "title": "Learn",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "data_macro",
+    "title": "DataMacro",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  }
+];
+  columns.forEach(function (c) {
+    if (c.editor === "date" && window.MigShell && window.MigShell.dateEditor) {
+      c.editor = window.MigShell.dateEditor;
+    }
+  });
+
+  let grid = null;
+  const gridOpts = {
+    ajaxURL: apiUrl,
+    ajaxResponse: function (_url, _params, resp) {
+      if (grid && grid._migRecordNavUpdateMeta) grid._migRecordNavUpdateMeta(resp);
+      return resp;
+    },
+    layout: "fitDataFill",
+    resizableColumns: true,
+    headerTooltip: true,
+    height: "calc(100vh - 235px)",
+    pagination: true,
+    paginationMode: "remote",
+    paginationSize: 100,
+    filterMode: "remote",
+    sortMode: "remote",
+    headerFilterLiveFilterDelay: 250,
+    placeholder: "No matching records found.",
+    columns: columns,
+  };
+  grid = (window.MigShell && window.MigShell.mountTabulator)
+    ? window.MigShell.mountTabulator("#grid-welcome", gridOpts)
+    : new Tabulator("#grid-welcome", gridOpts);
+  grid._migEditableFields = modalFields;
+  grid._migPkField = pkField;
+  grid._migReadOnly = false;
+
+  if (window.MigShell && window.MigShell.attachGridRecordNav) {
+    window.MigShell.attachGridRecordNav(grid, "#nav-table-welcome", {apiUrl: apiUrl, pageSize: 100});
+  }
+
+  grid.on("cellEdited", async function (cell) {
+    const row = cell.getRow().getData();
+    const field = cell.getField();
+    const rawVal = cell.getValue();
+    const sendVal = rawVal === "" ? null : rawVal;
+    const res = await fetch(apiUrl + "/" + encodeURIComponent(row[pkField]), {
+      method: "PATCH",
+      headers: {"Content-Type": "application/json", "X-CSRF-Token": csrfToken},
+      body: JSON.stringify({[field]: sendVal, version: row.version}),
+    });
+    if (res.ok) {
+      const updated = await res.json();
+      cell.getRow().update(updated);
+      if (window.MigShell) window.MigShell.showToast({message: "Saved", level: "success"});
+    } else if (res.status === 409) {
+      if (window.MigShell) window.MigShell.showToast({message: "Conflict: record modified by another user. Reloading...", level: "warning"});
+      grid.replaceData();
+    } else {
+      cell.restoreOldValue();
+      if (window.MigShell) window.MigShell.showToast({message: "Validation failed (" + res.status + ")", level: "error"});
+    }
+  });
+
+  window.openCreateModal_welcome = function () {
+    const modal = document.getElementById("modal-container");
+    if (!modal) return;
+    const fieldsHtml = (window.MigShell && window.MigShell.renderCreateModalFields)
+      ? window.MigShell.renderCreateModalFields(modalFields)
+      : modalFields.map(function (f) {
+          const t = (f.py_type === "date" || f.py_type === "datetime") ? "date" : "text";
+          return '<div class="mig-field"><label>' + f.title + '</label><input type="' + t + '" name="' + f.field + '"></div>';
+        }).join("");
+    modal.innerHTML =
+      '<div class="mig-modal-backdrop" onclick="if(event.target===this)this.parentElement.innerHTML=\'\'">' +
+      '<div class="mig-modal-card"><h2 class="mig-page-title" style="margin-bottom:0.75rem;">New ' + "Welcome" + '</h2>' +
+      '<form id="create-form-welcome" class="mig-form-grid">' + fieldsHtml +
+      '<div class="mig-field-full mig-form-footer">' +
+      '<button type="button" class="mig-btn mig-btn-secondary" onclick="document.getElementById(\'modal-container\').innerHTML=\'\'">Cancel</button>' +
+      '<button type="submit" class="mig-btn mig-btn-primary">Save</button>' +
+      '</div></form></div></div>';
+    const form = document.getElementById("create-form-welcome");
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const payload = {};
+      new FormData(form).forEach(function (v, k) { if (String(v).trim() !== "") payload[k] = v; });
+      const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "X-CSRF-Token": csrfToken},
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        modal.innerHTML = "";
+        grid.replaceData();
+        if (window.MigShell) window.MigShell.showToast({message: "Record created", level: "success"});
+      } else {
+        if (window.MigShell) window.MigShell.showToast({message: "Save failed (" + res.status + ")", level: "error"});
+      }
+    });
+  };
+})();
+</script>
+{% endblock %}

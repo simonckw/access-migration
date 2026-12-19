@@ -1,0 +1,596 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    RecordSelectors = NotDefault
+    NavigationButtons = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    TabularCharSet =177
+    TabularFamily =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =16140
+    DatasheetFontHeight =11
+    ItemSuffix =63
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0xfb0c465050d1e540
+    End
+    Caption ="Admin Tasks"
+    OnOpen ="[Event Procedure]"
+    DatasheetFontName ="Calibri"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            FontSize =11
+            FontWeight =400
+            FontName ="Calibri"
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Subform
+            BorderLineStyle =0
+            BorderThemeColorIndex =1
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            BorderShade =65.0
+            ShowPageHeaderAndPageFooter =1
+        End
+        Begin Tab
+            FontSize =11
+            FontName ="Calibri Light"
+            ThemeFontIndex =0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =3
+            BackThemeColorIndex =1
+            BackShade =85.0
+            BorderLineStyle =0
+            BorderThemeColorIndex =2
+            BorderTint =60.0
+            HoverThemeColorIndex =1
+            PressedThemeColorIndex =1
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+        End
+        Begin Page
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =540
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            BackShade =45.0
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =9000
+            Name ="Detail"
+            AlternateBackThemeColorIndex =0
+            AlternateBackTint =65.0
+            BackThemeColorIndex =1
+            Begin
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OverlapFlags =93
+                    Left =120
+                    Top =180
+                    Width =3180
+                    Height =840
+                    Name ="Box35"
+                    BackThemeColorIndex =4
+                End
+                Begin Subform
+                    OverlapFlags =85
+                    Left =3600
+                    Top =180
+                    Width =12180
+                    Height =8640
+                    TabIndex =5
+                    Name ="sfrmAdmin"
+                    SourceObject ="Form.sfrmAdmin_SystemSettings"
+                    HorizontalAnchor =2
+                    VerticalAnchor =2
+                End
+                Begin Label
+                    OverlapFlags =223
+                    TextFontCharSet =177
+                    TextAlign =1
+                    TextFontFamily =0
+                    Left =360
+                    Top =660
+                    Width =2820
+                    Height =300
+                    FontSize =10
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblSystemSettingsSub"
+                    Caption ="Count: 4"
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OverlapFlags =95
+                    Left =120
+                    Top =1020
+                    Width =3180
+                    Height =840
+                    Name ="Box41"
+                    BackThemeColorIndex =4
+                End
+                Begin Label
+                    OverlapFlags =223
+                    TextFontCharSet =177
+                    TextAlign =1
+                    TextFontFamily =0
+                    Left =360
+                    Top =1500
+                    Width =2820
+                    Height =300
+                    FontSize =10
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblInternetOrdersSub"
+                    Caption ="Last 30 days: 0"
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OverlapFlags =95
+                    Left =120
+                    Top =1860
+                    Width =3180
+                    Height =840
+                    Name ="Box44"
+                    BackThemeColorIndex =4
+                End
+                Begin Label
+                    OverlapFlags =223
+                    TextFontCharSet =177
+                    TextAlign =1
+                    TextFontFamily =0
+                    Left =360
+                    Top =2340
+                    Width =2835
+                    Height =285
+                    FontSize =10
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblResetDatesSub"
+                    Caption ="Last Reset: 9/3/2022"
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                End
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OverlapFlags =95
+                    Left =120
+                    Top =2700
+                    Width =3180
+                    Height =840
+                    Name ="Box47"
+                    BackThemeColorIndex =4
+                End
+                Begin Label
+                    OverlapFlags =223
+                    TextFontCharSet =177
+                    TextAlign =1
+                    TextFontFamily =0
+                    Left =360
+                    Top =3180
+                    Width =2820
+                    Height =300
+                    FontSize =10
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblEmployeesSub"
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                    ForeShade =95.0
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =83
+                    Left =360
+                    Top =300
+                    Width =2820
+                    FontSize =13
+                    FontWeight =700
+                    Name ="cmdSystemSettings"
+                    Caption ="&System Settings"
+                    UnicodeAccessKey =83
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="SetValue"
+                            Argument ="[sfrmAdmin].[SourceObject]"
+                            Argument ="\"sfrmAdmin_SystemSettings\""
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdSystemSettings\" xmlns=\"http://schemas.microsoft.com/off"
+                                "ice/accessservices/2009/11/application\"><Statements><Action Name=\"SetValue\"><"
+                                "Argument Name=\"Item\">[sfrmAdmin"
+                        End
+                        Begin
+                            Comment ="_AXL:].[SourceObject]</Argument><Argument Name=\"Expression\">\"sfrmAdmin_System"
+                                "Settings\"</Argument></Action></Statements></UserInterfaceMacro>"
+                        End
+                    End
+                    CursorOnHover =1
+                    Alignment =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =73
+                    Left =360
+                    Top =1140
+                    Width =2820
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="cmdInternetOrders"
+                    Caption ="&Internet Orders"
+                    UnicodeAccessKey =73
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="SetValue"
+                            Argument ="[sfrmAdmin].[SourceObject]"
+                            Argument ="\"sfrmAdmin_InternetOrders\""
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdInternetOrders\" xmlns=\"http://schemas.microsoft.com/off"
+                                "ice/accessservices/2009/11/application\"><Statements><Action Name=\"SetValue\"><"
+                                "Argument Name=\"Item\">[sfrmAdmin"
+                        End
+                        Begin
+                            Comment ="_AXL:].[SourceObject]</Argument><Argument Name=\"Expression\">\"sfrmAdmin_Intern"
+                                "etOrders\"</Argument></Action></Statements></UserInterfaceMacro>"
+                        End
+                    End
+                    CursorOnHover =1
+                    Alignment =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =82
+                    Left =360
+                    Top =1980
+                    Width =2820
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="cmdResetDates"
+                    Caption ="&Reset Dates"
+                    UnicodeAccessKey =82
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="SetValue"
+                            Argument ="[sfrmAdmin].[SourceObject]"
+                            Argument ="\"sfrmAdmin_ResetDates\""
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdResetDates\" xmlns=\"http://schemas.microsoft.com/office/"
+                                "accessservices/2009/11/application\"><Statements><Action Name=\"SetValue\"><Argu"
+                                "ment Name=\"Item\">[sfrmAdmin].[S"
+                        End
+                        Begin
+                            Comment ="_AXL:ourceObject]</Argument><Argument Name=\"Expression\">\"sfrmAdmin_ResetDates"
+                                "\"</Argument></Action></Statements></UserInterfaceMacro>"
+                        End
+                    End
+                    CursorOnHover =1
+                    Alignment =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OverlapFlags =93
+                    Left =120
+                    Top =3660
+                    Width =3180
+                    Height =840
+                    Name ="Box58"
+                    BackThemeColorIndex =4
+                End
+                Begin Label
+                    OverlapFlags =223
+                    TextAlign =1
+                    Left =360
+                    Top =4140
+                    Width =2820
+                    Height =300
+                    FontSize =10
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label59"
+                    ForeThemeColorIndex =1
+                    ForeTint =100.0
+                    ForeShade =95.0
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =68
+                    Left =360
+                    Top =2820
+                    Width =2820
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="cmdDeleteTestData"
+                    Caption ="&Delete Test Data"
+                    UnicodeAccessKey =68
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="SetValue"
+                            Argument ="[sfrmAdmin].[SourceObject]"
+                            Argument ="\"sfrmAdmin_DeleteTestData\""
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdDeleteTestData\" Event=\"OnClick\" xmlns=\"http://schemas"
+                                ".microsoft.com/office/accessservices/2009/11/application\"><Statements><Action N"
+                                "ame=\"SetValue\"><Argument Name=\""
+                        End
+                        Begin
+                            Comment ="_AXL:Item\">[sfrmAdmin].[SourceObject]</Argument><Argument Name=\"Expression\">\""
+                                "sfrmAdmin_DeleteTestData\"</Argument></Action></Statements></UserInterfaceMacro>"
+                        End
+                    End
+                    CursorOnHover =1
+                    Alignment =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    AccessKey =65
+                    Left =360
+                    Top =3780
+                    Width =2820
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="cmdAbout"
+                    Caption ="&About Northwind"
+                    UnicodeAccessKey =65
+                    OnClickEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="OpenForm"
+                            Argument ="frmAbout"
+                            Argument ="0"
+                            Argument =""
+                            Argument =""
+                            Argument ="-1"
+                            Argument ="3"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"cmdAbout\" Event=\"OnClick\" xmlns=\"http://schemas.microsof"
+                                "t.com/office/accessservices/2009/11/application\"><Statements><Action Name=\"Ope"
+                                "nForm\"><Argument Name=\"FormName\""
+                        End
+                        Begin
+                            Comment ="_AXL:>frmAbout</Argument><Argument Name=\"WindowMode\">Dialog</Argument></Action"
+                                "></Statements></UserInterfaceMacro>"
+                        End
+                    End
+                    CursorOnHover =1
+                    Alignment =1
+                    ForeThemeColorIndex =1
+                    ForeTint =60.0
+                    Gradient =0
+                    BackColor =12874308
+                    BackTint =100.0
+                    BorderColor =12874308
+                    BorderTint =100.0
+                    HoverColor =13667945
+                    HoverTint =80.0
+                    PressedColor =13667945
+                    PressedTint =80.0
+                    PressedShade =100.0
+                    HoverForeThemeColorIndex =1
+                    HoverForeTint =60.0
+                    PressedForeThemeColorIndex =1
+                    PressedForeTint =60.0
+                    Overlaps =1
+                End
+            End
+        End
+        Begin FormFooter
+            Height =360
+            Name ="FormFooter"
+            AutoHeight =1
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =0
+            BackTint =65.0
+        End
+    End
+End
+CodeBehindForm
+' See "frmAdmin.cls"

@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0",
+  "app": {
+    "slug": "northwind_starter_opencode",
+    "display_name": "Northwind Traders Starter Edition 2.5",
+    "domain": "general_services",
+    "archetype": 3,
+    "criticality_tier": "tier_2_operational",
+    "business_owner_sam": "tbd_owner"
+  },
+  "database": {
+    "oceanbase_tenant": "ob_tenant_01",
+    "wire_protocol_mode": "oracle",
+    "schema_name": "ACCESS_NORTHWIND_STARTER_OPENCODE",
+    "bi_resource_group": "BI_OLAP",
+    "external_oracle_dblinks": [],
+    "synced_reference_schemas": []
+  },
+  "storage": {
+    "s3_prefix": "s3://corp-access-mig/general_services/northwind_starter_opencode/"
+  },
+  "security": {
+    "security_status": "deferred_for_prod",
+    "pii_rls_reviewed": false,
+    "ad_groups": {
+      "admin": "GRP_APP_NORTHWIND_STARTER_OPENCODE_ADMIN",
+      "editor": "GRP_APP_NORTHWIND_STARTER_OPENCODE_EDITOR",
+      "viewer": "GRP_APP_NORTHWIND_STARTER_OPENCODE_VIEWER"
+    },
+    "row_level_scoping": {
+      "enabled": false,
+      "filter_expression": null
+    },
+    "column_masking": []
+  },
+  "reporting": {
+    "enabled": true,
+    "source_layer": "oceanbase_ro_view",
+    "html_report_views": true,
+    "excel_download_enabled": true,
+    "excel_upload_enabled": true,
+    "excel_roundtrip_enabled": true,
+    "pdf_engines": [
+      "weasyprint",
+      "typst"
+    ]
+  },
+  "legacy_source": {
+    "original_path": "legacy_exports/",
+    "retirement_date": null,
+    "archive_s3_uri": null
+  }
+}

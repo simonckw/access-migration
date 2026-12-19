@@ -1,0 +1,12 @@
+﻿{
+  "Info": {
+    "Class": "clsDbSharedImage",
+    "Description": "Shared Image Gallery Item"
+  },
+  "Items": {
+    "Name": "VideoFadeInTime",
+    "FileName": "Resource.png",
+    "Extension": "png",
+    "ContentHash": "6e80e45"
+  }
+}

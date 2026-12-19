@@ -1,0 +1,311 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}{% endif %}
+{% from "ui_shell/macros.html" import record_navigation_bar %}
+{% if not is_htmx_partial %}{% block title %}{{ table_meta.title }} — {{ app_title }}{% endblock %}{% endif %}
+{% block content %}
+<span class="mig-page-title" hidden>{{ table_meta.title }}</span>
+<div class="mig-acc-form-frame is-full-width mig-grid-access-nav">
+  <div id="grid-order_details" class="tabulator"></div>
+  {{ record_navigation_bar(
+    mode="grid",
+    caption="Record",
+    nav_id="nav-table-order_details",
+    can_add=can_edit,
+    new_onclick="openCreateModal_order_details()",
+    grid_selector="#grid-order_details",
+    api_url="/apps/general_services/northwind_starter_antigravity/api/tables/order_details",
+  ) }}
+</div>
+
+<script>
+(function () {
+  const apiUrl = "/apps/general_services/northwind_starter_antigravity/api/tables/order_details";
+  const pkField = "order_detail_id";
+  const csrfToken = "{{ csrf_token | default('') }}";
+  const columns = [
+  {
+    "title": "OrderDetailID",
+    "field": "order_detail_id",
+    "width": 146,
+    "minWidth": 146,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "hozAlign": "right",
+    "cssClass": "mig-num"
+  },
+  {
+    "title": "OrderID",
+    "field": "order_id",
+    "width": 98,
+    "minWidth": 98,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "hozAlign": "right",
+    "cssClass": "mig-num",
+    "editor": "number",
+    "editorParams": {
+      "step": 1
+    }
+  },
+  {
+    "title": "ProductID",
+    "field": "product_id",
+    "width": 114,
+    "minWidth": 114,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "hozAlign": "right",
+    "cssClass": "mig-num",
+    "editor": "number",
+    "editorParams": {
+      "step": 1
+    }
+  },
+  {
+    "title": "Quantity",
+    "field": "quantity",
+    "width": 106,
+    "minWidth": 106,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "hozAlign": "right",
+    "cssClass": "mig-num",
+    "editor": "number",
+    "editorParams": {
+      "step": 1
+    }
+  },
+  {
+    "title": "UnitPrice",
+    "field": "unit_price",
+    "width": 138,
+    "minWidth": 130,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "hozAlign": "right",
+    "cssClass": "mig-num",
+    "formatter": "money",
+    "formatterParams": {
+      "decimal": ".",
+      "thousand": ",",
+      "symbol": "$",
+      "precision": 2
+    },
+    "editor": "number",
+    "editorParams": {
+      "step": "any"
+    }
+  },
+  {
+    "title": "AddedBy",
+    "field": "added_by",
+    "width": 220,
+    "minWidth": 98,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "AddedOn",
+    "field": "added_on",
+    "width": 157,
+    "minWidth": 98,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migDate",
+    "editor": "date"
+  },
+  {
+    "title": "ModifiedBy",
+    "field": "modified_by",
+    "width": 220,
+    "minWidth": 122,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migRichText",
+    "editor": "input"
+  },
+  {
+    "title": "ModifiedOn",
+    "field": "modified_on",
+    "width": 157,
+    "minWidth": 122,
+    "headerFilter": "input",
+    "headerTooltip": true,
+    "formatter": "migDate",
+    "editor": "date"
+  }
+];
+  const modalFields = [
+  {
+    "field": "order_id",
+    "title": "OrderID",
+    "py_type": "int",
+    "nullable": false,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "product_id",
+    "title": "ProductID",
+    "py_type": "int",
+    "nullable": false,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "quantity",
+    "title": "Quantity",
+    "py_type": "int",
+    "nullable": false,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "unit_price",
+    "title": "UnitPrice",
+    "py_type": "Decimal",
+    "nullable": false,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "added_by",
+    "title": "AddedBy",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "added_on",
+    "title": "AddedOn",
+    "py_type": "datetime",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "modified_by",
+    "title": "ModifiedBy",
+    "py_type": "str",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  },
+  {
+    "field": "modified_on",
+    "title": "ModifiedOn",
+    "py_type": "datetime",
+    "nullable": true,
+    "boolean_neg1_to_1": false,
+    "value_list": [],
+    "default_value": null
+  }
+];
+  columns.forEach(function (c) {
+    if (c.editor === "date" && window.MigShell && window.MigShell.dateEditor) {
+      c.editor = window.MigShell.dateEditor;
+    }
+  });
+
+  let grid = null;
+  const gridOpts = {
+    ajaxURL: apiUrl,
+    ajaxResponse: function (_url, _params, resp) {
+      if (grid && grid._migRecordNavUpdateMeta) grid._migRecordNavUpdateMeta(resp);
+      return resp;
+    },
+    layout: "fitDataFill",
+    resizableColumns: true,
+    headerTooltip: true,
+    height: "calc(100vh - 235px)",
+    pagination: true,
+    paginationMode: "remote",
+    paginationSize: 100,
+    filterMode: "remote",
+    sortMode: "remote",
+    headerFilterLiveFilterDelay: 250,
+    placeholder: "No matching records found.",
+    columns: columns,
+  };
+  grid = (window.MigShell && window.MigShell.mountTabulator)
+    ? window.MigShell.mountTabulator("#grid-order_details", gridOpts)
+    : new Tabulator("#grid-order_details", gridOpts);
+  grid._migEditableFields = modalFields;
+  grid._migPkField = pkField;
+  grid._migReadOnly = false;
+
+  if (window.MigShell && window.MigShell.attachGridRecordNav) {
+    window.MigShell.attachGridRecordNav(grid, "#nav-table-order_details", {apiUrl: apiUrl, pageSize: 100});
+  }
+
+  grid.on("cellEdited", async function (cell) {
+    const row = cell.getRow().getData();
+    const field = cell.getField();
+    const rawVal = cell.getValue();
+    const sendVal = rawVal === "" ? null : rawVal;
+    const res = await fetch(apiUrl + "/" + encodeURIComponent(row[pkField]), {
+      method: "PATCH",
+      headers: {"Content-Type": "application/json", "X-CSRF-Token": csrfToken},
+      body: JSON.stringify({[field]: sendVal, version: row.version}),
+    });
+    if (res.ok) {
+      const updated = await res.json();
+      cell.getRow().update(updated);
+      if (window.MigShell) window.MigShell.showToast({message: "Saved", level: "success"});
+    } else if (res.status === 409) {
+      if (window.MigShell) window.MigShell.showToast({message: "Conflict: record modified by another user. Reloading...", level: "warning"});
+      grid.replaceData();
+    } else {
+      cell.restoreOldValue();
+      if (window.MigShell) window.MigShell.showToast({message: "Validation failed (" + res.status + ")", level: "error"});
+    }
+  });
+
+  window.openCreateModal_order_details = function () {
+    const modal = document.getElementById("modal-container");
+    if (!modal) return;
+    const fieldsHtml = (window.MigShell && window.MigShell.renderCreateModalFields)
+      ? window.MigShell.renderCreateModalFields(modalFields)
+      : modalFields.map(function (f) {
+          const t = (f.py_type === "date" || f.py_type === "datetime") ? "date" : "text";
+          return '<div class="mig-field"><label>' + f.title + '</label><input type="' + t + '" name="' + f.field + '"></div>';
+        }).join("");
+    modal.innerHTML =
+      '<div class="mig-modal-backdrop" onclick="if(event.target===this)this.parentElement.innerHTML=\'\'">' +
+      '<div class="mig-modal-card"><h2 class="mig-page-title" style="margin-bottom:0.75rem;">New ' + "OrderDetails" + '</h2>' +
+      '<form id="create-form-order_details" class="mig-form-grid">' + fieldsHtml +
+      '<div class="mig-field-full mig-form-footer">' +
+      '<button type="button" class="mig-btn mig-btn-secondary" onclick="document.getElementById(\'modal-container\').innerHTML=\'\'">Cancel</button>' +
+      '<button type="submit" class="mig-btn mig-btn-primary">Save</button>' +
+      '</div></form></div></div>';
+    const form = document.getElementById("create-form-order_details");
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const payload = {};
+      new FormData(form).forEach(function (v, k) { if (String(v).trim() !== "") payload[k] = v; });
+      const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "X-CSRF-Token": csrfToken},
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        modal.innerHTML = "";
+        grid.replaceData();
+        if (window.MigShell) window.MigShell.showToast({message: "Record created", level: "success"});
+      } else {
+        if (window.MigShell) window.MigShell.showToast({message: "Save failed (" + res.status + ")", level: "error"});
+      }
+    });
+  };
+})();
+</script>
+{% endblock %}

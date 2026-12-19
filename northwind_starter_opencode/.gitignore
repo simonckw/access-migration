@@ -1,0 +1,34 @@
+# Mandatory secret & credential protection (CI Gate #1 / GOV-003)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Never commit raw MS Access binaries; store scrubbed msaccess-vcs-addin text exports under legacy_exports/
+*.accdb
+*.mdb
+*.accde
+*.mde
+*.mdw
+*.ldb
+*.laccdb
+
+# Staging CSV data exports (never commit raw business table data to Git)
+data_csv/*.csv
+data_csv/*.json
+
+# Local msaccess-vcs-addin export logs (contain workstation-specific file paths)
+legacy_exports/logs/*.log
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.DS_Store

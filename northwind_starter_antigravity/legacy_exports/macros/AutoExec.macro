@@ -1,0 +1,47 @@
+﻿Version =196611
+ColumnsShown =0
+Begin
+    Action ="OpenForm"
+    Argument ="frmHidden"
+    Argument ="0"
+    Argument =""
+    Argument =""
+    Argument ="-1"
+    Argument ="1"
+End
+Begin
+    Condition ="Not [CurrentProject].[IsTrusted]"
+    Action ="OpenForm"
+    Argument ="frmStartup"
+    Argument ="0"
+    Argument =""
+    Argument =""
+    Argument ="-1"
+    Argument ="0"
+End
+Begin
+    Condition ="[CurrentProject].[IsTrusted]"
+    Action ="RunCode"
+    Argument ="Startup()"
+End
+Begin
+    Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+        "nterfaceMacro MinimumClientDesignVersion=\"14.0.0000.0000\" xmlns=\"http://schem"
+        "as.microsoft.com/office/accessservices/2009/11/application\"><Statements><Action"
+        " Name=\"OpenForm\"><Argument Na"
+End
+Begin
+    Comment ="_AXL:me=\"FormName\">frmHidden</Argument><Argument Name=\"WindowMode\">Hidden</A"
+        "rgument></Action><ConditionalBlock><If><Condition>Not [CurrentProject].[IsTruste"
+        "d]</Condition><Statements><Action Name=\"OpenForm\"><Argument Name=\"FormName\">"
+        "frmStartup</Argument>"
+End
+Begin
+    Comment ="_AXL:</Action></Statements></If></ConditionalBlock><ConditionalBlock><If><Condit"
+        "ion>[CurrentProject].[IsTrusted]</Condition><Statements><Action Name=\"RunCode\""
+        "><Argument Name=\"FunctionName\">Startup()</Argument></Action></Statements></If>"
+        "</ConditionalBloc"
+End
+Begin
+    Comment ="_AXL:k></Statements></UserInterfaceMacro>"
+End

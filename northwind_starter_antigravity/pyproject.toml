@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "access-mig-northwind_starter_antigravity"
+version = "0.1.0"
+description = "Reimplemented MS Access database module: northwind_starter_antigravity (general_services)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "pydantic>=2.0",
+  "sqlalchemy>=2.0",
+  "oracledb",
+  "jinja2",
+  "openpyxl",
+  "boto3",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[[tool.mypy.overrides]]
+module = ["weasyprint", "weasyprint.*", "openpyxl", "openpyxl.*"]
+ignore_missing_imports = true

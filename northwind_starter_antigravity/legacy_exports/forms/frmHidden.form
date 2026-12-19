@@ -1,0 +1,104 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =7260
+    DatasheetFontHeight =11
+    ItemSuffix =3
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x59f835fc8fe5e540
+    End
+    DatasheetFontName ="Calibri"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    OnUnloadEmMacro = Begin
+        Version =196611
+        ColumnsShown =4
+        Begin
+            Action ="SetTempVar"
+            Argument ="Exit"
+            Argument ="True"
+        End
+        Begin
+            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                "nterfaceMacro Event=\"OnUnload\" xmlns=\"http://schemas.microsoft.com/office/acc"
+                "essservices/2009/11/application\"><Statements><Action Name=\"SetTempVar\"><Argum"
+                "ent Name=\"Name\">Exit</Argument>"
+        End
+        Begin
+            Comment ="_AXL:<Argument Name=\"Expression\">True</Argument></Action></Statements></UserIn"
+                "terfaceMacro>"
+        End
+    End
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Section
+            Height =2880
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =420
+                    Top =300
+                    Width =6300
+                    Height =1380
+                    Name ="Label2"
+                    Caption ="Purpose of this form is to set a TempVar upon exit (which only happens when clos"
+                        "ing Access), so that if the MainMenu is still open the user will not be prompted"
+                        " if they want to close the main menu."
+                End
+            End
+        End
+    End
+End

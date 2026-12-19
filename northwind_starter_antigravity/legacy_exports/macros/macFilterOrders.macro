@@ -1,0 +1,89 @@
+﻿Version =196611
+ColumnsShown =0
+Begin
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0_"
+    Argument ="[fraFilter]=1"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="[LocalVars]![__*L0_]"
+End
+Begin
+    Condition ="[LocalVars]![__*L0C_]"
+    Action ="SetFilter"
+    Argument =""
+    Argument ="[StatusID]<>1"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0E_"
+    Argument ="(Not [LocalVars]![__*L0_]) And ([fraFilter]=2)"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0_"
+    Argument ="[LocalVars]![__*L0_] Or [LocalVars]![__*L0E_]"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="[LocalVars]![__*L0E_]"
+End
+Begin
+    Condition ="[LocalVars]![__*L0C_]"
+    Action ="SetFilter"
+    Argument =""
+    Argument ="[OrderDate]>=DateAdd(\"d\",-30,Date())"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0E_"
+    Argument ="(Not [LocalVars]![__*L0_]) And ([fraFilter]=3)"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0_"
+    Argument ="[LocalVars]![__*L0_] Or [LocalVars]![__*L0E_]"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="[LocalVars]![__*L0E_]"
+End
+Begin
+    Condition ="[LocalVars]![__*L0C_]"
+    Action ="SetFilter"
+    Argument =""
+    Argument ="[EmployeeID]=[TempVars]![UserID]"
+End
+Begin
+    Action ="SetLocalVar"
+    Argument ="__*L0C_"
+    Argument ="False"
+End
+Begin
+    Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+        "nterfaceMacro MinimumClientDesignVersion=\"14.0.0000.0000\" xmlns=\"http://schem"
+        "as.microsoft.com/office/accessservices/2009/11/application\"><Statements><Commen"
+        "t></Comment><ConditionalBlock"
+End
+Begin
+    Comment ="_AXL:><If><Condition>[fraFilter]=1</Condition><Statements><Action Name=\"SetFilt"
+        "er\"><Argument Name=\"WhereCondition\">[StatusID]&lt;&gt;1</Argument></Action></"
+        "Statements></If><ElseIf><Condition>[fraFilter]=2</Condition><Statements><Action "
+        "Name=\"SetFilter\">"
+End
+Begin
+    Comment ="_AXL:<Argument Name=\"WhereCondition\">[OrderDate]&gt;=DateAdd(\"d\",-30,Date())"
+        "</Argument></Action></Statements></ElseIf><ElseIf><Condition>[fraFilter]=3</Cond"
+        "ition><Statements><Action Name=\"SetFilter\"><Argument Name=\"WhereCondition\">["
+        "EmployeeID]=[TempVars"
+End
+Begin
+    Comment ="_AXL:]![UserID]</Argument></Action></Statements></ElseIf></ConditionalBlock></St"
+        "atements></UserInterfaceMacro>"
+End

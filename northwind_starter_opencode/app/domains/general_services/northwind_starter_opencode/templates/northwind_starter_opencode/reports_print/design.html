@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ report.title }} — {{ app_title }}</title>
+  <link rel="stylesheet" href="/static/ui-shell/factory-print.css">
+  {% set ps = report.page_setup or {} %}
+  {% if ps %}
+  <style>
+    @page {
+      size: {{ ps.get("paper_size", "Letter") }} {{ ps.get("orientation", report.page_orientation or "portrait") }};
+      margin: {{ ps.get("top_in", 0.5) }}in {{ ps.get("right_in", 0.5) }}in {{ ps.get("bottom_in", 0.5) }}in {{ ps.get("left_in", 0.5) }}in;
+    }
+  </style>
+  {% endif %}
+</head>
+<body{% if report.page_orientation == "landscape" %} class="report-landscape"{% endif %}>
+  <div class="report-header">
+    <h1 class="report-title">{{ report.title }}</h1>
+    <p class="report-meta">{{ app_title }} &middot; Generated {{ report.generated_at_utc }} &middot; {{ report.total_rows }} record(s)</p>
+  </div>
+  {% if report.layout_mode == "card" %}
+    {% for band in report.bands %}
+      {% for r in band.rows %}
+      {% set disp = r.get("__disp", {}) %}
+      <div class="report-detail-card">
+        {% if report.columns and report.columns[0].is_wide %}
+        <div class="report-card-header">
+          <span class="report-card-header-label">{{ report.columns[0].label }}:</span>
+          <strong class="report-card-header-title">{{ disp.get(report.columns[0].attr_name, "") }}</strong>
+        </div>
+        {% endif %}
+        <div class="report-card-grid">
+          {% for c in report.columns %}
+            {% if not (loop.first and c.is_wide) %}
+            <div class="report-card-field{% if c.is_wide %} report-card-wide{% endif %}">
+              <span class="report-card-label">{{ c.label }}</span>
+              <div class="report-card-val{% if c.is_multiline %} report-card-multiline{% endif %}">{{ disp.get(c.attr_name, "") or "—" }}</div>
+            </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    {% endfor %}
+  {% else %}
+  <table class="report-table">
+    <thead>
+      <tr>
+        {% for c in report.columns %}
+        <th{% if c.py_type == "Decimal" or c.format == "currency" %} class="mig-num"{% endif %}>{{ c.label }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for band in report.bands %}
+        {% if report.is_banded %}
+        <tr class="{% if report.group_prefix_mode %}report-alpha-header{% else %}report-group-header{% endif %}">
+          <td colspan="{{ report.columns | length }}">
+            {% if report.group_prefix_mode %}{{ band.group_key }}{% else %}{{ report.group_by_label }}: {{ band.group_key }} ({{ band.rows | length }}){% endif %}
+          </td>
+        </tr>
+        {% endif %}
+        {% for r in band.rows %}
+        {% set disp = r.get("__disp", {}) %}
+        <tr>
+          {% for c in report.columns %}
+          <td{% if c.py_type == "Decimal" or c.format == "currency" %} class="mig-num"{% endif %}>{{ disp.get(c.attr_name, "") }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+        {% if report.is_banded and band.subtotals %}
+        <tr class="report-subtotal">
+          {% for c in report.columns %}
+          <td{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in band.subtotals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in band.subtotals %}{{ band.subtotal_label }}{% elif c.attr_name in band.subtotals %}{{ band.subtotals[c.attr_name] }}{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endif %}
+      {% endfor %}
+      {% if report.grand_totals %}
+      <tr class="report-grand-total">
+        {% for c in report.columns %}
+        <td{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in report.grand_totals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in report.grand_totals %}{{ report.grand_total_label }}{% elif c.attr_name in report.grand_totals %}{{ report.grand_totals[c.attr_name] }}{% endif %}</td>
+        {% endfor %}
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,753 @@
+﻿Version =20
+VersionRequired =20
+Begin Form
+    RecordSelectors = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    KeyPreview = NotDefault
+    AllowDesignChanges = NotDefault
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridX =24
+    GridY =24
+    Width =8940
+    DatasheetFontHeight =11
+    ItemSuffix =130
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0xac11991272e5e540
+    End
+    RecordSource ="qryOrders_MostRecent_OrderDate"
+    DatasheetFontName ="Calibri"
+    AllowDatasheetView =0
+    FilterOnLoad =0
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =15921906
+    DatasheetGridlinesColor12 =0
+    FitToScreen =1
+    DatasheetBackThemeColorIndex =1
+    BorderThemeColorIndex =3
+    ThemeFontIndex =1
+    ForeThemeColorIndex =0
+    AlternateBackThemeColorIndex =1
+    AlternateBackShade =95.0
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            FontName ="Calibri"
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            SizeMode =3
+            PictureAlignment =2
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin OptionButton
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AsianLineBreak =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            BorderLineStyle =0
+            LabelX =-1800
+            FontSize =11
+            FontName ="Calibri"
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =2
+            ForeShade =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin EmptyCell
+            Height =240
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin FormHeader
+            Height =1080
+            Name ="FormHeader"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            BackShade =45.0
+            Begin
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    Top =720
+                    Width =8940
+                    Height =360
+                    BorderColor =12632256
+                    Name ="Box229"
+                    GridlineColor =0
+                    HorizontalAnchor =2
+                    BackThemeColorIndex =4
+                    BorderThemeColorIndex =-1
+                    BorderShade =100.0
+                    GridlineThemeColorIndex =-1
+                    GridlineShade =100.0
+                End
+                Begin Label
+                    OverlapFlags =215
+                    Left =60
+                    Top =720
+                    Width =485
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label0"
+                    Caption ="#"
+                    ForeThemeColorIndex =1
+                End
+                Begin Label
+                    OverlapFlags =215
+                    Left =600
+                    Top =720
+                    Width =1505
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label1"
+                    Caption ="Employee"
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ForeThemeColorIndex =1
+                End
+                Begin Label
+                    OverlapFlags =215
+                    Left =2580
+                    Top =720
+                    Width =1805
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label2"
+                    Caption ="Customer"
+                    ColumnStart =2
+                    ColumnEnd =2
+                    ForeThemeColorIndex =1
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =3
+                    Left =4740
+                    Top =720
+                    Width =1617
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="lblOrderDate"
+                    Caption ="Order Date"
+                    ColumnStart =3
+                    ColumnEnd =3
+                    ForeThemeColorIndex =1
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =3
+                    Left =6420
+                    Top =720
+                    Width =1380
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label8"
+                    Caption ="Order Total"
+                    ColumnStart =8
+                    ColumnEnd =8
+                    ForeThemeColorIndex =1
+                End
+                Begin Label
+                    OverlapFlags =215
+                    Left =7860
+                    Top =720
+                    Width =900
+                    Height =360
+                    FontSize =12
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="Label12"
+                    Caption ="Status"
+                    ColumnStart =10
+                    ColumnEnd =10
+                    ForeThemeColorIndex =1
+                End
+                Begin OptionGroup
+                    SpecialEffect =0
+                    BackStyle =1
+                    OverlapFlags =85
+                    AccessKey =70
+                    Left =180
+                    Top =60
+                    Width =8100
+                    Height =480
+                    BackColor =4342085
+                    BorderColor =14277081
+                    Name ="fraFilter"
+                    DefaultValue ="1"
+                    UnicodeAccessKey =70
+                    AfterUpdateEmMacro = Begin
+                        Version =196611
+                        ColumnsShown =0
+                        Begin
+                            Action ="SetProperty"
+                            Argument ="lblOrderDate"
+                            Argument ="9"
+                            Argument ="Order Date"
+                        End
+                        Begin
+                            Action ="SetValue"
+                            Argument ="[txtOrderDate].[ControlSource]"
+                            Argument ="\"OrderDate\""
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0_"
+                            Argument ="[fraFilter]=1"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="[LocalVars]![__*L0_]"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="SetValue"
+                            Argument ="[Form].[RecordSource]"
+                            Argument ="\"qryOrders_MostRecent_OrderDate\""
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0E_"
+                            Argument ="(Not [LocalVars]![__*L0_]) And ([fraFilter]=2)"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0_"
+                            Argument ="[LocalVars]![__*L0_] Or [LocalVars]![__*L0E_]"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="[LocalVars]![__*L0E_]"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="SetProperty"
+                            Argument ="lblOrderDate"
+                            Argument ="9"
+                            Argument ="Modified Date"
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="SetValue"
+                            Argument ="[txtOrderDate].[ControlSource]"
+                            Argument ="\"ModifiedOn\""
+                        End
+                        Begin
+                            Condition ="..."
+                            Action ="SetValue"
+                            Argument ="[Form].[RecordSource]"
+                            Argument ="\"qryOrders_MostRecent_ModifiedOn\""
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0E_"
+                            Argument ="(Not [LocalVars]![__*L0_]) And ([fraFilter]=3)"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0_"
+                            Argument ="[LocalVars]![__*L0_] Or [LocalVars]![__*L0E_]"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="[LocalVars]![__*L0E_]"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="SetValue"
+                            Argument ="[Form].[RecordSource]"
+                            Argument ="\"qryOrders_MostRecent_Customer\""
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0E_"
+                            Argument ="(Not [LocalVars]![__*L0_]) And ([fraFilter]=4)"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0_"
+                            Argument ="[LocalVars]![__*L0_] Or [LocalVars]![__*L0E_]"
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="[LocalVars]![__*L0E_]"
+                        End
+                        Begin
+                            Condition ="[LocalVars]![__*L0C_]"
+                            Action ="SetValue"
+                            Argument ="[Form].[RecordSource]"
+                            Argument ="\"qryOrders_MostRecent_Employee\""
+                        End
+                        Begin
+                            Action ="SetLocalVar"
+                            Argument ="__*L0C_"
+                            Argument ="False"
+                        End
+                        Begin
+                            Comment ="_AXL:<?xml version=\"1.0\" encoding=\"UTF-16\" standalone=\"no\"?>\015\012<UserI"
+                                "nterfaceMacro For=\"fraFilter\" Event=\"AfterUpdate\" xmlns=\"http://schemas.mic"
+                                "rosoft.com/office/accessservices/2009/11/application\"><Statements><Action Name="
+                                "\"SetProperty\"><Argument Name=\"C"
+                        End
+                        Begin
+                            Comment ="_AXL:ontrolName\">lblOrderDate</Argument><Argument Name=\"Property\">Caption</Ar"
+                                "gument><Argument Name=\"Value\">Order Date</Argument></Action><Action Name=\"Set"
+                                "Value\"><Argument Name=\"Item\">[txtOrderDate].[ControlSource]</Argument><Argume"
+                                "nt Name=\"Expression\">\""
+                        End
+                        Begin
+                            Comment ="_AXL:OrderDate\"</Argument></Action><ConditionalBlock><If><Condition>[fraFilter]"
+                                "=1</Condition><Statements><Action Name=\"SetValue\"><Argument Name=\"Item\">[For"
+                                "m].[RecordSource]</Argument><Argument Name=\"Expression\">\"qryOrders_MostRecent"
+                                "_OrderDate\"</Argument"
+                        End
+                        Begin
+                            Comment ="_AXL:></Action></Statements></If><ElseIf><Condition>[fraFilter]=2</Condition><St"
+                                "atements><Action Name=\"SetProperty\"><Argument Name=\"ControlName\">lblOrderDat"
+                                "e</Argument><Argument Name=\"Property\">Caption</Argument><Argument Name=\"Value"
+                                "\">Modified Date</Arg"
+                        End
+                        Begin
+                            Comment ="_AXL:ument></Action><Action Name=\"SetValue\"><Argument Name=\"Item\">[txtOrderD"
+                                "ate].[ControlSource]</Argument><Argument Name=\"Expression\">\"ModifiedOn\"</Arg"
+                                "ument></Action><Action Name=\"SetValue\"><Argument Name=\"Item\">[Form].[RecordS"
+                                "ource]</Argument><Argumen"
+                        End
+                        Begin
+                            Comment ="_AXL:t Name=\"Expression\">\"qryOrders_MostRecent_ModifiedOn\"</Argument></Actio"
+                                "n></Statements></ElseIf><ElseIf><Condition>[fraFilter]=3</Condition><Statements>"
+                                "<Action Name=\"SetValue\"><Argument Name=\"Item\">[Form].[RecordSource]</Argumen"
+                                "t><Argument Name=\"Exp"
+                        End
+                        Begin
+                            Comment ="_AXL:ression\">\"qryOrders_MostRecent_Customer\"</Argument></Action></Statements"
+                                "></ElseIf><ElseIf><Condition>[fraFilter]=4</Condition><Statements><Action Name=\""
+                                "SetValue\"><Argument Name=\"Item\">[Form].[RecordSource]</Argument><Argument Nam"
+                                "e=\"Expression\">\"qry"
+                        End
+                        Begin
+                            Comment ="_AXL:Orders_MostRecent_Employee\"</Argument></Action></Statements></ElseIf></Con"
+                                "ditionalBlock></Statements></UserInterfaceMacro>"
+                        End
+                    End
+
+                    BackThemeColorIndex =-1
+                    BorderShade =85.0
+                    Begin
+                        Begin Label
+                            OverlapFlags =215
+                            TextAlign =3
+                            Left =288
+                            Top =180
+                            Width =898
+                            Height =351
+                            LeftMargin =29
+                            TopMargin =29
+                            RightMargin =29
+                            BottomMargin =22
+                            Name ="lblFilterBY"
+                            Caption ="&Filter by:"
+                            ControlTipText ="Orders created in the last 30 days."
+                            BorderThemeColorIndex =1
+                            BorderTint =100.0
+                            BorderShade =95.0
+                            ForeThemeColorIndex =1
+                            ForeTint =100.0
+                        End
+                        Begin OptionButton
+                            SpecialEffect =2
+                            OverlapFlags =87
+                            Left =2572
+                            Top =259
+                            Width =240
+                            Height =210
+                            OptionValue =1
+                            BorderColor =0
+                            Name ="Option65"
+                            GridlineColor =0
+
+                            BorderThemeColorIndex =-1
+                            BorderShade =100.0
+                            GridlineThemeColorIndex =-1
+                            GridlineShade =100.0
+                            Begin
+                                Begin Label
+                                    OverlapFlags =87
+                                    TextAlign =3
+                                    Left =1298
+                                    Top =180
+                                    Width =1210
+                                    Height =351
+                                    LeftMargin =29
+                                    TopMargin =29
+                                    RightMargin =29
+                                    BottomMargin =22
+                                    Name ="lblFilterbyOrderDate"
+                                    Caption ="  Order Date"
+                                    ControlTipText ="Orders created in the last 30 days."
+                                    BorderThemeColorIndex =1
+                                    BorderTint =100.0
+                                    BorderShade =95.0
+                                    ForeThemeColorIndex =1
+                                    ForeTint =100.0
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            SpecialEffect =2
+                            OverlapFlags =87
+                            Left =4548
+                            Top =259
+                            Width =240
+                            Height =210
+                            OptionValue =2
+                            BorderColor =0
+                            Name ="Option67"
+                            GridlineColor =0
+
+                            BorderThemeColorIndex =-1
+                            BorderShade =100.0
+                            GridlineThemeColorIndex =-1
+                            GridlineShade =100.0
+                            Begin
+                                Begin Label
+                                    OverlapFlags =87
+                                    TextAlign =3
+                                    Left =3048
+                                    Top =180
+                                    Width =1440
+                                    Height =300
+                                    LeftMargin =29
+                                    TopMargin =29
+                                    RightMargin =29
+                                    BottomMargin =22
+                                    Name ="lblFilterModifiedDate"
+                                    Caption ="Modified Date"
+                                    ControlTipText ="Orders modified in the last 30 days."
+                                    BorderThemeColorIndex =1
+                                    BorderTint =100.0
+                                    BorderShade =95.0
+                                    ForeThemeColorIndex =1
+                                    ForeTint =100.0
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            SpecialEffect =2
+                            OverlapFlags =87
+                            Left =6168
+                            Top =259
+                            Width =240
+                            Height =210
+                            OptionValue =3
+                            BorderColor =0
+                            Name ="Option69"
+                            GridlineColor =0
+
+                            BorderThemeColorIndex =-1
+                            BorderShade =100.0
+                            GridlineThemeColorIndex =-1
+                            GridlineShade =100.0
+                            Begin
+                                Begin Label
+                                    OverlapFlags =87
+                                    TextAlign =3
+                                    Left =4968
+                                    Top =180
+                                    Width =1140
+                                    Height =300
+                                    LeftMargin =29
+                                    TopMargin =29
+                                    RightMargin =29
+                                    BottomMargin =22
+                                    Name ="lblFilterByCustomer"
+                                    Caption ="Customer"
+                                    ControlTipText ="All orders for the current customer."
+                                    BorderThemeColorIndex =1
+                                    BorderTint =100.0
+                                    BorderShade =95.0
+                                    ForeThemeColorIndex =1
+                                    ForeTint =100.0
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            SpecialEffect =2
+                            OverlapFlags =87
+                            Left =7908
+                            Top =259
+                            Width =240
+                            Height =210
+                            OptionValue =4
+                            BorderColor =0
+                            Name ="Option205"
+                            GridlineColor =0
+
+                            BorderThemeColorIndex =-1
+                            BorderShade =100.0
+                            GridlineThemeColorIndex =-1
+                            GridlineShade =100.0
+                            Begin
+                                Begin Label
+                                    OverlapFlags =87
+                                    TextAlign =3
+                                    Left =6708
+                                    Top =180
+                                    Width =1140
+                                    Height =300
+                                    LeftMargin =29
+                                    TopMargin =29
+                                    RightMargin =29
+                                    BottomMargin =22
+                                    Name ="lblFilterByEmployee"
+                                    Caption ="Employee"
+                                    ControlTipText ="All orders for the employee in the current order."
+                                    BorderThemeColorIndex =1
+                                    BorderTint =100.0
+                                    BorderShade =95.0
+                                    ForeThemeColorIndex =1
+                                    ForeTint =100.0
+                                End
+                            End
+                        End
+                    End
+                End
+            End
+        End
+        Begin Section
+            Height =420
+            Name ="Detail"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+            BackThemeColorIndex =1
+            Begin
+                Begin TextBox
+                    FontUnderline = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =60
+                    Width =480
+                    Height =360
+                    ColumnWidth =1170
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtOrderID"
+                    ControlSource ="OrderID"
+                    OnClick ="[Event Procedure]"
+
+                    DisplayAsHyperlink =2
+                    ForeThemeColorIndex =10
+                    ForeTint =100.0
+                End
+                Begin TextBox
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMEMode =2
+                    IMESentenceMode =3
+                    Left =5160
+                    Width =1200
+                    Height =360
+                    TabIndex =3
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtOrderDate"
+                    ControlSource ="OrderDate"
+                    Format ="Short Date"
+
+                    ColumnStart =3
+                    ColumnEnd =3
+                End
+                Begin TextBox
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =6420
+                    Width =1380
+                    Height =360
+                    TabIndex =4
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtOrderTotal"
+                    ControlSource ="OrderTotal"
+                    Format ="$#,##0.00;-$#,##0.00"
+
+                    ColumnStart =8
+                    ColumnEnd =8
+                End
+                Begin TextBox
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    Left =7860
+                    Width =1080
+                    Height =360
+                    ColumnWidth =1830
+                    TabIndex =5
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtStatusName"
+                    ControlSource ="StatusName"
+
+                    ColumnStart =10
+                    ColumnEnd =10
+                End
+                Begin TextBox
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =600
+                    Width =1860
+                    Height =360
+                    TabIndex =1
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtFullNameFNLN"
+                    ControlSource ="FullNameFNLN"
+
+                    ColumnStart =1
+                    ColumnEnd =1
+                    ForeThemeColorIndex =2
+                    ForeTint =100.0
+                    ForeShade =50.0
+                End
+                Begin TextBox
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2520
+                    Width =2580
+                    Height =360
+                    TabIndex =2
+                    LeftMargin =29
+                    TopMargin =29
+                    RightMargin =29
+                    BottomMargin =22
+                    Name ="txtCustomerName"
+                    ControlSource ="CustomerName"
+
+                    ColumnStart =2
+                    ColumnEnd =2
+                    ForeThemeColorIndex =2
+                    ForeTint =100.0
+                    ForeShade =50.0
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483612
+            Name ="FormFooter"
+            AlternateBackThemeColorIndex =1
+            AlternateBackShade =95.0
+        End
+    End
+End
+CodeBehindForm
+' See "sfrmOrders_MostRecent.cls"

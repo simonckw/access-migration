@@ -1,0 +1,76 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryEmployeeList"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "Description": {
+        "Type": 10,
+        "Value": "List of Employees for List view--doesn't include attachments for performance of the list"
+      }
+    },
+    "Columns": {
+      "Employees.EmailAddress": {
+        "ColumnWidth": 3830,
+        "AggregateType": -1
+      },
+      "Employees.EmployeeID": {
+        "ColumnWidth": 1730,
+        "AggregateType": -1
+      },
+      "Employees.FirstName": {
+        "ColumnWidth": 1580,
+        "AggregateType": -1
+      },
+      "Employees.JobTitle": {
+        "ColumnWidth": 2470,
+        "AggregateType": -1
+      },
+      "Employees.LastName": {
+        "ColumnWidth": 1820,
+        "AggregateType": -1
+      },
+      "Employees.PrimaryPhone": {
+        "ColumnWidth": 2030,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 111
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Employees",
+          "Alias": "",
+          "Left": 72,
+          "Top": 18,
+          "Right": 270,
+          "Bottom": 240,
+          "ScrollTop": 0
+        }
+      ]
+    },
+    "Properties": {
+      "Description": {
+        "Type": 10,
+        "Value": "List of Employees for List view--doesn't include attachments for performance of the list"
+      }
+    }
+  }
+}

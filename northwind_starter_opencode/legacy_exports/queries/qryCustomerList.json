@@ -1,0 +1,72 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryCustomerList"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "BusinessAddress": {
+        "ColumnWidth": 5835,
+        "AggregateType": -1
+      },
+      "Customers.BusinessPhone": {
+        "ColumnWidth": 2625,
+        "AggregateType": -1
+      },
+      "Customers.CustomerName": {
+        "ColumnWidth": 3915,
+        "AggregateType": -1
+      },
+      "Customers.ModifiedBy": {
+        "ColumnWidth": 2310,
+        "AggregateType": -1
+      },
+      "Customers.ModifiedOn": {
+        "ColumnWidth": 3495,
+        "AggregateType": -1
+      },
+      "Customers.PrimaryContactJobTitle": {
+        "ColumnWidth": 2745,
+        "AggregateType": -1
+      },
+      "Customers.Website": {
+        "ColumnWidth": 3795,
+        "AggregateType": -1
+      },
+      "PrimaryContact": {
+        "ColumnWidth": 3900,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 0,
+        "right": 1337,
+        "bottom": 1264
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1312,
+        "bottom": 290
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Customers",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 523,
+          "Bottom": 353,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

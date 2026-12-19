@@ -1,0 +1,7 @@
+﻿CREATE TABLE [Welcome] (
+  [ID] AUTOINCREMENT CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [Welcome] LONGTEXT,
+  [About] LONGTEXT,
+  [Learn] LONGTEXT,
+  [DataMacro] LONGTEXT
+)
