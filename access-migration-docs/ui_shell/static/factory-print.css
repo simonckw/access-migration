@@ -69,6 +69,42 @@ body {
   color: #475569;
 }
 
+.report-banner {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  background: #d9e1f2;
+  border-bottom: 1.5pt solid #b4c6e7;
+  padding: 8pt 10pt;
+  margin-bottom: 10pt;
+}
+
+.report-banner-logo {
+  width: 48pt;
+  height: 48pt;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 2pt;
+}
+
+.report-banner-title {
+  font-size: 15pt;
+  font-weight: 600;
+  color: #404040;
+}
+
+.report-banner-subtitle {
+  color: #595959;
+}
+
+.report-chart-wrap {
+  margin: 4pt 0 12pt;
+  padding-bottom: 6pt;
+  border-bottom: 0.75pt solid #cbd5e1;
+  text-align: center;
+  break-inside: avoid;
+}
+
 table.report-table {
   width: 100%;
   border-collapse: collapse;

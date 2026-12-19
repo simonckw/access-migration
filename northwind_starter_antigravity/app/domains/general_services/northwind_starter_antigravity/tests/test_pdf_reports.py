@@ -228,3 +228,26 @@ def test_find076_table_qualified_report_columns_and_generated_query_params() -> 
 
     sig = inspect.signature(report_service_gen.render_report_pdf_bytes)
     assert "query_params" in sig.parameters
+
+
+def test_find077_report_banner_svg_chart_and_footer_labels(report_client: TestClient) -> None:
+    """FIND-077: ReportHeader logo/banner, inline SVG ModernChart, zero-height BreakHeader suppression, and Sum/Grand Total labels."""
+    web = report_client.get(
+        f"{PREFIX}/reports/rpt_sales_by_employee?start_date=2026-06-01&end_date=2026-08-31"
+    )
+    assert web.status_code == 200
+    assert "report-banner" in web.text
+    assert "Northwind Traders Monthly Orders By Employee" in web.text
+    assert "Order Dates between 2026-06-01 and 2026-08-31" in web.text
+    assert "<svg " in web.text
+    assert "Total Sales in Report" in web.text
+    assert "Monthyearsort:" not in web.text
+    assert "Grand Total" in web.text
+    assert ">Sum<" in web.text or "Sum" in web.text
+
+    pr = report_client.get(
+        f"{PREFIX}/reports/rpt_sales_by_employee/print?start_date=2026-06-01&end_date=2026-08-31"
+    )
+    assert pr.status_code == 200
+    assert "<svg " in pr.text
+    assert "Grand Total" in pr.text

@@ -15,10 +15,23 @@
   {% endif %}
 </head>
 <body{% if report.page_orientation == "landscape" %} class="report-landscape"{% endif %}>
+  {% if report.header_logo_uri or report.header_title %}
+  <div class="report-banner">
+    {% if report.header_logo_uri %}<img class="report-banner-logo" src="{{ report.header_logo_uri }}" alt="">{% endif %}
+    <div class="report-banner-text">
+      <h1 class="report-title report-banner-title">{{ report.header_title or report.title }}</h1>
+      <p class="report-meta report-banner-subtitle">{% if report.header_subtitle %}{{ report.header_subtitle }} &middot; {% endif %}Generated {{ report.generated_at_utc }} &middot; {{ report.total_rows }} record(s)</p>
+    </div>
+  </div>
+  {% else %}
   <div class="report-header">
     <h1 class="report-title">{{ report.title }}</h1>
     <p class="report-meta">{{ app_title }} &middot; Generated {{ report.generated_at_utc }} &middot; {{ report.total_rows }} record(s)</p>
   </div>
+  {% endif %}
+  {% for chart_svg in report.chart_svgs %}
+  <div class="report-chart-wrap">{{ chart_svg | safe }}</div>
+  {% endfor %}
   {% if report.layout_mode == "card" %}
     {% for band in report.bands %}
       {% for r in band.rows %}
@@ -48,13 +61,13 @@
     <thead>
       <tr>
         {% for c in report.columns %}
-        <th{% if c.py_type == "Decimal" or c.format == "currency" %} class="mig-num"{% endif %}>{{ c.label }}</th>
+        <th{% if c.get("text_align") == "right" or c.py_type == "Decimal" %} class="mig-num"{% endif %}>{{ c.label }}</th>
         {% endfor %}
       </tr>
     </thead>
     <tbody>
       {% for band in report.bands %}
-        {% if report.is_banded %}
+        {% if report.is_banded and report.show_group_header %}
         <tr class="{% if report.group_prefix_mode %}report-alpha-header{% else %}report-group-header{% endif %}">
           <td colspan="{{ report.columns | length }}">
             {% if report.group_prefix_mode %}{{ band.group_key }}{% else %}{{ report.group_by_label }}: {{ band.group_key }} ({{ band.rows | length }}){% endif %}
@@ -65,14 +78,14 @@
         {% set disp = r.get("__disp", {}) %}
         <tr>
           {% for c in report.columns %}
-          <td{% if c.py_type == "Decimal" or c.format == "currency" %} class="mig-num"{% endif %}>{{ disp.get(c.attr_name, "") }}</td>
+          <td{% if c.get("text_align") == "right" or c.py_type == "Decimal" %} class="mig-num"{% endif %}>{{ disp.get(c.attr_name, "") }}</td>
           {% endfor %}
         </tr>
         {% endfor %}
         {% if report.is_banded and band.subtotals %}
         <tr class="report-subtotal">
           {% for c in report.columns %}
-          <td{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in band.subtotals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in band.subtotals %}{{ band.subtotal_label }}{% elif c.attr_name in band.subtotals %}{{ band.subtotals[c.attr_name] }}{% endif %}</td>
+          <td{% if c.get("text_align") == "right" or c.py_type == "Decimal" or c.attr_name in band.subtotals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in band.subtotals %}{{ band.subtotal_label }}{% elif c.attr_name in band.subtotals %}{{ band.subtotals[c.attr_name] }}{% endif %}</td>
           {% endfor %}
         </tr>
         {% endif %}
@@ -80,7 +93,7 @@
       {% if report.grand_totals %}
       <tr class="report-grand-total">
         {% for c in report.columns %}
-        <td{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in report.grand_totals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in report.grand_totals %}{{ report.grand_total_label }}{% elif c.attr_name in report.grand_totals %}{{ report.grand_totals[c.attr_name] }}{% endif %}</td>
+        <td{% if c.get("text_align") == "right" or c.py_type == "Decimal" or c.attr_name in report.grand_totals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in report.grand_totals %}{{ report.grand_total_label }}{% elif c.attr_name in report.grand_totals %}{{ report.grand_totals[c.attr_name] }}{% endif %}</td>
         {% endfor %}
       </tr>
       {% endif %}

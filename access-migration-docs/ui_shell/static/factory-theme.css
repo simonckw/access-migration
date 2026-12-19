@@ -2352,6 +2352,52 @@ button.mig-tab.is-active {
   border-top: 2px solid #0f172a;
 }
 
+.report-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #d9e1f2;
+  border-bottom: 2px solid #b4c6e7;
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 0.75rem;
+  border-radius: 4px 4px 0 0;
+}
+
+.report-banner-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 3px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.report-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.report-banner-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #404040;
+  line-height: 1.2;
+}
+
+.report-banner-subtitle {
+  font-size: 0.84rem;
+  color: #595959;
+}
+
+.report-chart-wrap {
+  padding: 0.65rem 0.75rem 0.85rem;
+  margin-bottom: 0.75rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--mig-border, #e2e8f0);
+}
+
 .report-card-list {
   display: flex;
   flex-direction: column;

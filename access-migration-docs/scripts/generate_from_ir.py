@@ -3493,7 +3493,9 @@ def generate_report_service(ir: dict[str, Any]) -> str:
 
 from __future__ import annotations
 
+import html
 import io
+import math
 import re
 from collections import OrderedDict
 from collections.abc import Sequence
@@ -3561,6 +3563,11 @@ class ReportContext:
     page_setup: dict[str, Any] = field(default_factory=dict)
     group_prefix_mode: bool = False
     grand_total_label: str = "Total"
+    header_logo_uri: str | None = None
+    header_title: str | None = None
+    header_subtitle: str | None = None
+    show_group_header: bool = True
+    chart_svgs: list[str] = field(default_factory=list)
 
 
 class SecurityError(FatalURLFetchingError):
@@ -3707,6 +3714,178 @@ def _load_source_rows(
     return rows
 
 
+_CHART_PALETTE: tuple[str, ...] = (
+    "#4472C4",
+    "#ED7D31",
+    "#A5A5A5",
+    "#FFC000",
+    "#5B9BD5",
+    "#70AD47",
+    "#264478",
+    "#9E480E",
+    "#636363",
+    "#997300",
+    "#255E91",
+    "#43682B",
+)
+
+
+def _build_report_chart_svg(
+    chart_spec: dict[str, Any],
+    raw_rows: list[dict[str, Any]],
+    col_lkp_maps: dict[str, dict[str, str]],
+) -> str | None:
+    """Render a zero-dependency print-safe inline SVG chart from Access ModernChart IR (FIND-077)."""
+    axis_attr = str(chart_spec.get("axis_attr") or "").strip()
+    val_attr = str(chart_spec.get("value_attr") or "").strip()
+    if not axis_attr or not val_attr or not raw_rows:
+        return None
+    lmap = col_lkp_maps.get(axis_attr, {{}})
+    totals: dict[str, Decimal] = {{}}
+    for r in raw_rows:
+        rv = r.get(axis_attr)
+        lbl = lmap.get(str(rv), str(rv)) if rv is not None else "(Unspecified)"
+        lbl = lbl.strip() or "(Unspecified)"
+        dv = _to_decimal(r.get(val_attr))
+        if dv is None:
+            continue
+        totals[lbl] = totals.get(lbl, Decimal(0)) + dv
+    items = [(k, v) for k, v in sorted(totals.items(), key=lambda kv: kv[0].lower()) if v > 0]
+    if not items:
+        return None
+
+    ctype = str(chart_spec.get("chart_type") or "column").lower()
+    title = html.escape(str(chart_spec.get("title") or "").strip())
+    fmt = chart_spec.get("format")
+
+    if ctype in ("pie", "doughnut"):
+        if len(items) > 12:
+            top = sorted(items, key=lambda kv: kv[1], reverse=True)
+            other_sum = sum((v for _, v in top[11:]), Decimal(0))
+            items = sorted(top[:11], key=lambda kv: kv[0].lower()) + [("Other", other_sum)]
+        grand = float(sum((v for _, v in items), Decimal(0)))
+        if grand <= 0:
+            return None
+        cols_per_row = min(4, max(1, len(items)))
+        legend_rows = (len(items) + cols_per_row - 1) // cols_per_row
+        title_y = 22 if title else 6
+        legend_y0 = (title_y + 18) if title else 14
+        row_h = 18
+        legend_h = legend_rows * row_h
+        radius = 88.0
+        cx = 320.0
+        cy = float(legend_y0 + legend_h + 16) + radius
+        svg_h = int(cy + radius + 16)
+        parts: list[str] = [
+            (
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 {{svg_h}}" '
+                f'role="img" aria-label="{{title or "Report Chart"}}" '
+                f'style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;">'
+            )
+        ]
+        if title:
+            parts.append(
+                f'<text x="320" y="{{title_y}}" text-anchor="middle" '
+                f'font-family="Calibri,system-ui,Arial,sans-serif" font-size="14" '
+                f'font-weight="600" fill="#595959">{{title}}</text>'
+            )
+        col_w = 560.0 / float(cols_per_row)
+        for idx, (lbl, _val) in enumerate(items):
+            col_c = _CHART_PALETTE[idx % len(_CHART_PALETTE)]
+            row_i = idx // cols_per_row
+            col_i = idx % cols_per_row
+            lx = 48.0 + col_i * col_w
+            ly = float(legend_y0 + row_i * row_h)
+            short_lbl = html.escape(lbl if len(lbl) <= 20 else lbl[:19] + "…")
+            parts.append(
+                f'<rect x="{{lx:.1f}}" y="{{ly - 8:.1f}}" width="9" height="9" fill="{{col_c}}"/>'
+                f'<text x="{{lx + 14:.1f}}" y="{{ly:.1f}}" font-family="Calibri,system-ui,Arial,sans-serif" '
+                f'font-size="10.5" fill="#595959">{{short_lbl}}</text>'
+            )
+        if len(items) == 1:
+            col_c = _CHART_PALETTE[0]
+            tip = html.escape(f"{{items[0][0]}}: {{_format_report_value(items[0][1], fmt)}}")
+            parts.append(
+                f'<circle cx="{{cx:.1f}}" cy="{{cy:.1f}}" r="{{radius:.1f}}" '
+                f'fill="{{col_c}}" stroke="#ffffff" stroke-width="1"><title>{{tip}}</title></circle>'
+            )
+        else:
+            angle = -math.pi / 2.0
+            for idx, (lbl, val) in enumerate(items):
+                col_c = _CHART_PALETTE[idx % len(_CHART_PALETTE)]
+                sweep = (float(val) / grand) * 2.0 * math.pi
+                end_a = angle + sweep
+                x1 = cx + radius * math.cos(angle)
+                y1 = cy + radius * math.sin(angle)
+                x2 = cx + radius * math.cos(end_a)
+                y2 = cy + radius * math.sin(end_a)
+                large_arc = 1 if sweep > math.pi else 0
+                pct = (float(val) / grand) * 100.0
+                tip = html.escape(f"{{lbl}}: {{_format_report_value(val, fmt)}} ({{pct:.1f}}%)")
+                parts.append(
+                    f'<path d="M {{cx:.2f}} {{cy:.2f}} L {{x1:.2f}} {{y1:.2f}} '
+                    f'A {{radius:.2f}} {{radius:.2f}} 0 {{large_arc}} 1 {{x2:.2f}} {{y2:.2f}} Z" '
+                    f'fill="{{col_c}}" stroke="#ffffff" stroke-width="1"><title>{{tip}}</title></path>'
+                )
+                angle = end_a
+        if ctype == "doughnut":
+            parts.append(f'<circle cx="{{cx:.1f}}" cy="{{cy:.1f}}" r="44" fill="#ffffff"/>')
+        parts.append("</svg>")
+        return "".join(parts)
+
+    # Bar / Column / Line fallback: clean horizontal bar chart
+    top_items = sorted(items, key=lambda kv: kv[1], reverse=True)[:12]
+    max_v = float(max(v for _, v in top_items))
+    if max_v <= 0:
+        return None
+    bar_h = 22
+    top_pad = 32 if title else 12
+    svg_h = top_pad + len(top_items) * bar_h + 12
+    parts = [
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 {{svg_h}}" '
+            f'role="img" aria-label="{{title or "Report Chart"}}" '
+            f'style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;">'
+        )
+    ]
+    if title:
+        parts.append(
+            f'<text x="320" y="20" text-anchor="middle" font-family="Calibri,system-ui,Arial,sans-serif" '
+            f'font-size="14" font-weight="600" fill="#595959">{{title}}</text>'
+        )
+    for idx, (lbl, val) in enumerate(top_items):
+        y = top_pad + idx * bar_h
+        bw = max(2.0, (float(val) / max_v) * 350.0)
+        short_lbl = html.escape(lbl if len(lbl) <= 22 else lbl[:21] + "…")
+        val_txt = html.escape(_format_report_value(val, fmt))
+        col_c = _CHART_PALETTE[idx % len(_CHART_PALETTE)]
+        parts.append(
+            f'<text x="155" y="{{y + 13}}" text-anchor="end" font-family="Calibri,system-ui,Arial,sans-serif" '
+            f'font-size="10.5" fill="#475569">{{short_lbl}}</text>'
+            f'<rect x="165" y="{{y + 2}}" width="{{bw:.1f}}" height="14" rx="2" fill="{{col_c}}"/>'
+            f'<text x="{{172 + bw:.1f}}" y="{{y + 13}}" font-family="Calibri,system-ui,Arial,sans-serif" '
+            f'font-size="10.5" fill="#334155">{{val_txt}}</text>'
+        )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _resolve_report_subtitle(
+    raw_subtitle: str | None,
+    query_params: dict[str, Any] | None,
+) -> str | None:
+    if not raw_subtitle:
+        return None
+    qp = query_params or {{}}
+    sd = str(qp.get("start_date") or qp.get("txtStartDate") or "").strip()
+    ed = str(qp.get("end_date") or qp.get("txtEndDate") or "").strip()
+    if sd and ed and re.search(r"(?i)between\\s+\\S+\\s+and\\s+\\S+", raw_subtitle):
+        return re.sub(r"(?i)between\\s+\\S+\\s+and\\s+\\S+", f"between {{sd}} and {{ed}}", raw_subtitle)
+    if re.search(r"(?i)between\\s+\\d+[./-]\\d+[./-]\\d+\\s+and\\s+\\d+[./-]\\d+[./-]\\d+", raw_subtitle):
+        return None
+    return raw_subtitle
+
+
 def _eval_aggregate_list(rows: list[dict[str, Any]], aggs: list[dict[str, Any]]) -> tuple[dict[str, str], str]:
     out: dict[str, str] = {{}}
     lbl = "Subtotal"
@@ -3851,7 +4030,13 @@ def build_report_context(
         subtotals, sub_lbl = _eval_aggregate_list(grows, grp_aggs) if grp_aggs else ({{}}, "Subtotal")
         bands.append(ReportBand(group_key=gkey, rows=enriched_rows, subtotals=subtotals, subtotal_label=sub_lbl))
 
-    grand_totals, grand_lbl = _eval_aggregate_list(raw_rows, rpt_aggs) if rpt_aggs else ({{}}, "Total")
+    grand_totals, grand_lbl = _eval_aggregate_list(raw_rows, rpt_aggs) if rpt_aggs else ({{}}, "Grand Total")
+    chart_svgs = [
+        svg
+        for cspec in (meta.get("charts") or [])
+        if (svg := _build_report_chart_svg(cspec, raw_rows, col_lkp_maps)) is not None
+    ]
+    resolved_subtitle = _resolve_report_subtitle(meta.get("header_subtitle"), query_params)
 
     return ReportContext(
         slug=report_slug,
@@ -3868,6 +4053,11 @@ def build_report_context(
         page_setup=dict(meta.get("page_setup") or {{}}),
         group_prefix_mode=group_prefix_mode,
         grand_total_label=grand_lbl,
+        header_logo_uri=meta.get("header_logo_uri"),
+        header_title=meta.get("header_title"),
+        header_subtitle=resolved_subtitle,
+        show_group_header=bool(meta.get("show_group_header", True)),
+        chart_svgs=chart_svgs,
     )
 
 
@@ -3916,7 +4106,7 @@ def export_report_xlsx(ctx: ReportContext) -> bytes:
         cell.fill = hdr_fill
 
     for band in ctx.bands:
-        if ctx.is_banded:
+        if ctx.is_banded and ctx.show_group_header:
             banner = band.group_key if ctx.group_prefix_mode else f"{{ctx.group_by_label}}: {{band.group_key}}"
             ws.append([banner])
             ws[ws.max_row][0].font = Font(bold=True)
@@ -6123,18 +6313,30 @@ def generate_report_template(ir: dict[str, Any], r_obj: dict[str, Any]) -> str:
     {{% endfor %}}
   </div>
 {{% else %}}
-  <div class="mig-card" style="overflow-x:auto;">
+  <div class="mig-card report-sheet" style="overflow-x:auto;">
+    {{% if report.header_logo_uri or report.header_title %}}
+    <div class="report-banner">
+      {{% if report.header_logo_uri %}}<img class="report-banner-logo" src="{{{{ report.header_logo_uri }}}}" alt="">{{% endif %}}
+      <div class="report-banner-text">
+        <div class="report-banner-title">{{{{ report.header_title or report.title }}}}</div>
+        {{% if report.header_subtitle %}}<div class="report-banner-subtitle">{{{{ report.header_subtitle }}}}</div>{{% endif %}}
+      </div>
+    </div>
+    {{% endif %}}
+    {{% for chart_svg in report.chart_svgs %}}
+    <div class="report-chart-wrap">{{{{ chart_svg | safe }}}}</div>
+    {{% endfor %}}
     <table class="report-table" style="width:100%;border-collapse:collapse;">
       <thead>
         <tr>
           {{% for c in report.columns %}}
-          <th{{% if c.py_type == "Decimal" or c.format == "currency" %}} class="mig-num"{{% endif %}}>{{{{ c.label }}}}</th>
+          <th{{% if c.get("text_align") == "right" or c.py_type == "Decimal" %}} class="mig-num"{{% endif %}}>{{{{ c.label }}}}</th>
           {{% endfor %}}
         </tr>
       </thead>
       <tbody>
         {{% for band in report.bands %}}
-          {{% if report.is_banded %}}
+          {{% if report.is_banded and report.show_group_header %}}
           <tr class="{{% if report.group_prefix_mode %}}report-alpha-header{{% else %}}report-group-header{{% endif %}}">
             <td colspan="{{{{ report.columns | length }}}}">
               {{% if report.group_prefix_mode %}}{{{{ band.group_key }}}}{{% else %}}{{{{ report.group_by_label }}}}: {{{{ band.group_key }}}} ({{{{ band.rows | length }}}}){{% endif %}}
@@ -6145,15 +6347,15 @@ def generate_report_template(ir: dict[str, Any], r_obj: dict[str, Any]) -> str:
           {{% set disp = r.get("__disp", {{}}) %}}
           <tr>
             {{% for c in report.columns %}}
-            <td{{% if c.py_type == "Decimal" or c.format == "currency" %}} class="mig-num"{{% endif %}}>{{% if c.drilldown and r.get(c.drilldown.id_attr) is not none and disp.get(c.attr_name, "") %}}<a class="mig-open-link" data-mig-doc-tab-trigger data-tab-key="forms:{{{{ c.drilldown.form_slug }}}}" data-tab-kind="forms" data-tab-force-reload="true" href="{prefix}/forms/{{{{ c.drilldown.form_slug }}}}/{{{{ r.get(c.drilldown.id_attr) }}}}" hx-get="{prefix}/forms/{{{{ c.drilldown.form_slug }}}}/{{{{ r.get(c.drilldown.id_attr) }}}}" hx-target="#mig-workspace" hx-push-url="true">{{{{ disp.get(c.attr_name, "") }}}}</a>{{% else %}}{{{{ disp.get(c.attr_name, "") }}}}{{% endif %}}</td>
+            <td{{% if c.get("text_align") == "right" or c.py_type == "Decimal" %}} class="mig-num"{{% endif %}}>{{% if c.drilldown and r.get(c.drilldown.id_attr) is not none and disp.get(c.attr_name, "") %}}<a class="mig-open-link" data-mig-doc-tab-trigger data-tab-key="forms:{{{{ c.drilldown.form_slug }}}}" data-tab-kind="forms" data-tab-force-reload="true" href="{prefix}/forms/{{{{ c.drilldown.form_slug }}}}/{{{{ r.get(c.drilldown.id_attr) }}}}" hx-get="{prefix}/forms/{{{{ c.drilldown.form_slug }}}}/{{{{ r.get(c.drilldown.id_attr) }}}}" hx-target="#mig-workspace" hx-push-url="true">{{{{ disp.get(c.attr_name, "") }}}}</a>{{% else %}}{{{{ disp.get(c.attr_name, "") }}}}{{% endif %}}</td>
             {{% endfor %}}
           </tr>
           {{% endfor %}}
           {{% if report.is_banded and band.subtotals %}}
           <tr class="report-subtotal">
             {{% for c in report.columns %}}
-            <td{{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in band.subtotals %}} class="mig-num"{{% endif %}}>
-              {{% if loop.first and c.attr_name not in band.subtotals %}}{{{{ band.subtotal_label }}}} ({{{{ band.group_key }}}}){{% elif c.attr_name in band.subtotals %}}{{{{ band.subtotals[c.attr_name] }}}}{{% endif %}}
+            <td{{% if c.get("text_align") == "right" or c.py_type == "Decimal" or c.attr_name in band.subtotals %}} class="mig-num"{{% endif %}}>
+              {{% if loop.first and c.attr_name not in band.subtotals %}}{{{{ band.subtotal_label }}}}{{% if report.show_group_header %}} ({{{{ band.group_key }}}}){{% endif %}}{{% elif c.attr_name in band.subtotals %}}{{{{ band.subtotals[c.attr_name] }}}}{{% endif %}}
             </td>
             {{% endfor %}}
           </tr>
@@ -6162,7 +6364,7 @@ def generate_report_template(ir: dict[str, Any], r_obj: dict[str, Any]) -> str:
         {{% if report.grand_totals %}}
         <tr class="report-grand-total">
           {{% for c in report.columns %}}
-          <td{{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in report.grand_totals %}} class="mig-num"{{% endif %}}>
+          <td{{% if c.get("text_align") == "right" or c.py_type == "Decimal" or c.attr_name in report.grand_totals %}} class="mig-num"{{% endif %}}>
             {{% if loop.first and c.attr_name not in report.grand_totals %}}{{{{ report.grand_total_label }}}}{{% elif c.attr_name in report.grand_totals %}}{{{{ report.grand_totals[c.attr_name] }}}}{{% endif %}}
           </td>
           {{% endfor %}}
@@ -6194,10 +6396,23 @@ def generate_report_print_template(ir: dict[str, Any], r_obj: dict[str, Any]) ->
   {% endif %}
 </head>
 <body{% if report.page_orientation == "landscape" %} class="report-landscape"{% endif %}>
+  {% if report.header_logo_uri or report.header_title %}
+  <div class="report-banner">
+    {% if report.header_logo_uri %}<img class="report-banner-logo" src="{{ report.header_logo_uri }}" alt="">{% endif %}
+    <div class="report-banner-text">
+      <h1 class="report-title report-banner-title">{{ report.header_title or report.title }}</h1>
+      <p class="report-meta report-banner-subtitle">{% if report.header_subtitle %}{{ report.header_subtitle }} &middot; {% endif %}Generated {{ report.generated_at_utc }} &middot; {{ report.total_rows }} record(s)</p>
+    </div>
+  </div>
+  {% else %}
   <div class="report-header">
     <h1 class="report-title">{{ report.title }}</h1>
     <p class="report-meta">{{ app_title }} &middot; Generated {{ report.generated_at_utc }} &middot; {{ report.total_rows }} record(s)</p>
   </div>
+  {% endif %}
+  {% for chart_svg in report.chart_svgs %}
+  <div class="report-chart-wrap">{{ chart_svg | safe }}</div>
+  {% endfor %}
   {% if report.layout_mode == "card" %}
     {% for band in report.bands %}
       {% for r in band.rows %}
@@ -6227,13 +6442,13 @@ def generate_report_print_template(ir: dict[str, Any], r_obj: dict[str, Any]) ->
     <thead>
       <tr>
         {% for c in report.columns %}
-        <th{% if c.py_type == "Decimal" or c.format == "currency" %} class="mig-num"{% endif %}>{{ c.label }}</th>
+        <th{% if c.get("text_align") == "right" or c.py_type == "Decimal" %} class="mig-num"{% endif %}>{{ c.label }}</th>
         {% endfor %}
       </tr>
     </thead>
     <tbody>
       {% for band in report.bands %}
-        {% if report.is_banded %}
+        {% if report.is_banded and report.show_group_header %}
         <tr class="{% if report.group_prefix_mode %}report-alpha-header{% else %}report-group-header{% endif %}">
           <td colspan="{{ report.columns | length }}">
             {% if report.group_prefix_mode %}{{ band.group_key }}{% else %}{{ report.group_by_label }}: {{ band.group_key }} ({{ band.rows | length }}){% endif %}
@@ -6244,14 +6459,14 @@ def generate_report_print_template(ir: dict[str, Any], r_obj: dict[str, Any]) ->
         {% set disp = r.get("__disp", {}) %}
         <tr>
           {% for c in report.columns %}
-          <td{% if c.py_type == "Decimal" or c.format == "currency" %} class="mig-num"{% endif %}>{{ disp.get(c.attr_name, "") }}</td>
+          <td{% if c.get("text_align") == "right" or c.py_type == "Decimal" %} class="mig-num"{% endif %}>{{ disp.get(c.attr_name, "") }}</td>
           {% endfor %}
         </tr>
         {% endfor %}
         {% if report.is_banded and band.subtotals %}
         <tr class="report-subtotal">
           {% for c in report.columns %}
-          <td{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in band.subtotals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in band.subtotals %}{{ band.subtotal_label }}{% elif c.attr_name in band.subtotals %}{{ band.subtotals[c.attr_name] }}{% endif %}</td>
+          <td{% if c.get("text_align") == "right" or c.py_type == "Decimal" or c.attr_name in band.subtotals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in band.subtotals %}{{ band.subtotal_label }}{% elif c.attr_name in band.subtotals %}{{ band.subtotals[c.attr_name] }}{% endif %}</td>
           {% endfor %}
         </tr>
         {% endif %}
@@ -6259,7 +6474,7 @@ def generate_report_print_template(ir: dict[str, Any], r_obj: dict[str, Any]) ->
       {% if report.grand_totals %}
       <tr class="report-grand-total">
         {% for c in report.columns %}
-        <td{% if c.py_type == "Decimal" or c.format == "currency" or c.attr_name in report.grand_totals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in report.grand_totals %}{{ report.grand_total_label }}{% elif c.attr_name in report.grand_totals %}{{ report.grand_totals[c.attr_name] }}{% endif %}</td>
+        <td{% if c.get("text_align") == "right" or c.py_type == "Decimal" or c.attr_name in report.grand_totals %} class="mig-num"{% endif %}>{% if loop.first and c.attr_name not in report.grand_totals %}{{ report.grand_total_label }}{% elif c.attr_name in report.grand_totals %}{{ report.grand_totals[c.attr_name] }}{% endif %}</td>
         {% endfor %}
       </tr>
       {% endif %}

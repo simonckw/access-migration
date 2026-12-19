@@ -2917,13 +2917,88 @@ def parse_reports_ir(
                     best = pl["caption"]
             return best
 
-        # Extract BreakHeader metadata (lookup ComboBoxes, prefix expressions, label captions)
+        # Extract ReportHeader (FormHeader) branding, criteria label, and embedded ModernChart metadata (FIND-077)
+        form_headers: list[dict[str, Any]] = []
+        _collect_nodes_by_type(rnode, {"FormHeader"}, form_headers)
+        header_logo_uri: str | None = None
+        header_title: str | None = None
+        header_subtitle: str | None = None
+        report_charts: list[dict[str, Any]] = []
+        _CHART_TYPE_MAP = {9: "pie", 10: "doughnut", 1: "line", 2: "bar", 6: "bar"}
+        for fh in form_headers:
+            if _parse_twip(fh["props"].get("Height"), 0) == 0:
+                continue
+            if not header_logo_uri:
+                fh_imgs: list[dict[str, Any]] = []
+                _collect_nodes_by_type(fh, {"Image"}, fh_imgs)
+                for im in fh_imgs:
+                    if not _report_ctrl_visible(im["props"]):
+                        continue
+                    uri = _extract_image_data_uri(im["props"], exports_dir)
+                    if uri:
+                        header_logo_uri = uri
+                        break
+            fh_lbls: list[dict[str, Any]] = []
+            _collect_nodes_by_type(fh, {"Label"}, fh_lbls)
+            cand_hdr_labels: list[tuple[int, int, str, str]] = []
+            for lb in fh_lbls:
+                lp = lb["props"]
+                if not _report_ctrl_visible(lp):
+                    continue
+                cap = str(lp.get("Caption") or "").replace("\\015\\012", " ").strip()
+                if not cap or "modern chart is only available" in cap.lower():
+                    continue
+                fsize = _parse_twip(lp.get("FontSize"), 11)
+                top_tw = _parse_twip(lp.get("Top"), 0)
+                lname = str(lp.get("Name") or "").strip().lower()
+                cand_hdr_labels.append((fsize, top_tw, lname, cap))
+            if cand_hdr_labels and not header_title:
+                title_cands = [x for x in cand_hdr_labels if x[0] >= 14]
+                if title_cands:
+                    best_title = sorted(title_cands, key=lambda x: (-x[0], x[1]))[0]
+                    header_title = best_title[3]
+            if cand_hdr_labels and not header_subtitle:
+                for _fs, _tw, lname, cap in sorted(cand_hdr_labels, key=lambda x: x[1]):
+                    if cap == header_title:
+                        continue
+                    if any(k in lname for k in ("criteria", "subtitle", "date", "filter")):
+                        header_subtitle = cap
+                        break
+            fh_charts: list[dict[str, Any]] = []
+            _collect_nodes_by_type(fh, {"ModernChart"}, fh_charts)
+            for ch in fh_charts:
+                chp = ch["props"]
+                if not _report_ctrl_visible(chp):
+                    continue
+                c_axis_raw = str(chp.get("ChartAxis") or "").strip()
+                c_vals_raw = str(chp.get("ChartValues") or "").strip()
+                if not c_axis_raw or not c_vals_raw:
+                    continue
+                ax_bare = c_axis_raw.strip("[]").split(".")[-1].strip("[]")
+                vl_bare = c_vals_raw.strip("[]").split(".")[-1].strip("[]")
+                mc_ax = col_lookup.get(ax_bare.lower())
+                mc_vl = col_lookup.get(vl_bare.lower())
+                ctype_id = _parse_twip(chp.get("ChartType"), 0)
+                report_charts.append(
+                    {
+                        "name": str(chp.get("Name") or "chart").strip(),
+                        "chart_type": _CHART_TYPE_MAP.get(ctype_id, "column"),
+                        "title": str(chp.get("ChartTitle") or "").strip(),
+                        "axis_attr": mc_ax["attr_name"] if mc_ax else to_slug(ax_bare),
+                        "value_attr": mc_vl["attr_name"] if mc_vl else to_slug(vl_bare),
+                        "format": _classify_report_format(chp.get("PrimaryValuesAxisFormat"), "Decimal"),
+                    }
+                )
+
+        # Extract BreakHeader metadata (lookup ComboBoxes, prefix expressions, label captions, visibility)
         break_headers: list[dict[str, Any]] = []
         _collect_nodes_by_type(rnode, {"BreakHeader"}, break_headers)
         bh_lookups: dict[str, dict[str, Any]] = {}
         bh_labels: dict[str, str] = {}
         bh_prefix_upper: set[str] = set()
+        has_visible_break_header = False
         for bh in break_headers:
+            bh_height = _parse_twip(bh["props"].get("Height"), 0)
             bh_ctrls: list[dict[str, Any]] = []
             _collect_nodes_by_type(bh, {"TextBox", "ComboBox", "CheckBox"}, bh_ctrls)
             bh_standalone_labels: list[str] = []
@@ -2934,6 +3009,10 @@ def parse_reports_ir(
                     lcap = str(lbn["props"].get("Caption") or "").strip().rstrip(":")
                     if lcap:
                         bh_standalone_labels.append(lcap)
+            if bh_height > 0 and (
+                any(_report_ctrl_visible(bc["props"]) for bc in bh_ctrls) or bool(bh_standalone_labels)
+            ):
+                has_visible_break_header = True
             for bc in bh_ctrls:
                 bcp = bc["props"]
                 bcs = str(bcp.get("ControlSource") or "").strip()
@@ -3064,6 +3143,11 @@ def parse_reports_ir(
                         "label": lbl,
                         "py_type": mc["py_type"],
                         "format": _classify_report_format(cp.get("Format"), mc["py_type"]),
+                        "text_align": (
+                            "right"
+                            if str(cp.get("TextAlign") or "").strip() == "3"
+                            else ("center" if str(cp.get("TextAlign") or "").strip() == "2" else "left")
+                        ),
                         "lookup": lkp,
                         "drilldown": drilldown,
                         "running_sum": "over_group" if rsum_raw == "1" else ("over_all" if rsum_raw == "2" else None),
@@ -3107,14 +3191,24 @@ def parse_reports_ir(
                     }
                 )
 
-        # Extract BreakFooter & FormFooter (ReportFooter) aggregate expressions
+        # Extract BreakFooter & FormFooter (ReportFooter) aggregate expressions (incl. standalone labels, FIND-077)
         def _extract_footer_aggregates(node_type: str) -> list[dict[str, Any]]:
             aggs: list[dict[str, Any]] = []
             f_secs: list[dict[str, Any]] = []
             _collect_nodes_by_type(rnode, {node_type}, f_secs)
+            default_lbl = "Grand Total" if node_type == "FormFooter" else "Subtotal"
             for fsec in f_secs:
                 if _parse_twip(fsec["props"].get("Height"), 0) == 0:
                     continue
+                flbls: list[dict[str, Any]] = []
+                _collect_nodes_by_type(fsec, {"Label"}, flbls)
+                standalone_lbls = [
+                    (_parse_twip(lb["props"].get("Left"), 0), str(lb["props"].get("Caption") or "").strip().rstrip(":"))
+                    for lb in flbls
+                    if _report_ctrl_visible(lb["props"]) and str(lb["props"].get("Caption") or "").strip()
+                ]
+                standalone_lbls.sort(key=lambda x: x[0])
+                fallback_sec_lbl = standalone_lbls[0][1] if standalone_lbls else default_lbl
                 fctrls: list[dict[str, Any]] = []
                 _collect_nodes_by_type(fsec, {"TextBox"}, fctrls)
                 for fc in fctrls:
@@ -3127,7 +3221,7 @@ def parse_reports_ir(
                         col_lookup,
                         detail_cols,
                         _parse_twip(fcp.get("Left"), 0),
-                        _find_child_label_caption(fc),
+                        _find_child_label_caption(fc) or fallback_sec_lbl,
                         fcp.get("Format"),
                     )
                     if agg:
@@ -3138,11 +3232,16 @@ def parse_reports_ir(
         report_aggregates = _extract_footer_aggregates("FormFooter")
 
         is_banded = bool(break_levels) or bool(BANDED_REPORT_RE.search(text))
+        show_group_header = has_visible_break_header if break_headers else True
         reports_out.append(
             {
                 "legacy_name": rf.stem,
                 "slug": to_slug(rf.stem),
                 "label": str(props.get("Caption") or rf.stem).strip() or rf.stem,
+                "header_logo_uri": header_logo_uri,
+                "header_title": header_title,
+                "header_subtitle": header_subtitle,
+                "charts": report_charts,
                 "record_source": record_source,
                 "resolved_query_slug": resolved_qry["slug"] if resolved_qry else None,
                 "resolved_table_slug": resolved_tbl["slug"] if resolved_tbl else None,
@@ -3153,6 +3252,7 @@ def parse_reports_ir(
                 "page_orientation": page_orientation,
                 "page_setup": page_setup,
                 "is_banded": is_banded,
+                "show_group_header": show_group_header,
                 "pdf_track": "weasyprint",
                 "break_levels": break_levels,
                 "columns": detail_cols,
