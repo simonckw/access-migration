@@ -6,10 +6,49 @@ This repository combines the **central factory toolkit & playbooks** with **two 
 
 ---
 
+## Before vs. After Showcase (Northwind Traders Starter Edition 2.5)
+
+Every screenshot below was captured live side-by-side from **Microsoft Access (Windows)** and the **migrated FastAPI + HTMX + Tabulator web application** (`northwind_starter_antigravity/`) backed by live **Oracle 23ai Free** (`9` tables / `234` rows, 100% data parity). *(Click any image to view full resolution.)*
+
+### 1. Main Menu Dashboard, Custom Navigation Pane & Embedded Subform (`frmMainMenu`)
+
+Preserves the custom `Northwind Traders 2.5` Navigation Pane, Access-style Ribbon & Document Tabs, live Oracle KPI tiles (`Open: 36`, `All: 8, with Open Orders: 6`, `Count: 11`, `Count: 43, Sold this week: 8`), and interactive `sfrmMainMenu_OrderList` continuous grid (`Open Orders` / `Recent Orders` / `My Orders` filter, `Count: 36`, `Sum: $45,200.31`).
+
+| Before — Legacy MS Access Desktop | After — Migrated FastAPI + HTMX + Tabulator |
+| :---: | :---: |
+| ![MS Access Main Menu](assets/screenshots/01-main-menu-before.png) | ![FastAPI Main Menu](assets/screenshots/01-main-menu-after.png) |
+
+### 2. Master-Detail Bound Form, Workflow Actions & Calculated Line Items (`frmOrderDetails`)
+
+Preserves the multi-step Order Lifecycle workflow (`Create Invoice` → `Ship Order` → `Receive Payment` → `Close Order` with RBAC/CSRF & delete guards), dual embedded subforms (`Order Line Items` with product lookups, live calculated `Price = Quantity * Unit Price`, and `Total Price: $858.65`, alongside the 4-mode `Recent Orders` switcher), and `BeforeChange` audit footer.
+
+| Before — Legacy MS Access Desktop | After — Migrated FastAPI + HTMX + Tabulator |
+| :---: | :---: |
+| ![MS Access Order Details](assets/screenshots/02-order-details-before.png) | ![FastAPI Order Details](assets/screenshots/02-order-details-after.png) |
+
+### 3. Rich-Text Memo Formatting & Related-Orders Subform (`frmProductDetail`)
+
+Preserves MS Access HTML rich-text memo styling (`Adds zingy new taste...`) inside an editable WYSIWYG control alongside the filtered `Orders for Cajun Seasoning` continuous subform (`6` matching orders) and record navigation bar.
+
+| Before — Legacy MS Access Desktop | After — Migrated FastAPI + HTMX + Tabulator |
+| :---: | :---: |
+| ![MS Access Product Details](assets/screenshots/03-product-detail-before.png) | ![FastAPI Product Details](assets/screenshots/03-product-detail-after.png) |
+
+### 4. Banded Group Report, Subtotals & PDF / Excel Export (`rptSalesByEmployee`)
+
+Preserves grouped monthly sales bands (`Nov-2026` / `Dec-2026`), exact group subtotals (`$6,995.77` and `$39,237.19`), and Grand Total (`$46,232.96`), with one-click **WeasyPrint PDF**, **Print View**, and **`openpyxl` Excel** export.
+
+| Before — Legacy MS Access Print Preview | After — Migrated FastAPI Banded Report & PDF |
+| :---: | :---: |
+| ![MS Access Monthly Sales By Employee](assets/screenshots/04-report-sales-before.png) | ![FastAPI Monthly Sales By Employee](assets/screenshots/04-report-sales-after.png) |
+
+---
+
 ## Repository Structure
 
 ```text
 access-migration/
+├── assets/screenshots/                # Before/after live parity showcase screenshots
 ├── init-db-project.sh                 # Scaffolds a new per-database migration workspace
 ├── access-migration-docs/             # Central factory: architecture, ADRs, specs, SKILL.md playbooks,
 │   │                                  # deterministic IR compiler & codegen, shared UI shell, CI gates,
