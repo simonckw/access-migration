@@ -3770,6 +3770,159 @@
     }
   });
 
+  function selectDesignField(rowEl) {
+    if (!rowEl) return;
+    const shell = rowEl.closest(".mig-design-shell") || document;
+    const idx = rowEl.getAttribute("data-field-idx");
+    if (idx === null) return;
+    shell.querySelectorAll("[data-mig-design-field-row]").forEach(function (r) {
+      r.classList.toggle("is-selected", r === rowEl);
+    });
+    const strong = rowEl.querySelector("strong");
+    const titleEl = shell.querySelector("[data-mig-selected-field-title]");
+    if (titleEl && strong) {
+      titleEl.textContent = strong.textContent || "";
+    }
+    shell.querySelectorAll("[data-mig-field-panel]").forEach(function (panel) {
+      const show = panel.getAttribute("data-field-idx") === idx;
+      panel.hidden = !show;
+      panel.style.display = show ? "" : "none";
+    });
+  }
+
+  function ribbonSwitchDesignView(targetMode) {
+    const ws = document.getElementById("mig-workspace");
+    const activeDesign = ws && ws.querySelector("[data-mig-design-view]");
+    const curPath = window.location.pathname || "";
+
+    // Close open ribbon dropdown
+    document.querySelectorAll("details[data-mig-ribbon-menu][open]").forEach(function (d) {
+      d.open = false;
+    });
+
+    let kind = "";
+    let slug = "";
+    let prefix = "";
+    let title = "";
+
+    if (activeDesign) {
+      kind = activeDesign.getAttribute("data-design-kind") || "";
+      slug = activeDesign.getAttribute("data-design-slug") || "";
+      title = activeDesign.getAttribute("data-design-title") || slug;
+      const dsUrl = activeDesign.getAttribute("data-datasheet-url") || "";
+      const mP = dsUrl.match(/^(.*)\/(tables|queries)\/[^/]+$/);
+      prefix = mP ? mP[1] : "";
+    } else {
+      const m = curPath.match(/^(.*)\/(tables|queries)\/([^/?#]+)/);
+      if (m) {
+        prefix = m[1];
+        kind = m[2];
+        slug = m[3];
+        const navLink = document.querySelector('[data-tab-key="' + kind + ':' + slug + '"]');
+        title = (navLink && navLink.getAttribute("data-tab-label")) || slug;
+      }
+    }
+
+    if (!kind || !slug) {
+      showToast({
+        message: "Open a Table or Query first to switch between Datasheet and Design View.",
+        level: "info",
+      });
+      return;
+    }
+
+    let url = "";
+    let tabKey = "";
+    let tabLabel = "";
+    let tabKind = kind;
+    if (targetMode === "datasheet") {
+      url = prefix + "/" + kind + "/" + slug;
+      tabKey = kind + ":" + slug;
+      tabLabel = title;
+      tabKind = kind;
+    } else if (targetMode === "sql") {
+      if (kind !== "queries") {
+        showToast({ message: "SQL View is available for Saved Queries.", level: "info" });
+        return;
+      }
+      url = prefix + "/design/queries/" + slug + "?view=sql";
+      tabKey = "design:queries:" + slug;
+      tabLabel = title + " (Design)";
+      tabKind = "design";
+    } else {
+      url = prefix + "/design/" + kind + "/" + slug;
+      tabKey = "design:" + kind + ":" + slug;
+      tabLabel = title + " (Design)";
+      tabKind = "design";
+    }
+
+    if (typeof openDocTab === "function") {
+      openDocTab({ url: url, key: tabKey, label: tabLabel, kind: tabKind, forceReload: true });
+    } else if (window.htmx) {
+      window.htmx.ajax("GET", url, { target: "#mig-workspace", swap: "innerHTML" });
+      window.history.pushState({}, "", url);
+    } else {
+      window.location.href = url;
+    }
+  }
+
+  function initQueryJoinDiagram(canvasEl, joins) {
+    if (!canvasEl || !Array.isArray(joins) || !joins.length) return;
+    const svg = canvasEl.querySelector("[data-mig-qjoin-svg]");
+    if (!svg) return;
+    const ns = "http://www.w3.org/2000/svg";
+    const cards = {};
+    canvasEl.querySelectorAll("[data-qjoin-source]").forEach(function (c) {
+      const k = (c.getAttribute("data-qjoin-source") || "").toLowerCase();
+      cards[k] = c;
+    });
+    const rect = canvasEl.getBoundingClientRect();
+    const w = Math.max(canvasEl.scrollWidth, rect.width || 600);
+    const h = Math.max(canvasEl.scrollHeight, 210);
+    svg.setAttribute("width", String(w));
+    svg.setAttribute("height", String(h));
+    svg.innerHTML =
+      '<defs><marker id="mig-qjoin-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">' +
+      '<polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/></marker></defs>';
+
+    joins.forEach(function (j) {
+      const lc = cards[String(j.left_source || "").toLowerCase()];
+      const rc = cards[String(j.right_source || "").toLowerCase()];
+      if (!lc || !rc) return;
+      const x1 = lc.offsetLeft + lc.offsetWidth;
+      const y1 = lc.offsetTop + Math.min(54, lc.offsetHeight / 2);
+      const x2 = rc.offsetLeft;
+      const y2 = rc.offsetTop + Math.min(54, rc.offsetHeight / 2);
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", String(x1));
+      line.setAttribute("y1", String(y1));
+      line.setAttribute("x2", String(x2));
+      line.setAttribute("y2", String(y2));
+      line.setAttribute("stroke", j.join_type === "INNER" ? "#64748b" : "#1d4ed8");
+      line.setAttribute("stroke-width", "2");
+      if (j.join_type === "LEFT") {
+        line.setAttribute("marker-end", "url(#mig-qjoin-arrow)");
+      } else if (j.join_type === "RIGHT") {
+        line.setAttribute("x1", String(x2));
+        line.setAttribute("x2", String(x1));
+        line.setAttribute("marker-end", "url(#mig-qjoin-arrow)");
+      }
+      svg.appendChild(line);
+    });
+  }
+
+  function copySqlBlock(btnEl) {
+    const card = btnEl && btnEl.closest(".mig-card");
+    const code = card && card.querySelector("pre code");
+    if (!code) return;
+    const text = code.textContent || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast({ message: "SQL copied to clipboard.", level: "success" });
+      });
+    }
+  }
+
   window.MigShell = {
     filterNavigationPane: filterNavigationPane,
     clearNavigationSearch: clearNavigationSearch,
@@ -3822,6 +3975,10 @@
     previewReplaceAll: previewReplaceAll,
     initRelationshipsCanvas: initRelationshipsCanvas,
     resetRelationshipsLayout: resetRelationshipsLayout,
+    selectDesignField: selectDesignField,
+    ribbonSwitchDesignView: ribbonSwitchDesignView,
+    initQueryJoinDiagram: initQueryJoinDiagram,
+    copySqlBlock: copySqlBlock,
     dateEditor: dateEditor,
     renderCreateModalFields: renderCreateModalFields,
     toggleExternalFormatOptions: toggleExternalFormatOptions,

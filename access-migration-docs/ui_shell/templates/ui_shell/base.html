@@ -7,10 +7,10 @@
   {% set static_prefix = ui_shell_static_prefix | default("/static/ui-shell") %}
   <link rel="stylesheet" href="{{ pico_css_url | default('https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css') }}">
   <link rel="stylesheet" href="{{ tabulator_css_url | default('https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/css/tabulator_simple.min.css') }}">
-  <link rel="stylesheet" href="{{ static_prefix }}/factory-theme.css?v=20261218g">
+  <link rel="stylesheet" href="{{ static_prefix }}/factory-theme.css?v=20261227a">
   <script src="{{ htmx_js_url | default('https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js') }}"></script>
   <script src="{{ tabulator_js_url | default('https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/js/tabulator.min.js') }}"></script>
-  <script src="{{ static_prefix }}/factory-shell.js?v=20261218i"></script>
+  <script src="{{ static_prefix }}/factory-shell.js?v=20261227a"></script>
   {% block head_extra %}{% endblock %}
 </head>
 <body>
@@ -94,6 +94,23 @@
       <div class="mig-ribbon-body" data-mig-ribbon-body>
         {# ---- Tab 1: Home ---- #}
         <div class="mig-ribbon-panel" role="tabpanel" data-ribbon-panel="home">
+          {% if design_inspector_caps and design_inspector_caps.enabled %}
+          <div class="mig-ribbon-group" data-mig-design-view-group>
+            <div class="mig-ribbon-group-controls">
+              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu>
+                <summary class="mig-ribbon-btn" title="Switch between Datasheet View and Read-Only Design View">&#128208; View &#9662;</summary>
+                <div class="mig-ribbon-dropdown-panel" role="menu">
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('datasheet')">&#9638; Datasheet View</button>
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('design')">&#128208; Design View (Read-Only)</button>
+                  {% if design_inspector_caps.query_sql %}
+                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('sql')">&#128196; SQL View (Queries)</button>
+                  {% endif %}
+                </div>
+              </details>
+            </div>
+            <div class="mig-ribbon-group-label">Views</div>
+          </div>
+          {% endif %}
           <div class="mig-ribbon-group">
             <div class="mig-ribbon-group-controls">
               <button type="button" class="mig-ribbon-btn" title="Sort Ascending on focused column" onclick="window.MigShell.ribbonSort('asc')">A&darr;</button>
@@ -275,6 +292,21 @@
                     hx-target="#mig-workspace"
                     hx-push-url="true"
                   >{% if cat.is_custom %}<span class="mig-nav-kind-badge" data-kind="{{ item.tab_group }}" aria-hidden="true">{{ kind_letters.get(item.tab_group, "O") }}</span>{% endif %}<span class="mig-nav-link-text">{{ item.label }}</span></a>
+                  {% if mount_prefix and design_inspector_caps and ((item.tab_group == "tables" and design_inspector_caps.table_design and item.slug not in (design_inspector_caps.hide_tables or [])) or (item.tab_group == "queries" and design_inspector_caps.query_design and item.slug not in (design_inspector_caps.hide_queries or []))) %}
+                  <a
+                    class="mig-nav-design-btn"
+                    data-mig-doc-tab-trigger
+                    data-tab-key="design:{{ item.tab_group }}:{{ item.slug }}"
+                    data-tab-label="{{ item.label }} (Design)"
+                    data-tab-kind="design"
+                    href="{{ mount_prefix }}/design/{{ item.tab_group }}/{{ item.slug }}"
+                    hx-get="{{ mount_prefix }}/design/{{ item.tab_group }}/{{ item.slug }}"
+                    hx-target="#mig-workspace"
+                    hx-push-url="true"
+                    title="View {{ item.label }} Design (Read-Only)"
+                    aria-label="View {{ item.label }} Design (Read-Only)"
+                  >&#128208;</a>
+                  {% endif %}
                 </li>
                 {% endfor %}
               </ul>
@@ -313,6 +345,21 @@
                     hx-target="#mig-workspace"
                     hx-push-url="true"
                   >{{ item.label }}</a>
+                  {% if mount_prefix and design_inspector_caps and ((group_key == "tables" and design_inspector_caps.table_design and item.slug not in (design_inspector_caps.hide_tables or [])) or (group_key == "queries" and design_inspector_caps.query_design and item.slug not in (design_inspector_caps.hide_queries or []))) %}
+                  <a
+                    class="mig-nav-design-btn"
+                    data-mig-doc-tab-trigger
+                    data-tab-key="design:{{ group_key }}:{{ item.slug }}"
+                    data-tab-label="{{ item.label }} (Design)"
+                    data-tab-kind="design"
+                    href="{{ mount_prefix }}/design/{{ group_key }}/{{ item.slug }}"
+                    hx-get="{{ mount_prefix }}/design/{{ group_key }}/{{ item.slug }}"
+                    hx-target="#mig-workspace"
+                    hx-push-url="true"
+                    title="View {{ item.label }} Design (Read-Only)"
+                    aria-label="View {{ item.label }} Design (Read-Only)"
+                  >&#128208;</a>
+                  {% endif %}
                 </li>
                 {% endfor %}
               </ul>

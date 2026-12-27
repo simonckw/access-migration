@@ -2553,3 +2553,296 @@ button.mig-tab.is-active {
   background: #fce7f3;
   color: #be185d;
 }
+
+/* ==========================================================================
+ * Read-Only MS Access Design Inspector (Table Design, Query QBE & Health)
+ * ========================================================================== */
+
+.mig-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mig-nav-item .mig-nav-link {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mig-nav-design-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 0.35rem;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  text-decoration: none;
+  color: var(--mig-text-muted);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.mig-nav-item:hover .mig-nav-design-btn,
+.mig-nav-design-btn:focus {
+  opacity: 1;
+  background: var(--mig-surface-muted);
+  color: var(--mig-primary);
+}
+
+.mig-design-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mig-design-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--mig-surface);
+  border: 1px solid var(--mig-border-subtle);
+  border-radius: var(--mig-radius);
+}
+
+.mig-design-topbar-left,
+.mig-design-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mig-design-top-pane {
+  background: var(--mig-surface);
+  border: 1px solid var(--mig-border-subtle);
+  border-radius: var(--mig-radius);
+  max-height: 40vh;
+  overflow: auto;
+}
+
+.mig-design-field-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 0 !important;
+}
+
+.mig-design-field-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--mig-surface-muted);
+  color: var(--mig-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.38rem 0.55rem !important;
+  border-bottom: 1px solid var(--mig-border);
+  text-align: left;
+}
+
+.mig-design-field-table td {
+  padding: 0.34rem 0.55rem !important;
+  border-bottom: 1px solid var(--mig-border-subtle);
+  vertical-align: top;
+}
+
+.mig-design-field-row {
+  cursor: pointer;
+}
+
+.mig-design-field-row:hover {
+  background: #f8fafc;
+}
+
+.mig-design-field-row.is-selected {
+  background: var(--mig-primary-subtle);
+  box-shadow: inset 3px 0 0 var(--mig-primary);
+}
+
+.mig-design-key-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mig-design-subtext {
+  font-size: 0.74rem;
+  color: var(--mig-text-muted);
+}
+
+.mig-design-rule-chip {
+  font-size: 0.76rem;
+  color: var(--mig-warning);
+}
+
+.mig-design-bottom-pane {
+  background: var(--mig-surface);
+  border: 1px solid var(--mig-border-subtle);
+  border-radius: var(--mig-radius);
+  padding: 0.65rem 0.85rem;
+}
+
+.mig-design-prop-header {
+  font-size: 0.82rem;
+  color: var(--mig-text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.mig-design-prop-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.mig-prop-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 0 !important;
+}
+
+.mig-prop-table th,
+.mig-prop-table td {
+  padding: 0.32rem 0.55rem !important;
+  border-bottom: 1px solid var(--mig-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mig-prop-table tbody th {
+  width: 34%;
+  color: var(--mig-text-muted);
+  font-weight: 600;
+  background: #fafbfc;
+}
+
+.mig-prop-table thead th {
+  background: var(--mig-surface-muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: var(--mig-text-muted);
+}
+
+.mig-design-help-box {
+  background: #f8fafc;
+  border: 1px solid var(--mig-border-subtle);
+  border-radius: var(--mig-radius);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--mig-text-muted);
+}
+
+.mig-design-help-box h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  color: var(--mig-text);
+}
+
+.mig-design-help-box ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.mig-design-help-box li {
+  margin-bottom: 0.25rem;
+}
+
+.mig-query-joins-pane {
+  padding: 0.4rem;
+  background: #f8fafc;
+}
+
+.mig-qjoin-canvas {
+  position: relative;
+  min-height: 210px;
+  overflow: auto;
+}
+
+.mig-qjoin-card {
+  width: 235px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.mig-qjoin-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.4rem 0.5rem 0.2rem;
+  border-top: 1px solid var(--mig-border-subtle);
+}
+
+.mig-qbe-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin: 0 !important;
+}
+
+.mig-qbe-grid th {
+  width: 96px;
+  min-width: 96px;
+  background: var(--mig-surface-muted);
+  color: var(--mig-text-muted);
+  font-weight: 650;
+  padding: 0.34rem 0.55rem !important;
+  border: 1px solid var(--mig-border-subtle);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mig-qbe-grid td {
+  min-width: 135px;
+  padding: 0.34rem 0.55rem !important;
+  border: 1px solid var(--mig-border-subtle);
+  background: var(--mig-surface);
+  vertical-align: top;
+}
+
+.mig-sql-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 0.75rem;
+}
+
+.mig-sql-pre {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: var(--mig-radius);
+  font-size: 0.79rem;
+  line-height: 1.45;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mig-health-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.mig-health-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .mig-design-prop-split {
+    grid-template-columns: 1fr;
+  }
+}

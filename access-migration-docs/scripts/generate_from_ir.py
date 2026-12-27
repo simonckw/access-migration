@@ -1212,6 +1212,87 @@ def generate_router(ir: dict[str, Any]) -> str:
                     }
                 )
 
+    table_design_meta_py: dict[str, Any] = {}
+    for tbl in ir["tables"]:
+        fk_child_cols = {
+            str(fc.get("child_col") or "").lower()
+            for fk in tbl.get("foreign_keys", [])
+            for fc in fk.get("columns", [])
+        }
+        rtrim_set = {str(x).upper() for x in tbl.get("rtrim_columns", [])}
+        table_design_meta_py[tbl["slug"]] = {
+            "slug": tbl["slug"],
+            "title": tbl["legacy_name"],
+            "target_table": tbl["target_table"],
+            "readonly": tbl["readonly"],
+            "synthetic_pk": tbl.get("synthetic_pk", False),
+            "table_validation_rule": tbl.get("table_validation_rule"),
+            "table_validation_text": tbl.get("table_validation_text"),
+            "excluded_columns": tbl.get("excluded_columns", []),
+            "rtrim_columns": tbl.get("rtrim_columns", []),
+            "indexes": tbl.get("indexes", []),
+            "foreign_keys": [
+                {
+                    **fk,
+                    "parent_slug": tbl_slug_by_target.get(str(fk.get("parent_table") or "").upper()),
+                }
+                for fk in tbl.get("foreign_keys", [])
+            ],
+            "columns": [
+                {
+                    "legacy_name": c["legacy_name"],
+                    "target_col": c["target_col"],
+                    "attr_name": c["attr_name"],
+                    "label": c["label"],
+                    "jet_type": c["jet_type"],
+                    "access_type": c["access_type"],
+                    "oracle_type": c["oracle_type"],
+                    "py_type": c["py_type"],
+                    "max_length": c.get("max_length"),
+                    "nullable": c["nullable"],
+                    "is_pk": c["is_pk"],
+                    "is_fk": c["target_col"].lower() in fk_child_cols or c["attr_name"].lower() in fk_child_cols,
+                    "is_identity": c["is_identity"],
+                    "is_free_text": c.get("is_free_text", False),
+                    "is_rtrim": c["target_col"].upper() in rtrim_set,
+                    "boolean_neg1_to_1": c.get("boolean_neg1_to_1", False),
+                    "is_hyperlink": c.get("is_hyperlink", False),
+                    "append_only": c.get("append_only", False),
+                    "default_value": c.get("default_value"),
+                    "validation_rule": c.get("validation_rule"),
+                    "validation_text": c.get("validation_text"),
+                    "input_mask": c.get("input_mask"),
+                    "format": c.get("format"),
+                    "decimal_places": c.get("decimal_places"),
+                    "limit_to_list": c.get("limit_to_list", False),
+                    "allow_zero_length": c.get("allow_zero_length", False),
+                    "description": c.get("description"),
+                    "row_source_type": c.get("row_source_type"),
+                    "row_source": c.get("row_source"),
+                    "value_list": c.get("value_list", []),
+                    "column_widths_twips": c.get("column_widths_twips", []),
+                    "column_hidden": c.get("column_hidden", False),
+                }
+                for c in tbl["columns"]
+            ],
+        }
+
+    query_design_meta_py: dict[str, Any] = {}
+    for q in ir.get("objects", {}).get("queries", []):
+        query_design_meta_py[q["slug"]] = {
+            "slug": q["slug"],
+            "label": q["label"],
+            "lane": q["lane"],
+            "kind": q["kind"],
+            "description": q.get("description"),
+            "is_passthrough": q.get("is_passthrough", False),
+            "referenced_tables": q.get("referenced_tables", []),
+            "detected_traps": q.get("detected_traps", []),
+            "raw_sql": q.get("raw_sql", ""),
+            "transpiled_sql": q.get("transpiled_sql", ""),
+            "design": q.get("design") or {},
+        }
+
     return (
         GEN_HEADER
         + f'''"""Deployment-Neutral FastAPI APIRouter for {slug} ({prefix}) wired to ui_shell (SPEC-04 / SPEC-07 / ASM-06)."""
@@ -1259,6 +1340,10 @@ RELATIONS_META: list[dict[str, Any]] = {pprint.pformat(relations_meta_py, width=
 FORM_META: dict[str, dict[str, Any]] = {pprint.pformat(form_meta_py, width=100, sort_dicts=False)}
 MACRO_META: dict[str, dict[str, Any]] = {pprint.pformat({m["slug"]: m for m in ir.get("objects", {}).get("macros", [])}, width=100, sort_dicts=False)}
 EXTERNAL_DATA_CONFIG: dict[str, Any] = {pprint.pformat(ir.get("external_data", {}), width=100, sort_dicts=False)}
+DESIGN_INSPECTOR_CONFIG: dict[str, Any] = {pprint.pformat(ir.get("design_inspector", {}), width=100, sort_dicts=False)}
+TABLE_DESIGN_META: dict[str, dict[str, Any]] = {pprint.pformat(table_design_meta_py, width=100, sort_dicts=False)}
+QUERY_DESIGN_META: dict[str, dict[str, Any]] = {pprint.pformat(query_design_meta_py, width=100, sort_dicts=False)}
+WHERE_USED_META: dict[str, dict[str, list[dict[str, str]]]] = {pprint.pformat(ir.get("where_used", {}), width=100, sort_dicts=False)}
 
 FILTER_KEY_RE = re.compile(r"^filter\\[(\\d+)\\]\\[(field|type|value)\\]$")
 SORT_KEY_RE = re.compile(r"^sort\\[(\\d+)\\]\\[(field|dir)\\]$")
@@ -1466,6 +1551,56 @@ if _REL_MOD is not None:
     )
 
 
+def _load_design_inspector_module() -> Any | None:
+    try:
+        from ui_shell import design_inspector as di_mod  # type: ignore[import-not-found]
+        return di_mod
+    except ImportError:
+        for cand in (Path.cwd() / "ui-shell-ref", Path(__file__).resolve().parents[4] / "ui-shell-ref"):
+            if cand.is_dir():
+                parent = str(cand.resolve().parent)
+                if parent not in sys.path:
+                    sys.path.insert(0, parent)
+                try:
+                    from ui_shell import design_inspector as di_mod  # type: ignore[import-not-found]
+                    return di_mod
+                except ImportError:
+                    pass
+    return None
+
+
+_DI_MOD = _load_design_inspector_module()
+_GET_DI_CFG = (
+    _DI_MOD.attach_design_inspector_routes(
+        router,
+        app_slug=APP_SLUG,
+        app_title=APP_TITLE,
+        mount_prefix=MOUNT_PREFIX,
+        app_dir=APP_DIR,
+        compiled_config=DESIGN_INSPECTOR_CONFIG,
+        templates=templates,
+        table_design_meta=TABLE_DESIGN_META,
+        query_design_meta=QUERY_DESIGN_META,
+        where_used_meta=WHERE_USED_META,
+        models_registry=models_gen.MODEL_REGISTRY,
+        get_db=get_db,
+        require_viewer=require_role("viewer"),
+        nav_groups_fn=nav_registry.filter_nav_for_role,
+        nav_categories_fn=nav_registry.filter_nav_categories_for_role,
+        external_data_menu_fn=_get_external_data_menu,
+        show_document_tabs=SHOW_DOCUMENT_TABS,
+    )
+    if _DI_MOD is not None
+    else None
+)
+
+
+def _get_design_inspector_caps(user_role: str) -> dict[str, Any]:
+    if _DI_MOD is None or _GET_DI_CFG is None:
+        return {{"enabled": False}}
+    return dict(_DI_MOD.build_design_capabilities(_GET_DI_CFG(), user_role))
+
+
 @router.get("/healthz")
 def healthz() -> dict[str, str]:
     return {{"status": "ok", "app": APP_SLUG, "domain": "{domain}"}}
@@ -1500,6 +1635,7 @@ def table_view(
         "nav_groups": nav_registry.filter_nav_for_role(user.role),
         "nav_categories": nav_registry.filter_nav_categories_for_role(user.role),
         "external_data_menu": _get_external_data_menu(user.role),
+        "design_inspector_caps": _get_design_inspector_caps(user.role),
         "show_document_tabs": SHOW_DOCUMENT_TABS,
         "active_nav_slug": table_slug,
         "table_meta": meta,
@@ -2308,6 +2444,7 @@ def _render_form_response(
         "nav_groups": nav_registry.filter_nav_for_role(user.role),
         "nav_categories": nav_registry.filter_nav_categories_for_role(user.role),
         "external_data_menu": _get_external_data_menu(user.role),
+        "design_inspector_caps": _get_design_inspector_caps(user.role),
         "show_document_tabs": SHOW_DOCUMENT_TABS,
         "active_nav_slug": form_slug,
         "form_meta": fmeta,
@@ -2725,6 +2862,7 @@ def query_view(query_slug: str, request: Request, db: DbSession, user: ViewerUse
         "nav_groups": nav_registry.filter_nav_for_role(user.role),
         "nav_categories": nav_registry.filter_nav_categories_for_role(user.role),
         "external_data_menu": _get_external_data_menu(user.role),
+        "design_inspector_caps": _get_design_inspector_caps(user.role),
         "show_document_tabs": SHOW_DOCUMENT_TABS,
         "active_nav_slug": query_slug,
         "query_meta": qmeta,
@@ -2752,6 +2890,7 @@ def report_view(report_slug: str, request: Request, db: DbSession, user: ViewerU
         "nav_groups": nav_registry.filter_nav_for_role(user.role),
         "nav_categories": nav_registry.filter_nav_categories_for_role(user.role),
         "external_data_menu": _get_external_data_menu(user.role),
+        "design_inspector_caps": _get_design_inspector_caps(user.role),
         "show_document_tabs": SHOW_DOCUMENT_TABS,
         "active_nav_slug": report_slug,
         "report": rctx,
@@ -2818,6 +2957,7 @@ def macro_view(macro_slug: str, request: Request, user: EditorUser) -> Response:
         "nav_groups": nav_registry.filter_nav_for_role(user.role),
         "nav_categories": nav_registry.filter_nav_categories_for_role(user.role),
         "external_data_menu": _get_external_data_menu(user.role),
+        "design_inspector_caps": _get_design_inspector_caps(user.role),
         "show_document_tabs": SHOW_DOCUMENT_TABS,
         "active_nav_slug": macro_slug,
         "macro_meta": mmeta,
@@ -6762,6 +6902,51 @@ def test_external_data_feature_gates_and_local_folder_specs(client: TestClient, 
         del_resp = client.post(f"{{MOUNT_PREFIX}}/external-data/saved/exports/ci_test_export/delete", headers=csrf_hdrs)
         assert del_resp.status_code == 200
         assert not (tmp_path / router_gen.APP_SLUG / "saved_exports" / "ci_test_export.export.json").exists()
+
+
+def test_design_inspector_table_query_health_and_feature_gates(
+    client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg_resp = client.get(f"{{MOUNT_PREFIX}}/design/config")
+    assert cfg_resp.status_code == 200
+    cfg_body = cfg_resp.json()["config"]
+    assert cfg_body["enabled"] is True
+    assert cfg_body["features"]["live_data_health"] is True
+
+    first_tbl = next(iter(router_gen.TABLE_META.keys()), None)
+    if first_tbl:
+        td = client.get(f"{{MOUNT_PREFIX}}/design/tables/{{first_tbl}}")
+        assert td.status_code == 200
+        assert "Read-Only (ASM-05)" in td.text
+        assert "mig-design-field-table" in td.text
+        td_part = client.get(f"{{MOUNT_PREFIX}}/design/tables/{{first_tbl}}", headers={{"HX-Request": "true"}})
+        assert td_part.status_code == 200
+        assert "<!DOCTYPE html>" not in td_part.text
+
+        # Live Data Health defaults ON for editor+, blocked (403) for viewer
+        h_viewer = client.get(
+            f"{{MOUNT_PREFIX}}/design/tables/{{first_tbl}}/health", headers={{"X-Dev-Roles": "viewer"}}
+        )
+        assert h_viewer.status_code == 403
+        h_editor = client.get(
+            f"{{MOUNT_PREFIX}}/design/tables/{{first_tbl}}/health", headers={{"X-Dev-Roles": "editor"}}
+        )
+        assert h_editor.status_code == 200
+        assert "Total Rows:" in h_editor.text
+
+    first_qry = next(iter(router_gen.QUERY_DESIGN_META.keys()), None)
+    if first_qry:
+        qd = client.get(f"{{MOUNT_PREFIX}}/design/queries/{{first_qry}}")
+        assert qd.status_code == 200
+        assert "Design Grid (QBE)" in qd.text
+        assert "SQL View (Read-Only)" in qd.text
+
+    # Runtime JSON kill-switch via DESIGN_INSPECTOR_CONFIG_PATH fails closed with HTTP 403
+    override_file = tmp_path / "di_off.json"
+    override_file.write_text('{{"enabled": false}}', encoding="utf-8")
+    monkeypatch.setenv("DESIGN_INSPECTOR_CONFIG_PATH", str(override_file))
+    if first_tbl:
+        assert client.get(f"{{MOUNT_PREFIX}}/design/tables/{{first_tbl}}").status_code == 403
 '''
     )
 
@@ -6918,6 +7103,24 @@ def generate_ir_overrides_template(ir: dict[str, Any]) -> str:
             },
             "import_allowed_tables": ["*"],
             "export_allowed_objects": ["*"],
+        },
+        "design_inspector": {
+            "enabled": True,
+            "min_role": "viewer",
+            "features": {
+                "table_design": True,
+                "query_design": True,
+                "query_active_sql": True,
+                "query_legacy_sql": True,
+                "where_used": True,
+                "live_data_health": True,
+            },
+            "live_health_min_role": "editor",
+            "max_health_scan_rows": 100000,
+            "health_timeout_seconds": 5,
+            "hide_tables": [],
+            "hide_queries": [],
+            "hide_min_max_columns": [],
         },
     }
     return json.dumps(starter, indent=2) + "\n"
@@ -7176,7 +7379,7 @@ def main() -> int:
         app_dir / "models_gen.py": generate_models(ir),
         app_dir / "migrations" / "versions" / "0001_initial_schema_gen.py": generate_alembic_initial(ir),
         app_dir / "schemas_gen.py": generate_schemas(ir),
-        app_dir / "nav_registry.py": generate_nav_registry(ir),
+        app_dir / "nav_registry_gen.py": generate_nav_registry(ir),
         app_dir / "queries_gen.py": generate_queries(ir),
         app_dir / "crud_service_gen.py": generate_crud_service(ir),
         app_dir / "services" / "report_service_gen.py": generate_report_service(ir),

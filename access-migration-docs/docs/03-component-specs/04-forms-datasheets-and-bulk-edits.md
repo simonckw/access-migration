@@ -241,6 +241,7 @@ To provide a unified, zero-duplication MS Access desktop command surface across 
 1. **Slim Title Bar + Quick Access Toolbar (`38px`) & Collapsible 3-Tab Ribbon (`Ctrl+F1`):**
    - **Quick Access Toolbar (always visible):** `Save` (`Ctrl+S`), `Refresh` (`F5`), and `Zoom % ▾` (`75%`–`150%`, persisted in `localStorage`; scales CSS `zoom` on `.mig-acc-form-frame` forms and `--mig-grid-font-size` / `--mig-grid-row-height` CSS tokens on Tabulator grids with immediate redraw). (Relationships lives under `Database Tools`.)
    - **`Home` Ribbon Tab:**
+     - **Views (`FIND-079`):** Far-left `View ▾` dropdown switching active Table/Query tabs between `Datasheet View`, `Design View (Read-Only)`, and `SQL View (Queries)` via `ui_shell/design_inspector/` (hidden automatically when disabled or unauthorized).
      - **Sort & Filter:** `A↓` Ascending, `Z↑` Descending, `Clear Sort`, `Selection ▾` (`=`, `!=`, `like`, `not_like`, `starts`, `ends`, `>`, `<`, `is_null`, `not_null` backed by parameterized SQLAlchemy predicates on both Tabulator grids and bound forms), `Toggle Filter`, and `Clear Filters`.
      - **Records:** `Refresh`, `New`, `Save`, `Delete` (optimistic-locked with `VERSION` + confirmation; atomic bulk delete when multiple rows selected), `Bulk Update`, `Hide / Unhide` (column chooser popover), and `Freeze` (freeze/unfreeze column directly on the ribbon; no hidden `More ▾` dropdown).
      - **Find:** Floating non-blocking **Find & Replace** dialog (`Ctrl+F` / `Ctrl+H`) with `Find Next`, single-cell `Replace`, and governed transactional **`Replace All`** (`POST /api/tables/{slug}/replace-preview` dry-run count + sample diff, then atomic `POST /api/tables/{slug}/replace-commit` enforcing `EditorUser`, `CsrfGuard`, `version += 1`, and per-row `AUDIT_FIELD_LOG` with `action="BULK_REPLACE"`), plus `Go To ▾` (`First`, `Previous`, `Next`, `Last`, `New`) and `Select All`. (`Shift+F2` opens the field Zoom Box modal on any focused input/cell.)
@@ -249,6 +250,41 @@ To provide a unified, zero-duplication MS Access desktop command surface across 
 2. **Read-Only Visual Relationships Diagram (`ui_shell/relationships/`, `ASM-05` Compliant):**
    - Auto-mounted by `generate_from_ir.py` from `APP_IR.json` `tables[*].foreign_keys` (sourced from `legacy_exports/relations/*.json`).
    - Renders draggable table cards showing PK (`🔑`) and FK (`🔗`) indicators, SVG `1`–`∞` / `1`–`1` connector paths with referential-integrity badges (`CASCADE` / `RESTRICT`), double-click-to-open-table in a Document Tab, and `Reset Layout`. Strictly read-only (no `CREATE`/`ALTER`/`DROP` constraints).
+
+## 4c. Read-Only MS Access Design Inspector & Live Data Health (`ui_shell/design_inspector/`, `FIND-079`)
+
+To let business users verify schema/query correctness, understand validation failures, and spot data-quality anomalies **without** violating `ASM-05` (zero DDL, zero design edits, zero ad-hoc SQL execution), every migrated app mounts the shared read-only `ui_shell/design_inspector/` module onto its deployment-neutral `APIRouter` (`/apps/<domain>/<slug>/design/...`):
+
+1. **Table Design View (`GET /design/tables/{table_slug}`):**
+   - Mirrors MS Access's 2-pane **Table Design View** (top clickable Field Definitions Grid with PK/FK indicators, Access + Oracle/OceanBase types, Required/Validation badges, and Description; bottom Field Properties sheet with `General`, `Lookup`, `Table Rules & Indexes`, `Where Used`, and on-demand `Live Data Health` tabs).
+2. **Query Design View (`GET /design/queries/{query_slug}`, optional `?view=sql`):**
+   - Mirrors MS Access's 2-pane **Query Design View** (top Source Tables & Joins SVG diagram with directional `INNER` / `LEFT →` / `RIGHT ←` join arrows; bottom horizontal QBE `Design Grid`, side-by-side read-only `SQL View` comparing Active Oracle/OceanBase SQL vs. Original Legacy Access SQL + translation trap badges, and `Where Used` lineage).
+3. **On-Demand Live Data Health Card (`GET /design/tables/{table_slug}/health`):**
+   - Enabled by default (`features.live_data_health: true`, `live_health_min_role: "editor"`). Runs only when explicitly triggered by the user via HTMX; executes a bounded single-pass parameterized aggregate query (`max_health_scan_rows` cap, read-only session with `DBMS_RLS` active) reporting total/sampled rows, per-column NULL %, distinct counts, Min/Max outliers (masking columns listed in `hide_min_max_columns` as `[Protected]`), trailing-whitespace counts, Value-List drift, Orphan Foreign Keys, and deterministic `ValidationRule` violations.
+4. **Per-Database Fail-Closed Configuration (Live Hot-Reload):**
+   - Follows the exact same precedence model as `external_data`: factory defaults → compiled `ir_overrides.json` (`"design_inspector"`) → runtime `<app_dir>/design_inspector_config.json` → env var `DESIGN_INSPECTOR_CONFIG_PATH`. Accepts top-level or wrapped `{"design_inspector": {...}}` JSON.
+   - **Canonical Schema & Defaults:**
+     ```json
+     {
+       "enabled": true,
+       "min_role": "viewer",
+       "features": {
+         "table_design": true,
+         "query_design": true,
+         "query_active_sql": true,
+         "query_legacy_sql": true,
+         "where_used": true,
+         "live_data_health": true
+       },
+       "live_health_min_role": "editor",
+       "max_health_scan_rows": 100000,
+       "health_timeout_seconds": 5,
+       "hide_tables": [],
+       "hide_queries": [],
+       "hide_min_max_columns": []
+     }
+     ```
+   - **Dual Enforcement & Diagnostics:** Disabled features or unauthorized roles hide the `View ▾` / Navigation Pane design controls and return **`HTTP 403 Forbidden`** on `/design/*`. Inspect active resolved settings at `GET /apps/<domain>/<slug>/design/config`.
 
 ## 5. Golden Template Review Gate (Stage 4c)
 

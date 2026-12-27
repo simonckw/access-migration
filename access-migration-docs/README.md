@@ -197,6 +197,12 @@ Every migrated app includes the shared **External Data** Ribbon tab (`ui_shell/e
   ```
 - **Verify active flags & env overrides:** Set `EXTERNAL_DATA_SPEC_DIR` to relocate local saved-spec folders to a persistent volume, and check `GET /apps/<domain>/<slug>/external-data/config` to inspect the live resolved configuration. Full schema and precedence rules are in [SPEC-04 Sec. 4a](docs/03-component-specs/04-forms-datasheets-and-bulk-edits.md).
 
+### Step 7c — Optional: Configuring Read-Only Design Inspector & Live Data Health (`SPEC-04` Sec. 4c)
+
+Every migrated app mounts the shared read-only **Design Inspector** (`ui_shell/design_inspector/`) accessible from the `Home` Ribbon **`View ▾`** switcher (`Datasheet View` ⇄ `Design View (Read-Only)` ⇄ `SQL View`) and Navigation Pane hover icons—including Table Design (2-pane Field Grid + General/Lookup/Indexes/Where-Used + on-demand **Live Data Health** enabled by default for `editor`+) and Query Design (Tables & Joins SVG diagram + horizontal QBE Grid + side-by-side Active vs. Legacy SQL).
+
+- **Compile-time or zero-regeneration runtime toggle:** Edit `"design_inspector"` in `ir_overrides.json` or drop `app/domains/<domain>/<slug>/design_inspector_config.json` (or set `DESIGN_INSPECTOR_CONFIG_PATH`) to toggle `enabled`, `min_role`, `features.{table_design, query_design, query_active_sql, query_legacy_sql, where_used, live_data_health}`, `live_health_min_role`, `max_health_scan_rows`, `hide_tables`, `hide_queries`, or PII `hide_min_max_columns`. Inspect live settings at `GET /apps/<domain>/<slug>/design/config`.
+
 ### Step 8 — Run All 5 Factory CI Gates & Production Cutover Check (Stage 5)
 
 ```bash

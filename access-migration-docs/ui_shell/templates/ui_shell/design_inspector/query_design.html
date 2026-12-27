@@ -1,0 +1,256 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}
+{% block title %}{{ qdesign.label }} (Design) — {{ app_title }}{% endblock %}{% endif %}
+{% from "ui_shell/macros.html" import status_badge, empty_state %}
+{% block content %}
+<span class="mig-page-title" hidden>{{ qdesign.label }} (Design)</span>
+<div
+  class="mig-design-shell"
+  data-mig-design-view="query"
+  data-design-kind="queries"
+  data-design-slug="{{ qdesign.slug }}"
+  data-design-title="{{ qdesign.label }}"
+  data-datasheet-url="{{ datasheet_url }}"
+  data-design-url="{{ mount_prefix }}/design/queries/{{ qdesign.slug }}"
+>
+  <div class="mig-design-topbar">
+    <div class="mig-design-topbar-left">
+      <strong>{{ qdesign.label }}</strong>
+      {% if qdesign.kind == "action_query" %}
+        {{ status_badge("Action Query (Lane 4)", "danger") }}
+      {% elif qdesign.lane == 3 %}
+        {{ status_badge("Crosstab / Pivot (Lane 3)", "warning") }}
+      {% elif qdesign.is_passthrough %}
+        {{ status_badge("Pass-Through (Lane 2)", "info") }}
+      {% else %}
+        {{ status_badge("Select Query (Lane " ~ qdesign.lane ~ ")", "info") }}
+      {% endif %}
+      <span class="mig-badge mig-badge-info">&#128274; Read-Only (ASM-05)</span>
+      {% if design_ir.is_distinct %}<span class="mig-badge">DISTINCT</span>{% endif %}
+      {% if design_ir.top_clause %}<span class="mig-badge">TOP {{ design_ir.top_clause }}</span>{% endif %}
+      {% if qdesign.description %}<span class="mig-page-subtitle" style="margin:0;">{{ qdesign.description }}</span>{% endif %}
+    </div>
+    <div class="mig-design-topbar-right">
+      <a
+        class="mig-btn mig-btn-secondary"
+        data-mig-doc-tab-trigger
+        data-tab-key="queries:{{ qdesign.slug }}"
+        data-tab-label="{{ qdesign.label }}"
+        data-tab-kind="queries"
+        href="{{ datasheet_url }}"
+        hx-get="{{ datasheet_url }}"
+        hx-target="#mig-workspace"
+        hx-push-url="true"
+      >&#9638; Datasheet View</a>
+    </div>
+  </div>
+
+  {# ---- TOP PANE: Classic MS Access Source Tables & Joins Diagram ---- #}
+  <div class="mig-design-top-pane mig-query-joins-pane">
+    {% if source_cards %}
+    <div class="mig-qjoin-canvas" data-mig-qjoin-canvas>
+      <svg class="mig-rel-svg" data-mig-qjoin-svg aria-hidden="true"></svg>
+      {% for sc in source_cards %}
+      <div
+        class="mig-rel-card mig-qjoin-card"
+        data-qjoin-source="{{ sc.name }}"
+        style="left:{{ 24 + loop.index0 * 280 }}px;top:18px;"
+      >
+        <div class="mig-rel-card-header">
+          <span>{{ sc.name }}{% if sc.alias and sc.alias != sc.name %} ({{ sc.alias }}){% endif %}</span>
+          <a
+            class="mig-rel-open-link"
+            data-mig-doc-tab-trigger
+            data-tab-key="{{ sc.tab_kind }}:{{ sc.slug }}"
+            data-tab-label="{{ sc.name }}"
+            data-tab-kind="{{ sc.tab_kind }}"
+            href="{{ sc.open_url }}"
+            hx-get="{{ sc.open_url }}"
+            hx-target="#mig-workspace"
+            hx-push-url="true"
+            title="Open {{ sc.name }}"
+          >&#8599;</a>
+        </div>
+        <ul class="mig-rel-cols">
+          {% for c in sc.columns %}
+          <li class="mig-rel-col{% if c.is_pk %} is-pk{% endif %}{% if c.is_fk %} is-fk{% endif %}">
+            <span class="mig-rel-col-icon">{% if c.is_pk %}&#128273;{% elif c.is_fk %}&#128279;{% else %}&middot;{% endif %}</span>
+            <span class="mig-rel-col-name">{{ c.label }}</span>
+            <span class="mig-rel-col-type">{{ c.type }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    {% if design_ir.joins %}
+    <div class="mig-qjoin-legend">
+      {% for j in design_ir.joins %}
+      <span class="mig-badge{% if j.join_type == 'INNER' %} mig-badge-warning{% else %} mig-badge-info{% endif %}">
+        {{ j.left_source }}
+        {% if j.join_type == "LEFT" %}&rarr; LEFT JOIN{% elif j.join_type == "RIGHT" %}&larr; RIGHT JOIN{% else %}{{ j.join_type }} JOIN{% endif %}
+        {{ j.right_source }}
+        {% if j.on_expr %}ON <code>{{ j.on_expr }}</code>{% endif %}
+      </span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% else %}
+      <p class="mig-page-subtitle" style="padding:0.75rem;">No base tables parsed from SQL (inspect SQL View below).</p>
+    {% endif %}
+  </div>
+
+  {# ---- BOTTOM PANE: QBE Design Grid | SQL View | Where Used ---- #}
+  <div class="mig-design-bottom-pane" data-mig-tab-group>
+    <div class="mig-tabs" role="tablist">
+      <button type="button" class="mig-tab{% if default_tab == 'qbe' %} is-active{% endif %}" role="tab" aria-selected="{{ 'true' if default_tab == 'qbe' else 'false' }}" data-mig-tab-target="qd-qbe" onclick="window.MigShell && window.MigShell.activateTab(this)">Design Grid (QBE)</button>
+      {% if show_active_sql or show_legacy_sql %}
+      <button type="button" class="mig-tab{% if default_tab == 'sql' %} is-active{% endif %}" role="tab" aria-selected="{{ 'true' if default_tab == 'sql' else 'false' }}" data-mig-tab-target="qd-sql" onclick="window.MigShell && window.MigShell.activateTab(this)">SQL View (Read-Only)</button>
+      {% endif %}
+      {% if di_cfg.is_feature_enabled("where_used") %}
+      <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig-tab-target="qd-used" onclick="window.MigShell && window.MigShell.activateTab(this)">Where Used ({{ used_by | length }})</button>
+      {% endif %}
+    </div>
+
+    {# Tab 1: Classic Horizontal MS Access QBE Grid #}
+    <div class="mig-tab-panel" role="tabpanel" data-mig-tab-panel="qd-qbe" {% if default_tab != 'qbe' %}hidden style="display:none;"{% endif %}>
+      {% if design_ir.qbe_parse_fallback %}
+        <p class="mig-page-subtitle" style="margin-bottom:0.5rem;">This query uses <strong>UNION</strong>, <strong>TRANSFORM/PIVOT</strong>, or <strong>Action DML</strong> — inspect the <strong>SQL View</strong> tab for exact logic.</p>
+      {% endif %}
+      {% if design_ir.columns %}
+      <div style="overflow-x:auto;">
+        <table class="mig-qbe-grid">
+          <tbody>
+            <tr>
+              <th>Field:</th>
+              {% for qc in design_ir.columns %}<td><strong>{{ qc.field }}</strong></td>{% endfor %}
+            </tr>
+            <tr>
+              <th>Table:</th>
+              {% for qc in design_ir.columns %}<td>{{ qc.source_table or "—" }}</td>{% endfor %}
+            </tr>
+            {% if design_ir.group_by %}
+            <tr>
+              <th>Total:</th>
+              {% for qc in design_ir.columns %}<td>{{ qc.total or "—" }}</td>{% endfor %}
+            </tr>
+            {% endif %}
+            <tr>
+              <th>Sort:</th>
+              {% for qc in design_ir.columns %}
+              <td>{% if qc.sort %}{{ qc.sort }}{% if qc.sort_order %} (#{{ qc.sort_order }}){% endif %}{% else %}&mdash;{% endif %}</td>
+              {% endfor %}
+            </tr>
+            <tr>
+              <th>Show:</th>
+              {% for qc in design_ir.columns %}
+              <td><input type="checkbox" disabled {% if qc.show %}checked{% endif %} aria-label="Show column"></td>
+              {% endfor %}
+            </tr>
+            <tr>
+              <th>Criteria:</th>
+              {% for qc in design_ir.columns %}
+              <td>{% if qc.criteria %}<code>{{ qc.criteria }}</code>{% else %}&mdash;{% endif %}</td>
+              {% endfor %}
+            </tr>
+            <tr>
+              <th>Expression:</th>
+              {% for qc in design_ir.columns %}
+              <td><code class="mig-design-subtext">{{ qc.expr }}</code></td>
+              {% endfor %}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        {{ empty_state("No QBE columns parsed", "Switch to SQL View to inspect the query definition.") }}
+      {% endif %}
+
+      {% if design_ir.where_clause or design_ir.having_clause or design_ir.parameters %}
+      <div class="mig-card" style="margin-top:0.65rem;">
+        <table class="mig-prop-table">
+          <tbody>
+            {% if design_ir.parameters %}
+            <tr><th>Parameters</th><td>{% for p in design_ir.parameters %}<code>[{{ p.name }}] ({{ p.type }})</code>{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+            {% endif %}
+            {% if design_ir.where_clause %}
+            <tr><th>Full WHERE Filter</th><td><code>{{ design_ir.where_clause }}</code></td></tr>
+            {% endif %}
+            {% if design_ir.having_clause %}
+            <tr><th>HAVING Filter</th><td><code>{{ design_ir.having_clause }}</code></td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+
+    {# Tab 2: Read-Only Side-by-Side SQL View #}
+    {% if show_active_sql or show_legacy_sql %}
+    <div class="mig-tab-panel" role="tabpanel" data-mig-tab-panel="qd-sql" {% if default_tab != 'sql' %}hidden style="display:none;"{% endif %}>
+      {% if qdesign.detected_traps %}
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.55rem;align-items:center;">
+        <span class="mig-design-subtext"><strong>Migration Translation Notes:</strong></span>
+        {% for tr in qdesign.detected_traps %}
+          {{ status_badge(tr, "warning") }}
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="mig-sql-compare">
+        {% if show_active_sql %}
+        <div class="mig-card" style="margin:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+            <strong style="font-size:0.84rem;">Active Target SQL (Oracle / OceanBase)</strong>
+            <button type="button" class="mig-btn mig-btn-ghost" onclick="window.MigShell && window.MigShell.copySqlBlock(this)">Copy SQL</button>
+          </div>
+          <pre class="mig-sql-pre"><code>{{ qdesign.transpiled_sql or "" }}</code></pre>
+        </div>
+        {% endif %}
+        {% if show_legacy_sql %}
+        <div class="mig-card" style="margin:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+            <strong style="font-size:0.84rem;">Original Legacy MS Access SQL</strong>
+            <button type="button" class="mig-btn mig-btn-ghost" onclick="window.MigShell && window.MigShell.copySqlBlock(this)">Copy SQL</button>
+          </div>
+          <pre class="mig-sql-pre"><code>{{ qdesign.raw_sql or "" }}</code></pre>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Tab 3: Where Used #}
+    {% if di_cfg.is_feature_enabled("where_used") %}
+    <div class="mig-tab-panel" role="tabpanel" data-mig-tab-panel="qd-used" hidden style="display:none;">
+      {% if used_by %}
+      <table class="mig-prop-table">
+        <thead><tr><th>Object Type</th><th>Name</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for dep in used_by %}
+          {% set dep_url = mount_prefix ~ "/" ~ ("queries" if dep.kind == "query" else ("forms" if dep.kind == "form" else "reports")) ~ "/" ~ dep.slug %}
+          <tr>
+            <td>{{ status_badge(dep.kind | upper, "info") }}</td>
+            <td><strong>{{ dep.label }}</strong></td>
+            <td><a class="mig-btn mig-btn-ghost" data-mig-doc-tab-trigger data-tab-key="{{ 'queries' if dep.kind == 'query' else ('forms' if dep.kind == 'form' else 'reports') }}:{{ dep.slug }}" data-tab-label="{{ dep.label }}" href="{{ dep_url }}" hx-get="{{ dep_url }}" hx-target="#mig-workspace" hx-push-url="true">Open</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        {{ empty_state("No downstream references", "No migrated forms, reports, or other queries directly reference this query.") }}
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+(function () {
+  const joins = {{ (design_ir.joins or []) | tojson }};
+  const ws = document.getElementById("mig-workspace");
+  const canvas = (ws && ws.querySelector("[data-mig-qjoin-canvas]")) || document.querySelector("[data-mig-qjoin-canvas]");
+  if (canvas && window.MigShell && window.MigShell.initQueryJoinDiagram) {
+    window.MigShell.initQueryJoinDiagram(canvas, joins);
+  }
+})();
+</script>
+{% endblock %}

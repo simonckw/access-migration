@@ -1,0 +1,71 @@
+{% from "ui_shell/macros.html" import status_badge, alert_banner %}
+<div class="mig-health-summary">
+  <div class="mig-health-metrics">
+    <span class="mig-badge">Total Rows: <strong>{{ health.total_rows }}</strong></span>
+    {% if health.is_sampled %}
+      {{ status_badge("Sampled First " ~ health.scanned_rows ~ " Rows", "warning") }}
+    {% else %}
+      {{ status_badge("Exact Full Scan", "success") }}
+    {% endif %}
+    {% if health.last_updated %}
+      <span class="mig-badge">Last Updated: {{ health.last_updated[:19] }}</span>
+    {% endif %}
+    {{ status_badge("Anomalies: " ~ (health.anomalies | length), "danger" if health.anomalies else "success") }}
+    <span class="mig-design-subtext">Checked {{ health.computed_at_utc }}</span>
+  </div>
+  <button
+    type="button"
+    class="mig-btn mig-btn-secondary"
+    hx-get="{{ mount_prefix }}/design/tables/{{ tdesign.slug }}/health"
+    hx-target="#mig-health-container-{{ tdesign.slug }}"
+    hx-swap="innerHTML"
+  >&#8635; Refresh Check</button>
+</div>
+
+{% if health.anomalies %}
+<div style="margin:0.65rem 0;">
+  {% for an in health.anomalies %}
+    {{ alert_banner("error" if an.severity == "danger" else "warning", an.category ~ " — " ~ an.column, an.detail) }}
+  {% endfor %}
+</div>
+{% else %}
+  <div style="margin:0.55rem 0;">
+    {{ alert_banner("success", "No Integrity Anomalies Detected", "Zero orphan foreign keys, value-list drift, trailing-whitespace issues, or rule violations found in scanned rows.") }}
+  </div>
+{% endif %}
+
+<div style="overflow-x:auto;">
+  <table class="mig-prop-table mig-health-table">
+    <thead>
+      <tr>
+        <th>Column</th>
+        <th>Type</th>
+        <th class="mig-num">Non-Null</th>
+        <th class="mig-num">NULLs (%)</th>
+        <th class="mig-num">Distinct</th>
+        <th>Min</th>
+        <th>Max</th>
+        <th class="mig-num">Whitespace Issues</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for cp in health.columns %}
+      <tr>
+        <td><strong>{{ cp.label }}</strong> <span class="mig-design-subtext"><code>{{ cp.attr_name }}</code></span></td>
+        <td>{{ cp.py_type }}</td>
+        <td class="mig-num">{{ cp.non_null_count }}</td>
+        <td class="mig-num">
+          {{ cp.null_count }} ({{ cp.null_pct }}%)
+          {% if not cp.nullable and cp.null_count > 0 %}{{ status_badge("Required!", "danger") }}{% endif %}
+        </td>
+        <td class="mig-num">{{ cp.distinct_count }}</td>
+        <td><code>{{ cp.min_val }}</code></td>
+        <td><code>{{ cp.max_val }}</code></td>
+        <td class="mig-num">
+          {% if cp.whitespace_issues > 0 %}{{ status_badge(cp.whitespace_issues ~ " row(s)", "warning") }}{% else %}0{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

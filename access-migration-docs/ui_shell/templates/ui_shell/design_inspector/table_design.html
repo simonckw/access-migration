@@ -1,0 +1,297 @@
+{% if not is_htmx_partial %}{% extends "ui_shell/base.html" %}
+{% block title %}{{ tdesign.title }} (Design) — {{ app_title }}{% endblock %}{% endif %}
+{% from "ui_shell/macros.html" import status_badge, empty_state %}
+{% block content %}
+<span class="mig-page-title" hidden>{{ tdesign.title }} (Design)</span>
+<div
+  class="mig-design-shell"
+  data-mig-design-view="table"
+  data-design-kind="tables"
+  data-design-slug="{{ tdesign.slug }}"
+  data-design-title="{{ tdesign.title }}"
+  data-datasheet-url="{{ datasheet_url }}"
+  data-design-url="{{ mount_prefix }}/design/tables/{{ tdesign.slug }}"
+>
+  <div class="mig-design-topbar">
+    <div class="mig-design-topbar-left">
+      <strong>{{ tdesign.title }}</strong>
+      <span class="mig-badge">Table Design</span>
+      <span class="mig-badge mig-badge-info">&#128274; Read-Only (ASM-05)</span>
+      <span class="mig-page-subtitle" style="margin:0;">
+        Target: <code>{{ tdesign.target_table }}</code> &middot;
+        {{ tdesign.columns | length }} field(s) &middot;
+        {{ tdesign.indexes | length }} index(es) &middot;
+        {{ tdesign.foreign_keys | length }} FK(s)
+        {% if tdesign.readonly %} &middot; <strong>Read-Only Table</strong>{% endif %}
+      </span>
+    </div>
+    <div class="mig-design-topbar-right">
+      <a
+        class="mig-btn mig-btn-secondary"
+        data-mig-doc-tab-trigger
+        data-tab-key="tables:{{ tdesign.slug }}"
+        data-tab-label="{{ tdesign.title }}"
+        data-tab-kind="tables"
+        href="{{ datasheet_url }}"
+        hx-get="{{ datasheet_url }}"
+        hx-target="#mig-workspace"
+        hx-push-url="true"
+      >&#9638; Datasheet View</a>
+    </div>
+  </div>
+
+  {# ---- TOP PANE: Classic MS Access Field Definitions Grid ---- #}
+  <div class="mig-design-top-pane">
+    <table class="mig-design-field-table">
+      <thead>
+        <tr>
+          <th style="width:36px;" title="Key / Relation">Key</th>
+          <th style="width:24%;">Field Name</th>
+          <th style="width:22%;">Data Type (Access &rarr; Target DB)</th>
+          <th style="width:12%;">Required</th>
+          <th style="width:18%;">Validation / Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for col in tdesign.columns %}
+        <tr
+          class="mig-design-field-row{% if loop.first %} is-selected{% endif %}"
+          data-mig-design-field-row
+          data-field-idx="{{ loop.index0 }}"
+          onclick="window.MigShell && window.MigShell.selectDesignField(this)"
+        >
+          <td class="mig-design-key-cell">
+            {% if col.is_pk %}<span title="Primary Key">&#128273;</span>{% endif %}
+            {% if col.is_fk %}<span title="Foreign Key">&#128279;</span>{% endif %}
+          </td>
+          <td>
+            <strong>{{ col.label }}</strong>
+            {% if col.label != col.legacy_name %}<div class="mig-design-subtext">Access: {{ col.legacy_name }}</div>{% endif %}
+            <div class="mig-design-subtext"><code>{{ col.target_col }}</code></div>
+          </td>
+          <td>
+            <div>{{ col.access_type }}</div>
+            <div class="mig-design-subtext"><code>{{ col.oracle_type }}</code></div>
+          </td>
+          <td>
+            {% if not col.nullable %}
+              {{ status_badge("Required", "warning") }}
+            {% else %}
+              <span class="mig-design-subtext">Optional</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if col.validation_rule %}<div class="mig-design-rule-chip" title="{{ col.validation_text or col.validation_rule }}">Rule: <code>{{ col.validation_rule }}</code></div>{% endif %}
+            {% if col.default_value %}<div class="mig-design-subtext">Default: <code>{{ col.default_value }}</code></div>{% endif %}
+            {% if not col.validation_rule and not col.default_value %}<span class="mig-design-subtext">&mdash;</span>{% endif %}
+          </td>
+          <td class="mig-design-desc-cell">{{ col.description or "" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {# ---- BOTTOM PANE: Classic MS Access Field Properties + Table Rules + Where Used + Live Health ---- #}
+  <div class="mig-design-bottom-pane" data-mig-tab-group>
+    <div class="mig-design-prop-header">
+      <span>Field Properties: <strong data-mig-selected-field-title>{{ tdesign.columns[0].label if tdesign.columns else "None" }}</strong></span>
+    </div>
+    <div class="mig-tabs" role="tablist">
+      <button type="button" class="mig-tab is-active" role="tab" aria-selected="true" data-mig-tab-target="td-general" onclick="window.MigShell && window.MigShell.activateTab(this)">General</button>
+      <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig-tab-target="td-lookup" onclick="window.MigShell && window.MigShell.activateTab(this)">Lookup</button>
+      <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig-tab-target="td-rules" onclick="window.MigShell && window.MigShell.activateTab(this)">Table Rules &amp; Indexes ({{ (tdesign.indexes | length) + (tdesign.foreign_keys | length) + (inbound_fks | length) }})</button>
+      {% if di_cfg.is_feature_enabled("where_used") %}
+      <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig-tab-target="td-used" onclick="window.MigShell && window.MigShell.activateTab(this)">Where Used ({{ used_by | length }})</button>
+      {% endif %}
+      {% if can_run_health %}
+      <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig-tab-target="td-health" onclick="window.MigShell && window.MigShell.activateTab(this)">&#129658; Live Data Health</button>
+      {% endif %}
+    </div>
+
+    {# Tab 1: General Field Properties #}
+    <div class="mig-tab-panel" role="tabpanel" data-mig-tab-panel="td-general">
+      {% for col in tdesign.columns %}
+      <div class="mig-design-prop-split" data-mig-field-panel="general" data-field-idx="{{ loop.index0 }}" {% if not loop.first %}hidden style="display:none;"{% endif %}>
+        <table class="mig-prop-table">
+          <tbody>
+            <tr><th>Target DB Column</th><td><code>{{ col.target_col }}</code> (ORM attr: <code>{{ col.attr_name }}</code>)</td></tr>
+            <tr><th>Access Type</th><td>{{ col.access_type }} (Jet: <code>{{ col.jet_type }}</code>)</td></tr>
+            <tr><th>Oracle / OceanBase Type</th><td><code>{{ col.oracle_type }}</code></td></tr>
+            <tr><th>Field Size / Max Length</th><td>{{ col.max_length if col.max_length is not none else "—" }}</td></tr>
+            <tr><th>Decimal Places</th><td>{{ col.decimal_places if col.decimal_places is not none else "Auto" }}</td></tr>
+            <tr><th>Format</th><td>{{ col.format or "—" }}</td></tr>
+            <tr><th>Input Mask</th><td>{% if col.input_mask %}<code>{{ col.input_mask }}</code>{% else %}&mdash;{% endif %}</td></tr>
+            <tr><th>Caption</th><td>{{ col.label }}</td></tr>
+            <tr><th>Default Value</th><td>{% if col.default_value %}<code>{{ col.default_value }}</code>{% else %}&mdash;{% endif %}</td></tr>
+            <tr><th>Validation Rule</th><td>{% if col.validation_rule %}<code>{{ col.validation_rule }}</code>{% else %}&mdash;{% endif %}</td></tr>
+            <tr><th>Validation Text</th><td>{{ col.validation_text or "—" }}</td></tr>
+            <tr><th>Required</th><td>{{ "Yes (NOT NULL)" if not col.nullable else "No (Nullable)" }}</td></tr>
+            <tr><th>Allow Zero Length</th><td>{{ "Yes" if col.allow_zero_length else "No" }} <span class="mig-design-subtext">(Oracle/OB treats '' as NULL per SPEC-01)</span></td></tr>
+            <tr><th>Primary / Identity</th><td>{{ "Primary Key" if col.is_pk else "No" }}{% if col.is_identity %} &middot; Auto-Increment (IDENTITY){% endif %}</td></tr>
+          </tbody>
+        </table>
+        <div class="mig-design-help-box">
+          <h4>Field &amp; Migration Notes</h4>
+          <ul>
+            {% if col.description %}<li><strong>Business Definition:</strong> {{ col.description }}</li>{% endif %}
+            {% if col.boolean_neg1_to_1 %}<li><strong>Boolean Transform (SPEC-01):</strong> MS Access <code>-1 / 0</code> maps to <code>1 / 0</code> (<code>NUMBER(1)</code>).</li>{% endif %}
+            {% if col.append_only %}<li><strong>Append-Only History:</strong> Legacy Access <code>AppendOnly</code> column.</li>{% endif %}
+            {% if col.is_hyperlink %}<li><strong>Hyperlink Field:</strong> Rendered as safe clickable link.</li>{% endif %}
+            {% if col.column_hidden %}<li><strong>Hidden by Default:</strong> <code>ColumnHidden = 1</code> in legacy datasheet.</li>{% endif %}
+            {% if col.is_rtrim %}<li><strong>Whitespace Normalization:</strong> Key/code column trimmed via <code>RTRIM</code> per SPEC-01.</li>{% endif %}
+            {% if col.validation_rule %}<li><strong>Rule Enforcement:</strong> Validated on web form submit &amp; External Data import; use <em>Live Data Health</em> to scan existing rows.</li>{% endif %}
+            <li><strong>Read-Only Guarantee:</strong> To change field types, lengths, or validation rules, raise an IT change request (<code>ASM-05</code>).</li>
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {# Tab 2: Lookup Field Properties #}
+    <div class="mig-tab-panel" role="tabpanel" data-mig-tab-panel="td-lookup" hidden style="display:none;">
+      {% for col in tdesign.columns %}
+      <div class="mig-design-prop-split" data-mig-field-panel="lookup" data-field-idx="{{ loop.index0 }}" {% if not loop.first %}hidden style="display:none;"{% endif %}>
+        <table class="mig-prop-table">
+          <tbody>
+            <tr><th>Row Source Type</th><td>{{ col.row_source_type or "None (Standard Input)" }}</td></tr>
+            <tr><th>Limit To List</th><td>{{ "Yes" if col.limit_to_list else "No" }}</td></tr>
+            <tr><th>Value List Options</th><td>{% if col.value_list %}{{ col.value_list | join(", ") }}{% else %}&mdash;{% endif %}</td></tr>
+            <tr><th>Row Source Expression</th><td>{% if col.row_source %}<code style="word-break:break-all;">{{ col.row_source }}</code>{% else %}&mdash;{% endif %}</td></tr>
+            <tr><th>Column Widths (twips)</th><td>{% if col.column_widths_twips %}{{ col.column_widths_twips | join("; ") }}{% else %}&mdash;{% endif %}</td></tr>
+          </tbody>
+        </table>
+        <div class="mig-design-help-box">
+          <h4>Lookup Diagnostics</h4>
+          <p>Lookups constrain dropdown choices in forms and validate values during data entry. If <strong>Limit To List</strong> was <em>No</em> in legacy MS Access, run <strong>Live Data Health</strong> to detect legacy values outside the current Value List.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {# Tab 3: Table-Level Rules, Indexes, Relationships & Migration Deltas #}
+    <div class="mig-tab-panel" role="tabpanel" data-mig-tab-panel="td-rules" hidden style="display:none;">
+      <div class="mig-form-grid">
+        <div class="mig-card" style="margin:0;">
+          <h4 style="margin:0 0 0.4rem;font-size:0.86rem;">Table-Level Validation &amp; Migration Notes</h4>
+          <table class="mig-prop-table">
+            <tbody>
+              <tr><th>Table Validation Rule</th><td>{% if tdesign.table_validation_rule %}<code>{{ tdesign.table_validation_rule }}</code>{% else %}&mdash;{% endif %}</td></tr>
+              <tr><th>Table Validation Text</th><td>{{ tdesign.table_validation_text or "—" }}</td></tr>
+              <tr><th>Synthetic Primary Key</th><td>{{ "Yes (added ID PK for relational safety)" if tdesign.synthetic_pk else "No (native PK)" }}</td></tr>
+              <tr><th>Optimistic Locking</th><td><code>VERSION</code> column enforced (<code>HTTP 409 Conflict</code>)</td></tr>
+              <tr><th>Excluded Columns (ASM-01)</th><td>{% if tdesign.excluded_columns %}{{ tdesign.excluded_columns | join(", ") }}{% else %}None{% endif %}</td></tr>
+              <tr><th>RTRIM Columns</th><td>{% if tdesign.rtrim_columns %}{{ tdesign.rtrim_columns | join(", ") }}{% else %}None{% endif %}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mig-card" style="margin:0;">
+          <h4 style="margin:0 0 0.4rem;font-size:0.86rem;">Indexes &amp; Uniqueness</h4>
+          {% if tdesign.indexes %}
+          <table class="mig-prop-table">
+            <thead><tr><th>Index Name</th><th>Columns</th><th>Unique</th></tr></thead>
+            <tbody>
+              {% for idx in tdesign.indexes %}
+              <tr>
+                <td><code>{{ idx.name }}</code></td>
+                <td><code>{{ idx.columns | join(", ") }}</code></td>
+                <td>{{ "Unique" if idx.unique else "Non-Unique" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="mig-page-subtitle">Primary key index only (no secondary indexes).</p>
+          {% endif %}
+        </div>
+
+        <div class="mig-card mig-field-full" style="margin:0;">
+          <h4 style="margin:0 0 0.4rem;font-size:0.86rem;">Relationships (Foreign Keys)</h4>
+          {% if tdesign.foreign_keys or inbound_fks %}
+          <table class="mig-prop-table">
+            <thead><tr><th>Direction</th><th>Constraint / Relationship</th><th>Columns</th><th>On Delete</th></tr></thead>
+            <tbody>
+              {% for fk in tdesign.foreign_keys %}
+              <tr>
+                <td>{{ status_badge("References Parent", "info") }}</td>
+                <td>
+                  {% if fk.parent_slug %}
+                  <a data-mig-doc-tab-trigger data-tab-key="design:tables:{{ fk.parent_slug }}" data-tab-label="{{ fk.parent_legacy_table }} (Design)" data-tab-kind="design" href="{{ mount_prefix }}/design/tables/{{ fk.parent_slug }}" hx-get="{{ mount_prefix }}/design/tables/{{ fk.parent_slug }}" hx-target="#mig-workspace" hx-push-url="true">{{ fk.parent_legacy_table }}</a>
+                  {% else %}{{ fk.parent_legacy_table }}{% endif %}
+                </td>
+                <td>{% for p in fk.columns %}<code>{{ p.child_col }} &rarr; {{ p.parent_col }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+                <td>{{ status_badge(fk.on_delete, "danger" if fk.on_delete == "CASCADE" else "neutral") }}</td>
+              </tr>
+              {% endfor %}
+              {% for ifk in inbound_fks %}
+              <tr>
+                <td>{{ status_badge("Referenced By Child", "warning") }}</td>
+                <td>
+                  <a data-mig-doc-tab-trigger data-tab-key="design:tables:{{ ifk.child_slug }}" data-tab-label="{{ ifk.child_title }} (Design)" data-tab-kind="design" href="{{ mount_prefix }}/design/tables/{{ ifk.child_slug }}" hx-get="{{ mount_prefix }}/design/tables/{{ ifk.child_slug }}" hx-target="#mig-workspace" hx-push-url="true">{{ ifk.child_title }}</a>
+                </td>
+                <td><code>{{ ifk.child_col }} &rarr; {{ ifk.parent_col }}</code></td>
+                <td>{{ status_badge(ifk.on_delete, "danger" if ifk.on_delete == "CASCADE" else "neutral") }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="mig-page-subtitle">No foreign-key relationships defined for this table.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {# Tab 4: Where Used (Reverse Lineage) #}
+    {% if di_cfg.is_feature_enabled("where_used") %}
+    <div class="mig-tab-panel" role="tabpanel" data-mig-tab-panel="td-used" hidden style="display:none;">
+      {% if used_by %}
+      <table class="mig-prop-table">
+        <thead><tr><th>Object Type</th><th>Name</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for dep in used_by %}
+          {% set dep_url = mount_prefix ~ "/" ~ ("queries" if dep.kind == "query" else ("forms" if dep.kind == "form" else "reports")) ~ "/" ~ dep.slug %}
+          <tr>
+            <td>{{ status_badge(dep.kind | upper, "info") }}</td>
+            <td><strong>{{ dep.label }}</strong></td>
+            <td>
+              <a class="mig-btn mig-btn-ghost" data-mig-doc-tab-trigger data-tab-key="{{ 'queries' if dep.kind == 'query' else ('forms' if dep.kind == 'form' else 'reports') }}:{{ dep.slug }}" data-tab-label="{{ dep.label }}" href="{{ dep_url }}" hx-get="{{ dep_url }}" hx-target="#mig-workspace" hx-push-url="true">Open</a>
+              {% if dep.kind == "query" and di_cfg.is_feature_enabled("query_design") %}
+              <a class="mig-btn mig-btn-ghost" data-mig-doc-tab-trigger data-tab-key="design:queries:{{ dep.slug }}" data-tab-label="{{ dep.label }} (Design)" data-tab-kind="design" href="{{ mount_prefix }}/design/queries/{{ dep.slug }}" hx-get="{{ mount_prefix }}/design/queries/{{ dep.slug }}" hx-target="#mig-workspace" hx-push-url="true">Inspect Design</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        {{ empty_state("No downstream references", "No migrated queries, forms, or reports directly reference this table.") }}
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {# Tab 5: On-Demand Live Data Health Card #}
+    {% if can_run_health %}
+    <div class="mig-tab-panel" role="tabpanel" data-mig-tab-panel="td-health" hidden style="display:none;">
+      <div id="mig-health-container-{{ tdesign.slug }}" class="mig-card" style="margin:0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <div>
+            <strong>On-Demand Live Data Health Check</strong>
+            <p class="mig-page-subtitle" style="margin:0.15rem 0 0;">Runs a single-pass read-only aggregate scan (capped at {{ di_cfg.max_health_scan_rows }} rows) checking NULL %, distinct counts, Min/Max outliers, trailing spaces, Value-List drift, Orphan FKs, and ValidationRule violations.</p>
+          </div>
+          <button
+            type="button"
+            class="mig-btn mig-btn-primary"
+            hx-get="{{ mount_prefix }}/design/tables/{{ tdesign.slug }}/health"
+            hx-target="#mig-health-container-{{ tdesign.slug }}"
+            hx-swap="innerHTML"
+          >&#129658; Run Data Health Check</button>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

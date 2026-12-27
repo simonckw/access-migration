@@ -3282,6 +3282,412 @@ def parse_reports_ir(
     return reports_out
 
 
+def _split_top_level_commas(text: str) -> list[str]:
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    in_sq = False
+    in_dq = False
+    in_br = False
+    for ch in text:
+        if ch == "'" and not in_dq and not in_br:
+            in_sq = not in_sq
+        elif ch == '"' and not in_sq and not in_br:
+            in_dq = not in_dq
+        elif ch == "[" and not in_sq and not in_dq:
+            in_br = True
+        elif ch == "]" and in_br:
+            in_br = False
+        elif not in_sq and not in_dq and not in_br:
+            if ch == "(":
+                depth += 1
+            elif ch == ")" and depth > 0:
+                depth -= 1
+            elif ch == "," and depth == 0:
+                item = "".join(buf).strip()
+                if item:
+                    parts.append(item)
+                buf = []
+                continue
+        buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def _parse_query_design_ir(
+    raw_sql: str,
+    local_tables: list[dict[str, Any]],
+    saved_query_names: list[str],
+    *,
+    is_action: bool,
+    is_crosstab: bool,
+) -> dict[str, Any]:
+    """Deterministically parse MS Access SQL into a read-only QBE Design Grid IR (tables, joins, columns, sort, criteria)."""
+    sql = raw_sql.strip().rstrip(";").strip()
+    tbl_slug_by_low = {t["legacy_name"].lower(): (t["legacy_name"], t["slug"]) for t in local_tables}
+    qry_slug_by_low = {q.lower(): (q, to_slug(q)) for q in saved_query_names}
+
+    # 1. PARAMETERS [...] Type;
+    parameters: list[dict[str, str]] = []
+    m_param = re.match(r"(?is)^\s*PARAMETERS\s+(.+?);\s*(.*)$", sql)
+    if m_param:
+        for pitem in _split_top_level_commas(m_param.group(1)):
+            mp = re.match(r"^\s*\[?([^\]\s][^\]]*?)\]?\s+([A-Za-z0-9_ ()]+)$", pitem.strip())
+            if mp:
+                parameters.append({"name": mp.group(1).strip(), "type": mp.group(2).strip()})
+            elif pitem.strip():
+                parameters.append({"name": pitem.strip("[] "), "type": "Text"})
+        sql = m_param.group(2).strip()
+
+    is_union = bool(re.search(r"(?i)\bUNION\b", sql))
+    qbe_fallback = is_action or is_crosstab or is_union
+
+    # 2. Extract top-level SELECT / FROM / WHERE / GROUP BY / HAVING / ORDER BY sections
+    is_distinct = bool(re.match(r"(?is)^\s*SELECT\s+DISTINCT(?:ROW)?\b", sql))
+    m_top = re.match(r"(?is)^\s*SELECT\s+(?:DISTINCT(?:ROW)?\s+)?TOP\s+(\d+(?:\s+PERCENT)?)\b", sql)
+    top_clause = m_top.group(1).strip() if m_top else None
+
+    def _find_top_level_kw(s: str, kw_pat: str, start: int = 0) -> re.Match[str] | None:
+        depth = 0
+        in_sq = False
+        in_dq = False
+        in_br = False
+        i = start
+        n = len(s)
+        cre = re.compile(kw_pat, re.I)
+        while i < n:
+            ch = s[i]
+            if ch == "'" and not in_dq and not in_br:
+                in_sq = not in_sq
+            elif ch == '"' and not in_sq and not in_br:
+                in_dq = not in_dq
+            elif ch == "[" and not in_sq and not in_dq:
+                in_br = True
+            elif ch == "]" and in_br:
+                in_br = False
+            elif not in_sq and not in_dq and not in_br:
+                if ch == "(":
+                    depth += 1
+                elif ch == ")" and depth > 0:
+                    depth -= 1
+                elif depth == 0:
+                    m = cre.match(s, i)
+                    if m:
+                        return m
+            i += 1
+        return None
+
+    select_str = ""
+    from_str = ""
+    where_str = ""
+    group_str = ""
+    having_str = ""
+    order_str = ""
+
+    if not qbe_fallback and re.match(r"(?is)^\s*SELECT\b", sql):
+        m_from = _find_top_level_kw(sql, r"\bFROM\b")
+        if m_from:
+            sel_head = sql[: m_from.start()].strip()
+            sel_head = re.sub(r"(?is)^\s*SELECT\s+", "", sel_head)
+            sel_head = re.sub(r"(?is)^DISTINCT(?:ROW)?\s+", "", sel_head)
+            sel_head = re.sub(r"(?is)^TOP\s+\d+(?:\s+PERCENT)?\s+", "", sel_head)
+            select_str = sel_head.strip()
+
+            rest = sql[m_from.end() :]
+            clause_matches: list[tuple[int, int, str]] = []
+            for cname, pat in (
+                ("WHERE", r"\bWHERE\b"),
+                ("GROUP", r"\bGROUP\s+BY\b"),
+                ("HAVING", r"\bHAVING\b"),
+                ("ORDER", r"\bORDER\s+BY\b"),
+            ):
+                cm = _find_top_level_kw(rest, pat)
+                if cm:
+                    clause_matches.append((cm.start(), cm.end(), cname))
+            clause_matches.sort(key=lambda x: x[0])
+
+            from_str = rest[: clause_matches[0][0]].strip() if clause_matches else rest.strip()
+            for idx, (_st, en, cname) in enumerate(clause_matches):
+                nxt = clause_matches[idx + 1][0] if idx + 1 < len(clause_matches) else len(rest)
+                body = rest[en:nxt].strip()
+                if cname == "WHERE":
+                    where_str = body
+                elif cname == "GROUP":
+                    group_str = body
+                elif cname == "HAVING":
+                    having_str = body
+                elif cname == "ORDER":
+                    order_str = body
+        else:
+            qbe_fallback = True
+
+    # 3. Parse FROM / JOIN sources and join edges
+    sources: list[dict[str, Any]] = []
+    seen_sources: set[str] = set()
+    alias_to_name: dict[str, str] = {}
+
+    def _register_source(raw_name: str, alias: str | None = None) -> str:
+        clean = raw_name.strip().strip("[]").strip()
+        low = clean.lower()
+        if low in tbl_slug_by_low:
+            disp, slug = tbl_slug_by_low[low]
+            kind = "table"
+        elif low in qry_slug_by_low:
+            disp, slug = qry_slug_by_low[low]
+            kind = "query"
+        else:
+            disp = clean
+            slug = to_slug(clean)
+            kind = "table"
+        if alias:
+            alias_to_name[alias.strip().strip("[]").lower()] = disp
+        alias_to_name[disp.lower()] = disp
+        if disp.lower() not in seen_sources:
+            seen_sources.add(disp.lower())
+            sources.append(
+                {
+                    "name": disp,
+                    "alias": alias.strip().strip("[]") if alias else disp,
+                    "kind": kind,
+                    "slug": slug,
+                }
+            )
+        return disp
+
+    joins: list[dict[str, str]] = []
+    if from_str:
+        # Strip Access outer parentheses around nested joins for linear scan
+        from_flat = re.sub(r"[()]", " ", from_str)
+        from_flat = re.sub(r"\s+", " ", from_flat).strip()
+        join_split_re = re.compile(
+            r"\b(INNER\s+JOIN|LEFT\s+(?:OUTER\s+)?JOIN|RIGHT\s+(?:OUTER\s+)?JOIN|FULL\s+(?:OUTER\s+)?JOIN|CROSS\s+JOIN)\b",
+            re.I,
+        )
+        tokens = join_split_re.split(from_flat)
+        if len(tokens) == 1:
+            # Comma-separated FROM sources
+            for src_tok in _split_top_level_commas(tokens[0]):
+                m_s = re.match(r"^\s*(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*))(?:\s+(?:AS\s+)?(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*)))?\s*$", src_tok, re.I)
+                if m_s:
+                    _register_source(m_s.group(1) or m_s.group(2), m_s.group(3) or m_s.group(4))
+        else:
+            m_first = re.match(r"^\s*(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*))(?:\s+(?:AS\s+)?(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*)))?", tokens[0], re.I)
+            prev_src = _register_source(m_first.group(1) or m_first.group(2), m_first.group(3) or m_first.group(4)) if m_first else ""
+            idx = 1
+            while idx + 1 < len(tokens):
+                jkw = tokens[idx].upper()
+                jbody = tokens[idx + 1].strip()
+                jtype = "LEFT" if "LEFT" in jkw else ("RIGHT" if "RIGHT" in jkw else ("FULL" if "FULL" in jkw else ("CROSS" if "CROSS" in jkw else "INNER")))
+                m_on = re.split(r"\bON\b", jbody, maxsplit=1, flags=re.I)
+                rhs_part = m_on[0].strip()
+                on_expr = m_on[1].strip() if len(m_on) > 1 else ""
+                m_rhs = re.match(r"^\s*(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*))(?:\s+(?:AS\s+)?(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*)))?", rhs_part, re.I)
+                right_src = _register_source(m_rhs.group(1) or m_rhs.group(2), m_rhs.group(3) or m_rhs.group(4)) if m_rhs else rhs_part
+                # Infer exact left source from ON expression if multiple tables already joined
+                left_src = prev_src
+                m_lref = re.search(r"(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*))\s*\.", on_expr)
+                if m_lref:
+                    cand = (m_lref.group(1) or m_lref.group(2) or "").lower()
+                    if cand in alias_to_name and alias_to_name[cand] != right_src:
+                        left_src = alias_to_name[cand]
+                joins.append(
+                    {
+                        "left_source": left_src,
+                        "right_source": right_src,
+                        "join_type": jtype,
+                        "on_expr": on_expr,
+                    }
+                )
+                prev_src = right_src
+                idx += 2
+
+    # 4. Parse ORDER BY and GROUP BY
+    order_by: list[dict[str, str]] = []
+    order_lookup: dict[str, tuple[str, int]] = {}
+    if order_str:
+        for oidx, oitem in enumerate(_split_top_level_commas(order_str), start=1):
+            m_o = re.match(r"^(.*?)\s+(ASC|DESC)\s*$", oitem.strip(), re.I)
+            o_expr = m_o.group(1).strip() if m_o else oitem.strip()
+            o_dir = m_o.group(2).upper() if m_o else "ASC"
+            order_by.append({"expr": o_expr, "dir": o_dir})
+            norm_k = re.sub(r"[\[\]\s]+", "", o_expr).lower()
+            order_lookup[norm_k] = (o_dir, oidx)
+            if "." in o_expr:
+                order_lookup[re.sub(r"[\[\]\s]+", "", o_expr.rsplit(".", 1)[-1]).lower()] = (o_dir, oidx)
+
+    group_by = [g.strip() for g in _split_top_level_commas(group_str)] if group_str else []
+    group_norm_set = {re.sub(r"[\[\]\s]+", "", g).lower() for g in group_by}
+
+    # 5. Parse SELECT projection columns for QBE grid
+    agg_re = re.compile(r"^\s*(SUM|COUNT|AVG|MIN|MAX|FIRST|LAST)\s*\((.*)\)\s*$", re.I | re.S)
+    qbe_cols: list[dict[str, Any]] = []
+    if select_str:
+        for col_item in _split_top_level_commas(select_str):
+            m_as = re.match(r"^(.*)\s+AS\s+(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*))\s*$", col_item, re.I | re.S)
+            if m_as:
+                expr = m_as.group(1).strip()
+                alias = (m_as.group(2) or m_as.group(3) or "").strip()
+            else:
+                expr = col_item.strip()
+                alias = ""
+
+            src_tbl = ""
+            m_qual = re.match(r"^(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*))\.(\*|\[[^\]]+\]|[A-Za-z_][A-Za-z0-9_]*)$", expr)
+            if m_qual:
+                raw_t = (m_qual.group(1) or m_qual.group(2) or "").strip()
+                src_tbl = alias_to_name.get(raw_t.lower(), raw_t)
+                field_part = m_qual.group(3).strip("[]")
+                if not alias:
+                    alias = field_part
+            else:
+                if not alias:
+                    alias = expr.strip("[]") if re.match(r"^\[[^\]]+\]$", expr) else expr[:48]
+                if len(sources) == 1 and re.match(r"^(\*|\[[^\]]+\]|[A-Za-z_][A-Za-z0-9_]*)$", expr):
+                    src_tbl = sources[0]["name"]
+
+            total_fn: str | None = None
+            m_agg = agg_re.match(expr)
+            if m_agg:
+                total_fn = m_agg.group(1).capitalize()
+            elif group_by:
+                expr_norm = re.sub(r"[\[\]\s]+", "", expr).lower()
+                if expr_norm in group_norm_set:
+                    total_fn = "Group By"
+                else:
+                    total_fn = "Expression"
+
+            sort_dir: str | None = None
+            sort_ord: int | None = None
+            for cand_k in (
+                re.sub(r"[\[\]\s]+", "", expr).lower(),
+                re.sub(r"[\[\]\s]+", "", alias).lower(),
+            ):
+                if cand_k in order_lookup:
+                    sort_dir, sort_ord = order_lookup[cand_k]
+                    break
+
+            qbe_cols.append(
+                {
+                    "field": alias or expr,
+                    "expr": expr,
+                    "source_table": src_tbl or ("(Calculated)" if not m_qual else ""),
+                    "total": total_fn,
+                    "sort": sort_dir,
+                    "sort_order": sort_ord,
+                    "show": True,
+                    "criteria": None,
+                }
+            )
+
+    # Attach simple WHERE criteria onto matching QBE column (or add hidden criteria column)
+    if where_str and not qbe_fallback:
+        where_clauses = re.split(r"\bAND\b", where_str, flags=re.I)
+        for wc in where_clauses:
+            wc_clean = wc.strip().strip("()")
+            m_wc = re.match(
+                r"^(?:(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*))\.)?(?:\[([^\]]+)\]|([A-Za-z_][A-Za-z0-9_]*))\s*(.+)$",
+                wc_clean,
+                re.S,
+            )
+            if not m_wc:
+                continue
+            w_tbl_raw = (m_wc.group(1) or m_wc.group(2) or "").strip()
+            w_col = (m_wc.group(3) or m_wc.group(4) or "").strip()
+            w_pred = m_wc.group(5).strip()
+            matched = next(
+                (c for c in qbe_cols if c["field"].lower() == w_col.lower() or c["expr"].strip("[]").lower().endswith(f".{w_col.lower()}")),
+                None,
+            )
+            if matched:
+                matched["criteria"] = f"{matched['criteria']} AND {w_pred}" if matched["criteria"] else w_pred
+            elif w_col.lower() not in ("not", "exists", "true", "false"):
+                qbe_cols.append(
+                    {
+                        "field": w_col,
+                        "expr": f"{w_tbl_raw}.{w_col}" if w_tbl_raw else w_col,
+                        "source_table": alias_to_name.get(w_tbl_raw.lower(), w_tbl_raw) if w_tbl_raw else (sources[0]["name"] if len(sources) == 1 else ""),
+                        "total": "Where" if group_by else None,
+                        "sort": None,
+                        "sort_order": None,
+                        "show": False,
+                        "criteria": w_pred,
+                    }
+                )
+
+    return {
+        "qbe_parse_fallback": qbe_fallback,
+        "is_distinct": is_distinct,
+        "top_clause": top_clause,
+        "parameters": parameters,
+        "sources": sources,
+        "joins": joins,
+        "columns": qbe_cols,
+        "where_clause": where_str or None,
+        "group_by": group_by,
+        "having_clause": having_str or None,
+        "order_by": order_by,
+    }
+
+
+def _build_where_used_map(
+    local_tables: list[dict[str, Any]],
+    catalog: dict[str, list[dict[str, Any]]],
+) -> dict[str, dict[str, list[dict[str, str]]]]:
+    """Compute reverse dependency ('Where Used') map for every table and saved query."""
+    tbl_by_low = {t["legacy_name"].lower(): t["slug"] for t in local_tables}
+    tbl_by_slug = {t["slug"]: t["slug"] for t in local_tables}
+    qry_by_low = {q["legacy_name"].lower(): q["slug"] for q in catalog.get("queries", [])}
+
+    table_usage: dict[str, list[dict[str, str]]] = {t["slug"]: [] for t in local_tables}
+    query_usage: dict[str, list[dict[str, str]]] = {q["slug"]: [] for q in catalog.get("queries", [])}
+
+    def _add(bucket: dict[str, list[dict[str, str]]], key: str, item: dict[str, str]) -> None:
+        if key not in bucket:
+            return
+        if not any(x["kind"] == item["kind"] and x["slug"] == item["slug"] for x in bucket[key]):
+            bucket[key].append(item)
+
+    # Queries referencing tables or other queries
+    for q in catalog.get("queries", []):
+        q_item = {"kind": "query", "slug": q["slug"], "label": q["label"]}
+        for rt in q.get("referenced_tables", []):
+            tslug = tbl_by_low.get(rt.lower())
+            if tslug:
+                _add(table_usage, tslug, q_item)
+        raw_sql = str(q.get("raw_sql") or "")
+        for other_low, other_slug in qry_by_low.items():
+            if other_slug == q["slug"]:
+                continue
+            if re.search(rf"(?i)\b(?:FROM|JOIN)\s+(?:\[)?{re.escape(other_low)}(?:\])?\b", raw_sql):
+                _add(query_usage, other_slug, q_item)
+
+    # Forms referencing tables or queries
+    for f in catalog.get("forms", []):
+        f_item = {"kind": "form", "slug": f["slug"], "label": f["label"]}
+        rs = str(f.get("record_source") or "").strip().strip("[]").lower()
+        if rs in tbl_by_low:
+            _add(table_usage, tbl_by_low[rs], f_item)
+        elif rs in qry_by_low:
+            _add(query_usage, qry_by_low[rs], f_item)
+        elif f.get("resolved_table_slug") in tbl_by_slug:
+            _add(table_usage, f["resolved_table_slug"], f_item)
+
+    # Reports referencing tables or queries
+    for r in catalog.get("reports", []):
+        r_item = {"kind": "report", "slug": r["slug"], "label": r["label"]}
+        rs = str(r.get("record_source") or "").strip().strip("[]").lower()
+        if rs in tbl_by_low:
+            _add(table_usage, tbl_by_low[rs], r_item)
+        elif rs in qry_by_low:
+            _add(query_usage, qry_by_low[rs], r_item)
+        elif r.get("resolved_table_slug") in tbl_by_slug:
+            _add(table_usage, r["resolved_table_slug"], r_item)
+
+    return {"tables": table_usage, "queries": query_usage}
+
+
 def parse_queries_ir(exports_dir: Path, local_tables: list[dict[str, Any]]) -> list[dict[str, Any]]:
     qdir = exports_dir / "queries"
     if not qdir.is_dir():
@@ -3385,6 +3791,13 @@ def parse_queries_ir(exports_dir: Path, local_tables: list[dict[str, Any]]) -> l
             lane = 2
 
         needs_ai = is_action or is_crosstab or bool(detected_traps) or bool(q_passthrough_connect)
+        design_ir = _parse_query_design_ir(
+            raw_sql,
+            local_tables,
+            saved_query_names,
+            is_action=is_action,
+            is_crosstab=is_crosstab,
+        )
         queries_out.append(
             {
                 "legacy_name": qf.stem,
@@ -3401,6 +3814,7 @@ def parse_queries_ir(exports_dir: Path, local_tables: list[dict[str, Any]]) -> l
                 "needs_ai_review": needs_ai,
                 "raw_sql": raw_sql,
                 "transpiled_sql": sql,
+                "design": design_ir,
                 "min_role": "editor" if is_action else "viewer",
                 "source_file": qf.relative_to(exports_dir).as_posix(),
             }
@@ -3983,6 +4397,33 @@ def build_ir(
         "export_allowed_objects": list(ext_ov.get("export_allowed_objects") or ["*"]),
     }
 
+    default_di_features = {
+        "table_design": True,
+        "query_design": True,
+        "query_active_sql": True,
+        "query_legacy_sql": True,
+        "where_used": True,
+        "live_data_health": True,
+    }
+    di_ov = overrides.get("design_inspector") if isinstance(overrides.get("design_inspector"), dict) else {}
+    di_feats = dict(default_di_features)
+    if isinstance(di_ov.get("features"), dict):
+        for fk, fv in di_ov["features"].items():
+            if fk in di_feats:
+                di_feats[fk] = bool(fv)
+    design_inspector_cfg = {
+        "enabled": bool(di_ov.get("enabled", True)),
+        "min_role": str(di_ov.get("min_role") or "viewer").lower(),
+        "features": di_feats,
+        "live_health_min_role": str(di_ov.get("live_health_min_role") or "editor").lower(),
+        "max_health_scan_rows": int(di_ov.get("max_health_scan_rows", 100000)),
+        "health_timeout_seconds": int(di_ov.get("health_timeout_seconds", 5)),
+        "hide_tables": list(di_ov.get("hide_tables") or []),
+        "hide_queries": list(di_ov.get("hide_queries") or []),
+        "hide_min_max_columns": list(di_ov.get("hide_min_max_columns") or []),
+    }
+    where_used = _build_where_used_map(local_tables, catalog)
+
     document_tabs_enabled = _extract_document_tabs_enabled(exports_dir, overrides)
     nav_pane_cfg = _parse_nav_pane_categories(exports_dir, local_tables, catalog, overrides)
 
@@ -4093,6 +4534,8 @@ def build_ir(
         },
         "nav_pane": nav_pane_cfg,
         "external_data": external_data_cfg,
+        "design_inspector": design_inspector_cfg,
+        "where_used": where_used,
         "tables": local_tables,
         "append_only_columns": append_only_columns,
         "multi_value_fields": mvf_entries,
