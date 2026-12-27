@@ -147,9 +147,14 @@ body {
   text-decoration: none;
 }
 
-.mig-qat-btn:hover {
+.mig-qat-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
+}
+
+.mig-qat-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .mig-qat-zoom {
@@ -334,9 +339,22 @@ body {
   font-weight: 600;
 }
 
-.mig-ribbon-btn:disabled {
-  opacity: 0.45;
-  cursor: default;
+.mig-ribbon-btn:disabled,
+.mig-ribbon-dropdown.is-disabled > .mig-ribbon-btn {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.mig-ribbon-dropdown.is-disabled {
+  cursor: not-allowed;
+}
+
+.mig-ribbon-menu-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: transparent !important;
+  color: var(--mig-text-muted) !important;
 }
 
 .mig-ribbon-dropdown {
@@ -2825,14 +2843,21 @@ button.mig-tab.is-active {
 .mig-sql-pre {
   margin: 0;
   padding: 0.65rem 0.75rem;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #f8fafc !important;
+  color: #000000 !important;
+  border: 1px solid var(--mig-border-subtle);
   border-radius: var(--mig-radius);
-  font-size: 0.79rem;
-  line-height: 1.45;
+  font-size: 0.81rem;
+  line-height: 1.5;
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.mig-sql-pre code {
+  background: transparent !important;
+  color: #000000 !important;
+  padding: 0;
 }
 
 .mig-health-summary {

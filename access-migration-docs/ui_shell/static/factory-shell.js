@@ -166,6 +166,8 @@
     initRibbonState();
     applyStoredZoom();
     syncActiveNavLink();
+    syncCommandStates();
+    window.setTimeout(syncCommandStates, 0);
   });
 
   document.addEventListener("keydown", function (ev) {
@@ -451,6 +453,7 @@
         gridInst._migLastSelRow = clickedRow;
       }, true);
     }
+    window.setTimeout(syncCommandStates, 0);
     return gridInst;
   }
 
@@ -776,6 +779,7 @@
 
     renderDocTabBar();
     syncActiveNavLink();
+    syncCommandStates();
     saveDocTabs();
     return tab;
   }
@@ -898,6 +902,7 @@
         }
         renderDocTabBar();
         syncActiveNavLink();
+        syncCommandStates();
         saveDocTabs();
       }
     } else {
@@ -1131,6 +1136,7 @@
     if (target) {
       ensureTabulatorClasses(target);
     }
+    syncCommandStates();
   });
   document.addEventListener("htmx:pushedIntoHistory", syncActiveNavLink);
   document.addEventListener("htmx:afterSwap", function (ev) {
@@ -1758,6 +1764,7 @@
     }
     grid.on("rowSelectionChanged", function (_data, rows) {
       syncSelBadge(rows);
+      syncCommandStates();
     });
     if (selClearBtn) {
       selClearBtn.addEventListener("click", function () {
@@ -3790,6 +3797,116 @@
     });
   }
 
+  function computeActiveCommandCaps() {
+    const ws = document.getElementById("mig-workspace");
+    const hasWorkspace = !!(ws && !ws.hidden && ws.innerHTML.trim() !== "");
+    if (!hasWorkspace) {
+      return {
+        view_switcher: false,
+        view_datasheet: false,
+        view_design: false,
+        view_sql: false,
+        save: false,
+        refresh: false,
+        sort_filter: false,
+        new_record: false,
+        delete_record: false,
+        bulk_update: false,
+        grid_cols: false,
+        find: false,
+        replace: false,
+        goto: false,
+      };
+    }
+
+    const path = window.location.pathname || "";
+    const activeDesign = ws.querySelector("[data-mig-design-view]");
+    const isDesign = !!activeDesign;
+    const designKind = activeDesign ? (activeDesign.getAttribute("data-design-kind") || "") : "";
+    const isTable = !isDesign && /\/tables\/[^/?#]+/.test(path);
+    const isQuery = !isDesign && /\/queries\/[^/?#]+/.test(path);
+    const isForm = !isDesign && /\/forms\/[^/?#]+/.test(path);
+    const isReport = !isDesign && /\/reports\/[^/?#]+/.test(path);
+    const isRelationships = /\/relationships\b/.test(path);
+    const isExternalData = /\/external-data\b/.test(path);
+    const isMacro = !isDesign && /\/macros\/[^/?#]+/.test(path);
+
+    const gctx = getActiveWorkspaceGrid();
+    const hasGrid = !!gctx;
+    const navBar = ws.querySelector("[data-mig-record-nav-bar]");
+    const hasRecordNav = !!navBar;
+    const canNew = !!(navBar && navBar.querySelector('[data-nav-action="new"]:not([disabled])'));
+    const tableWritable = !!(gctx && gctx.apiUrl && !gctx.grid._migReadOnly && canNew);
+
+    const form = getActiveBoundForm();
+    const hasBoundForm = !!form;
+    const formEditable = !!(form && form.getAttribute("data-can-edit") !== "false");
+    const formAction = (form && form.getAttribute("action")) || "";
+    const formParts = formAction.split("/forms/");
+    const formHasPk = formParts.length >= 2 && formParts[1].indexOf("/") !== -1;
+
+    const isTableOrQuery = isTable || isQuery || (isDesign && (designKind === "tables" || designKind === "queries"));
+    const isQueryContext = isQuery || (isDesign && designKind === "queries");
+
+    return {
+      view_switcher: isTableOrQuery,
+      view_datasheet: isTableOrQuery,
+      view_design: isTableOrQuery,
+      view_sql: isQueryContext,
+      save: formEditable || tableWritable,
+      refresh: isTable || isQuery || isForm || isReport || isDesign || isRelationships,
+      sort_filter: !isDesign && !isReport && !isRelationships && !isExternalData && !isMacro && (
+        hasGrid || !!(navBar && navBar.getAttribute("data-form-base-url"))
+      ),
+      new_record: !isDesign && canNew,
+      delete_record: !isDesign && ((formEditable && formHasPk) || tableWritable),
+      bulk_update: !isDesign && tableWritable,
+      grid_cols: !isDesign && hasGrid,
+      find: !isDesign && !isRelationships && !isExternalData && !isMacro && (hasGrid || hasBoundForm || isReport),
+      replace: !isDesign && (tableWritable || formEditable),
+      goto: !isDesign && (hasGrid || hasRecordNav),
+    };
+  }
+
+  function syncCommandStates() {
+    const caps = computeActiveCommandCaps();
+    document.querySelectorAll("[data-mig-cmd]").forEach(function (el) {
+      const cmd = el.getAttribute("data-mig-cmd");
+      if (!cmd || !Object.prototype.hasOwnProperty.call(caps, cmd)) return;
+      const enabled = !!caps[cmd];
+      if (el.tagName === "DETAILS") {
+        el.classList.toggle("is-disabled", !enabled);
+        if (!enabled) {
+          el.open = false;
+        }
+        const sum = el.querySelector(":scope > summary");
+        if (sum) {
+          sum.setAttribute("aria-disabled", enabled ? "false" : "true");
+          if (!enabled) {
+            sum.setAttribute("tabindex", "-1");
+          } else {
+            sum.removeAttribute("tabindex");
+          }
+        }
+      } else {
+        el.disabled = !enabled;
+        el.setAttribute("aria-disabled", enabled ? "false" : "true");
+      }
+    });
+  }
+
+  document.addEventListener("click", function (ev) {
+    const sum = ev.target && ev.target.closest && ev.target.closest("details[data-mig-cmd].is-disabled > summary");
+    if (sum) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+  }, true);
+
+  window.addEventListener("popstate", function () {
+    window.setTimeout(syncCommandStates, 50);
+  });
+
   function ribbonSwitchDesignView(targetMode) {
     const ws = document.getElementById("mig-workspace");
     const activeDesign = ws && ws.querySelector("[data-mig-design-view]");
@@ -3976,6 +4093,7 @@
     initRelationshipsCanvas: initRelationshipsCanvas,
     resetRelationshipsLayout: resetRelationshipsLayout,
     selectDesignField: selectDesignField,
+    syncCommandStates: syncCommandStates,
     ribbonSwitchDesignView: ribbonSwitchDesignView,
     initQueryJoinDiagram: initQueryJoinDiagram,
     copySqlBlock: copySqlBlock,

@@ -233,6 +233,9 @@ def test_headless_browser_dom_css_htmx_tabulator_smoke(tmp_path: Path) -> None:
             page.wait_for_selector(".mig-acc-subform .tabulator-row", timeout=8000)
             row_cnt = page.locator(".mig-acc-subform .tabulator-row").count()
             assert row_cnt == 2, f"Expected 2 rows in embedded subform, got {row_cnt}"
+            # Contextual Ribbon/QAT on unbound Form: View switcher & QAT Save disabled
+            assert "is-disabled" in (page.locator('details[data-mig-cmd="view_switcher"]').get_attribute("class") or "")
+            assert page.locator('.mig-qat button[data-mig-cmd="save"]').is_disabled()
 
             overflow_issues = page.evaluate(
                 """() => {
@@ -257,6 +260,11 @@ def test_headless_browser_dom_css_htmx_tabulator_smoke(tmp_path: Path) -> None:
             page.goto(f"{base}/tables/tickets", wait_until="networkidle")
             page.wait_for_selector("#grid-tickets .tabulator-row", timeout=8000)
             assert page.locator("#grid-tickets .tabulator-row").count() == 2
+            # Contextual Ribbon/QAT on writable Table: View enabled, SQL View disabled, Save & Bulk Update enabled
+            assert "is-disabled" not in (page.locator('details[data-mig-cmd="view_switcher"]').get_attribute("class") or "")
+            assert page.locator('button[data-mig-cmd="view_sql"]').is_disabled()
+            assert not page.locator('.mig-qat button[data-mig-cmd="save"]').is_disabled()
+            assert not page.locator('button[data-mig-cmd="bulk_update"]').is_disabled()
             nav_link = page.locator('.mig-sidebar a.mig-nav-link[href$="/tables/tickets"] >> visible=true').first
             nav_link.click()
             page.wait_for_timeout(300)
@@ -266,6 +274,10 @@ def test_headless_browser_dom_css_htmx_tabulator_smoke(tmp_path: Path) -> None:
             page.goto(f"{base}/forms/frm_ticket_detail/1", wait_until="networkidle")
             assert page.locator("#field-status_name").input_value() == "In Progress"
             assert page.locator('[contenteditable="true"][data-mig-richtext-for="field-notes"]').count() == 1
+            # Contextual Ribbon/QAT on editable bound Form: View disabled, Save enabled, Bulk Update disabled
+            assert "is-disabled" in (page.locator('details[data-mig-cmd="view_switcher"]').get_attribute("class") or "")
+            assert not page.locator('.mig-qat button[data-mig-cmd="save"]').is_disabled()
+            assert page.locator('button[data-mig-cmd="bulk_update"]').is_disabled()
 
             allow_422 = True
             page.locator("#field-title").fill("")
@@ -281,9 +293,16 @@ def test_headless_browser_dom_css_htmx_tabulator_smoke(tmp_path: Path) -> None:
             rep_txt = page.locator("#mig-workspace").inner_text()
             assert "Export Excel" not in rep_txt
             assert "$16,771" in rep_txt  # 12450.75 + 4320.25 = 16771.00 rounded to 0 decimals!
+            # Contextual Ribbon/QAT on Report: View, Save, Bulk Update, New all disabled
+            assert "is-disabled" in (page.locator('details[data-mig-cmd="view_switcher"]').get_attribute("class") or "")
+            assert page.locator('.mig-qat button[data-mig-cmd="save"]').is_disabled()
+            assert page.locator('button[data-mig-cmd="new_record"]').first.is_disabled()
 
             # Check 5: Design Inspector -> Table Live Data Health + Query Nested JOINs (FIND-079/081)
             page.goto(f"{base}/design/tables/tickets", wait_until="networkidle")
+            assert "is-disabled" not in (page.locator('details[data-mig-cmd="view_switcher"]').get_attribute("class") or "")
+            assert page.locator('button[data-mig-cmd="view_sql"]').is_disabled()
+            assert page.locator('.mig-qat button[data-mig-cmd="save"]').is_disabled()
             page.locator('button[data-mig-tab-target="td-health"]').click()
             page.locator("button", has_text="Run Data Health Check").click()
             page.wait_for_selector(".mig-health-table tbody tr", timeout=8000)
@@ -292,11 +311,26 @@ def test_headless_browser_dom_css_htmx_tabulator_smoke(tmp_path: Path) -> None:
             assert "— (CLOB)" in health_txt
             assert "Required!" not in health_txt
 
-            page.goto(f"{base}/design/queries/qry_tickets_full", wait_until="networkidle")
+            page.goto(f"{base}/design/queries/qry_tickets_full?view=sql", wait_until="networkidle")
+            assert "is-disabled" not in (page.locator('details[data-mig-cmd="view_switcher"]').get_attribute("class") or "")
+            assert not page.locator('button[data-mig-cmd="view_sql"]').is_disabled()
+            assert page.locator('.mig-qat button[data-mig-cmd="save"]').is_disabled()
             join_pills = [el.inner_text().strip() for el in page.locator(".mig-qjoin-legend .mig-badge").all()]
             assert len(join_pills) == 3, f"Expected 3 join pills, got {join_pills}"
             for jp in join_pills:
                 assert jp.upper().count(" ON ") <= 1, f"Stacked ON clauses in pill: {jp}"
+            sql_style = page.evaluate(
+                """() => {
+                    const pre = document.querySelector('.mig-sql-pre');
+                    const code = document.querySelector('.mig-sql-pre code');
+                    return {
+                        bg: pre ? getComputedStyle(pre).backgroundColor : '',
+                        fg: code ? getComputedStyle(code).color : '',
+                    };
+                }"""
+            )
+            assert sql_style["bg"] == "rgb(248, 250, 252)", f"Expected light SQL bg, got {sql_style}"
+            assert sql_style["fg"] == "rgb(0, 0, 0)", f"Expected black SQL text, got {sql_style}"
 
             browser.close()
 

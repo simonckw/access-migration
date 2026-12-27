@@ -7,10 +7,10 @@
   {% set static_prefix = ui_shell_static_prefix | default("/static/ui-shell") %}
   <link rel="stylesheet" href="{{ pico_css_url | default('https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css') }}">
   <link rel="stylesheet" href="{{ tabulator_css_url | default('https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/css/tabulator_simple.min.css') }}">
-  <link rel="stylesheet" href="{{ static_prefix }}/factory-theme.css?v=20261227a">
+  <link rel="stylesheet" href="{{ static_prefix }}/factory-theme.css?v=20261227b">
   <script src="{{ htmx_js_url | default('https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js') }}"></script>
   <script src="{{ tabulator_js_url | default('https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/js/tabulator.min.js') }}"></script>
-  <script src="{{ static_prefix }}/factory-shell.js?v=20261227a"></script>
+  <script src="{{ static_prefix }}/factory-shell.js?v=20261227b"></script>
   {% block head_extra %}{% endblock %}
 </head>
 <body>
@@ -25,8 +25,8 @@
         {% endif %}
         <span class="mig-qat-sep" aria-hidden="true"></span>
         <div class="mig-qat" role="toolbar" aria-label="Quick Access Toolbar">
-          <button type="button" class="mig-qat-btn" title="Save (Ctrl+S)" aria-label="Save" onmousedown="event.preventDefault()" onclick="window.MigShell.ribbonSaveRecord()">&#128190;</button>
-          <button type="button" class="mig-qat-btn" title="Refresh (F5)" aria-label="Refresh" onclick="window.MigShell.ribbonRefresh()">&#8635;</button>
+          <button type="button" class="mig-qat-btn" data-mig-cmd="save" title="Save (Ctrl+S)" aria-label="Save" onmousedown="event.preventDefault()" onclick="window.MigShell.ribbonSaveRecord()">&#128190;</button>
+          <button type="button" class="mig-qat-btn" data-mig-cmd="refresh" title="Refresh (F5)" aria-label="Refresh" onclick="window.MigShell.ribbonRefresh()">&#8635;</button>
           <select
             class="mig-qat-zoom"
             data-mig-zoom-select
@@ -97,13 +97,13 @@
           {% if design_inspector_caps and design_inspector_caps.enabled %}
           <div class="mig-ribbon-group" data-mig-design-view-group>
             <div class="mig-ribbon-group-controls">
-              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu>
-                <summary class="mig-ribbon-btn" title="Switch between Datasheet View and Read-Only Design View">&#128208; View &#9662;</summary>
+              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu data-mig-cmd="view_switcher">
+                <summary class="mig-ribbon-btn" title="Switch between Datasheet View and Read-Only Design View (Tables and Queries)">&#128208; View &#9662;</summary>
                 <div class="mig-ribbon-dropdown-panel" role="menu">
-                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('datasheet')">&#9638; Datasheet View</button>
-                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('design')">&#128208; Design View (Read-Only)</button>
+                  <button type="button" class="mig-ribbon-menu-item" data-mig-cmd="view_datasheet" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('datasheet')">&#9638; Datasheet View</button>
+                  <button type="button" class="mig-ribbon-menu-item" data-mig-cmd="view_design" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('design')">&#128208; Design View (Read-Only)</button>
                   {% if design_inspector_caps.query_sql %}
-                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('sql')">&#128196; SQL View (Queries)</button>
+                  <button type="button" class="mig-ribbon-menu-item" data-mig-cmd="view_sql" onclick="window.MigShell && window.MigShell.ribbonSwitchDesignView('sql')">&#128196; SQL View (Queries)</button>
                   {% endif %}
                 </div>
               </details>
@@ -113,10 +113,10 @@
           {% endif %}
           <div class="mig-ribbon-group">
             <div class="mig-ribbon-group-controls">
-              <button type="button" class="mig-ribbon-btn" title="Sort Ascending on focused column" onclick="window.MigShell.ribbonSort('asc')">A&darr;</button>
-              <button type="button" class="mig-ribbon-btn" title="Sort Descending on focused column" onclick="window.MigShell.ribbonSort('desc')">Z&uarr;</button>
-              <button type="button" class="mig-ribbon-btn" title="Remove Sort" onclick="window.MigShell.ribbonRemoveSort()">Clear Sort</button>
-              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="sort_filter" title="Sort Ascending on focused column" onclick="window.MigShell.ribbonSort('asc')">A&darr;</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="sort_filter" title="Sort Descending on focused column" onclick="window.MigShell.ribbonSort('desc')">Z&uarr;</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="sort_filter" title="Remove Sort" onclick="window.MigShell.ribbonRemoveSort()">Clear Sort</button>
+              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu data-mig-cmd="sort_filter">
                 <summary class="mig-ribbon-btn">Selection &#9662;</summary>
                 <div class="mig-ribbon-dropdown-panel" role="menu">
                   <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('=')">Equals</button>
@@ -131,40 +131,40 @@
                   <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonFilterSelection('not_null')">Is Not Blank</button>
                 </div>
               </details>
-              <button type="button" class="mig-ribbon-btn" title="Toggle active filter on/off" onclick="window.MigShell.ribbonToggleFilter()">&#9906; Toggle</button>
-              <button type="button" class="mig-ribbon-btn" title="Clear all filters" onclick="window.MigShell.ribbonClearFilters()">Clear</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="sort_filter" title="Toggle active filter on/off" onclick="window.MigShell.ribbonToggleFilter()">&#9906; Toggle</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="sort_filter" title="Clear all filters" onclick="window.MigShell.ribbonClearFilters()">Clear</button>
             </div>
             <div class="mig-ribbon-group-label">Sort &amp; Filter</div>
           </div>
 
           <div class="mig-ribbon-group">
             <div class="mig-ribbon-group-controls">
-              <button type="button" class="mig-ribbon-btn" title="Refresh active view (F5)" onclick="window.MigShell.ribbonRefresh()">&#8635; Refresh</button>
-              <button type="button" class="mig-ribbon-btn" title="New record" onclick="window.MigShell.ribbonNewRecord()">+ New</button>
-              <button type="button" class="mig-ribbon-btn" title="Save active record (Ctrl+S)" onmousedown="event.preventDefault()" onclick="window.MigShell.ribbonSaveRecord()">Save</button>
-              <button type="button" class="mig-ribbon-btn" title="Delete selected record" onclick="window.MigShell.ribbonDeleteRecord()">Delete</button>
-              <button type="button" class="mig-ribbon-btn" title="Bulk update selected records" onclick="window.MigShell.openBulkUpdateModal()">Bulk Update</button>
-              <button type="button" id="mig-ribbon-fields-btn" class="mig-ribbon-btn" title="Hide or unhide datasheet fields" data-mig-col-chooser-trigger onclick="window.MigShell.ribbonHideShowFields(this)">Hide / Unhide</button>
-              <button type="button" class="mig-ribbon-btn" title="Freeze or unfreeze focused column" onclick="window.MigShell.ribbonToggleFreezeField()">Freeze</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="refresh" title="Refresh active view (F5)" onclick="window.MigShell.ribbonRefresh()">&#8635; Refresh</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="new_record" title="New record" onclick="window.MigShell.ribbonNewRecord()">+ New</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="save" title="Save active record (Ctrl+S)" onmousedown="event.preventDefault()" onclick="window.MigShell.ribbonSaveRecord()">Save</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="delete_record" title="Delete selected record" onclick="window.MigShell.ribbonDeleteRecord()">Delete</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="bulk_update" title="Bulk update selected records" onclick="window.MigShell.openBulkUpdateModal()">Bulk Update</button>
+              <button type="button" id="mig-ribbon-fields-btn" class="mig-ribbon-btn" data-mig-cmd="grid_cols" title="Hide or unhide datasheet fields" data-mig-col-chooser-trigger onclick="window.MigShell.ribbonHideShowFields(this)">Hide / Unhide</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="grid_cols" title="Freeze or unfreeze focused column" onclick="window.MigShell.ribbonToggleFreezeField()">Freeze</button>
             </div>
             <div class="mig-ribbon-group-label">Records</div>
           </div>
 
           <div class="mig-ribbon-group">
             <div class="mig-ribbon-group-controls">
-              <button type="button" class="mig-ribbon-btn" title="Find text in active object (Ctrl+F)" onclick="window.MigShell.openFindReplaceDialog('find')">&#128269; Find</button>
-              <button type="button" class="mig-ribbon-btn" title="Find and Replace (Ctrl+H)" onclick="window.MigShell.openFindReplaceDialog('replace')">Replace</button>
-              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="find" title="Find text in active object (Ctrl+F)" onclick="window.MigShell.openFindReplaceDialog('find')">&#128269; Find</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="replace" title="Find and Replace (Ctrl+H)" onclick="window.MigShell.openFindReplaceDialog('replace')">Replace</button>
+              <details class="mig-ribbon-dropdown" data-mig-ribbon-menu data-mig-cmd="goto">
                 <summary class="mig-ribbon-btn">Go To &#9662;</summary>
                 <div class="mig-ribbon-dropdown-panel" role="menu">
                   <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('first')">First Record</button>
                   <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('prev')">Previous Record</button>
                   <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('next')">Next Record</button>
                   <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('last')">Last Record</button>
-                  <button type="button" class="mig-ribbon-menu-item" onclick="window.MigShell.ribbonGoTo('new')">New Record</button>
+                  <button type="button" class="mig-ribbon-menu-item" data-mig-cmd="new_record" onclick="window.MigShell.ribbonGoTo('new')">New Record</button>
                 </div>
               </details>
-              <button type="button" class="mig-ribbon-btn" title="Select all visible rows" onclick="window.MigShell.ribbonSelectAll()">Select All</button>
+              <button type="button" class="mig-ribbon-btn" data-mig-cmd="grid_cols" title="Select all visible rows" onclick="window.MigShell.ribbonSelectAll()">Select All</button>
             </div>
             <div class="mig-ribbon-group-label">Find</div>
           </div>
