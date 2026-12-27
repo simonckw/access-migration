@@ -159,9 +159,78 @@ To preserve familiar, non-design MS Access **External Data** ribbon workflows wi
      - **Host Local Folder:** Jailed filesystem store (`Path.resolve()` + strict slug regex) under configurable `server_spec_dir` / `EXTERNAL_DATA_SPEC_DIR`.
      - **Client PC Local Folder:** Browser File System Access API (`showDirectoryPicker()` / `showSaveFilePicker()` on Edge/Chrome) with automatic `.json` upload/download fallback.
 2. **Per-Database Fail-Closed Enable/Disable Configuration:**
-   - Declared in `ir_overrides.json` (`external_data.enabled`, `external_data.functions.<key>`, `import_allowed_tables`, `export_allowed_objects`) and optionally overridden at runtime via `<app_dir>/external_data_config.json` or `EXTERNAL_DATA_CONFIG_PATH` without regenerating code.
-   - **Defaults:** Core functions (`import_excel`, `import_csv`, `export_excel`, `export_csv`, `export_pdf`, `saved_imports`, `saved_exports`) default ON; specialized formats (`import_xml`, `import_html`, `export_xml`, `export_word`, `export_html`, `export_email`) default OFF (opt-in per database).
-   - **Dual Enforcement:** Disabled functions are hidden from the **External Data** Ribbon tab and wizards, **and** direct HTTP calls to disabled functions fail closed with **`HTTP 403 Forbidden`**.
+   - **5-Layer Resolution Precedence (lowest → highest, re-evaluated dynamically on every request via `ui_shell.external_data.load_external_data_config`):**
+     1. Factory defaults (`DEFAULT_EXTERNAL_DATA_CONFIG` in `ui_shell/external_data/config.py`).
+     2. Compiled `ir_overrides.json` → `"external_data"` block (baked into `router_gen.py` `EXTERNAL_DATA_CONFIG` when running `scripts-ref/regenerate_app.py`).
+     3. Runtime `<app_dir>/external_data_config.json` (live hot-reload per request — **no code regeneration or server restart required**).
+     4. Runtime JSON file pointed to by env var `EXTERNAL_DATA_CONFIG_PATH` (highest JSON priority — ideal for Docker/Kubernetes ConfigMap mounts).
+     5. Env var `EXTERNAL_DATA_SPEC_DIR` (overrides `server_spec_dir` directly).
+   - **Accepted Runtime JSON Shapes:** `<app_dir>/external_data_config.json` and `EXTERNAL_DATA_CONFIG_PATH` accept **either** a top-level object (`{"enabled": true, "functions": {...}}`) **or** a wrapped object (`{"external_data": {...}}`). Any omitted key inherits from the previous layer.
+   - **Canonical Configuration JSON Schema (with Factory Defaults):**
+     ```json
+     {
+       "enabled": true,
+       "spec_storage_mode": "hybrid",
+       "server_spec_dir": "./local_specs",
+       "max_import_rows": 10000,
+       "max_export_rows": 50000,
+       "functions": {
+         "import_excel": true,
+         "import_csv": true,
+         "import_xml": false,
+         "import_html": false,
+         "export_excel": true,
+         "export_csv": true,
+         "export_pdf": true,
+         "export_xml": false,
+         "export_word": false,
+         "export_html": false,
+         "export_email": false,
+         "saved_imports": true,
+         "saved_exports": true
+       },
+       "import_allowed_tables": ["*"],
+       "export_allowed_objects": ["*"]
+     }
+     ```
+   - **Configuration Keys & Environment Variables Reference:**
+
+     | Key / Env Var | Type / Values | Default | Behavior |
+     | :--- | :--- | :--- | :--- |
+     | `enabled` | `bool` | `true` | Master kill switch. When `false`, hides the **External Data** Ribbon group and returns `HTTP 403` on all `/external-data/*` routes. |
+     | `spec_storage_mode` | `"hybrid"` \| `"server_folder"` \| `"client_folder"` | `"hybrid"` | Controls where Saved Imports/Exports specs live (`hybrid` = host local folder + browser PC folder/JSON sync; `server_folder` = host local folder only; `client_folder` = browser PC folder/JSON download only). |
+     | `server_spec_dir` | `string` (path) | `"./local_specs"` | Base host directory (relative to `<app_dir>` or absolute) for jailed `<dir>/<app_slug>/saved_{imports,exports}/` files. Overridden by `EXTERNAL_DATA_SPEC_DIR`. |
+     | `max_import_rows` | `int` (>= 1) | `10000` | Maximum parsed data rows accepted per upload staging preview. |
+     | `max_export_rows` | `int` (>= 1) | `50000` | Maximum rows exported per synchronous export request. |
+     | `functions.<key>` | `bool` | Core ON, specialized OFF | Granular toggle for each of the 13 functions (`import_excel`, `import_csv`, `import_xml`, `import_html`, `export_excel`, `export_csv`, `export_pdf`, `export_xml`, `export_word`, `export_html`, `export_email`, `saved_imports`, `saved_exports`). Unknown keys are ignored. |
+     | `import_allowed_tables` | `string[]` | `["*"]` | Wildcard `["*"]` or explicit list of writable table slugs (e.g., `["orders", "order_lines"]`) permitted for import. Read-only tables are always blocked. |
+     | `export_allowed_objects` | `string[]` | `["*"]` | Wildcard `["*"]` or explicit list of table/query/report slugs permitted for export. |
+     | `EXTERNAL_DATA_CONFIG_PATH` | Env var (file path) | *(unset)* | Optional external JSON config file overriding `<app_dir>/external_data_config.json` at runtime. |
+     | `EXTERNAL_DATA_SPEC_DIR` | Env var (dir path) | *(unset)* | Overrides `server_spec_dir` at runtime (e.g., persistent container volume path). |
+     | `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM` | Env vars | *(unset)* / `25` | Optional corporate SMTP relay settings used only when `export_email` is enabled and user submits with SMTP dispatch checked; otherwise uses safe `mailto:` + file download. |
+
+   - **Dual Enforcement & Runtime Diagnostics:** Disabled functions are hidden from the **External Data** Ribbon tab and wizards, **and** direct HTTP calls to disabled functions or unauthorized objects fail closed with **`HTTP 403 Forbidden`**. Authorized users/operators can inspect the live resolved configuration and role-filtered menu at **`GET /apps/<domain>/<slug>/external-data/config`**.
+   - **Saved Task Local-Folder JSON Schema (`<spec_slug>.import.json` / `<spec_slug>.export.json`, max 64 KB):**
+     ```json
+     {
+       "spec_version": "1.0",
+       "kind": "export",
+       "slug": "monthly_summary_csv",
+       "name": "Monthly Summary CSV",
+       "description": "Optional note",
+       "app_slug": "<app_slug>",
+       "object_type": "table",
+       "object_slug": "<object_slug>",
+       "format": "csv",
+       "options": {
+         "delimiter": ",",
+         "encoding": "utf-8-sig",
+         "include_headers": true
+       },
+       "updated_at_utc": "2026-12-27T06:00:00Z",
+       "updated_by": "<username>"
+     }
+     ```
 3. **Single Export Entry Point (No Duplicate View Buttons — `FIND-033`):**
    - Table data grids (`/tables/{slug}`) and report web views (`/reports/{slug}`) **MUST NOT** render duplicate `Export Excel` buttons in their page headers or toolbars because Excel/CSV/PDF exports are consolidated under the **External Data** Ribbon tab (`generate_from_ir.py` omits these buttons; backend `/export.xlsx` endpoints remain available for programmatic/API parity).
 

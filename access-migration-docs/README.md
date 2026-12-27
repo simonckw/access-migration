@@ -167,6 +167,36 @@ To let Antigravity / OpenCode inspect and compare the **live original MS Access 
    ```
 3. Configure Antigravity / OpenCode to connect to `http://127.0.0.1:9000/mcp` and open a **disposable copy** of the original `.accdb`/`.mdb` in Microsoft Access when prompted by the agent. See [docs/04-factory-tooling/05-live-access-ui-parity-windows-mcp.md](docs/04-factory-tooling/05-live-access-ui-parity-windows-mcp.md) and [docs/04-factory-tooling/06-windows-workstation-setup.md](docs/04-factory-tooling/06-windows-workstation-setup.md).
 
+### Step 7b — Optional: Configuring External Data Functions Per Database (`SPEC-04` Sec. 4a)
+
+Every migrated app includes the shared **External Data** Ribbon tab (`ui_shell/external_data/`) with 13 non-design functions (Import: Excel/CSV/XML/HTML; Export: Excel/CSV/PDF/XML/Word/HTML/Email; Saved Imports & Saved Exports stored in local folders with zero DB tables). Core functions (`import_excel`, `import_csv`, `export_excel`, `export_csv`, `export_pdf`, `saved_imports`, `saved_exports`) default **ON**; specialized formats (`import_xml`, `import_html`, `export_xml`, `export_word`, `export_html`, `export_email`) default **OFF** (fail-closed `HTTP 403`).
+
+- **Compile-time defaults:** Edit `"external_data"` in `app/domains/<domain>/<slug>/ir_overrides.json` and run `python3 scripts-ref/regenerate_app.py`.
+- **Runtime toggle (no regeneration or restart required):** Create or edit `app/domains/<domain>/<slug>/external_data_config.json` (or point env var `EXTERNAL_DATA_CONFIG_PATH` to a mounted JSON file) — changes take effect on the next request:
+  ```json
+  {
+    "enabled": true,
+    "spec_storage_mode": "hybrid",
+    "server_spec_dir": "./local_specs",
+    "max_import_rows": 10000,
+    "max_export_rows": 50000,
+    "functions": {
+      "import_excel": true,
+      "import_csv": true,
+      "export_excel": true,
+      "export_csv": true,
+      "export_pdf": true,
+      "export_xml": true,
+      "export_word": false,
+      "saved_imports": true,
+      "saved_exports": true
+    },
+    "import_allowed_tables": ["*"],
+    "export_allowed_objects": ["*"]
+  }
+  ```
+- **Verify active flags & env overrides:** Set `EXTERNAL_DATA_SPEC_DIR` to relocate local saved-spec folders to a persistent volume, and check `GET /apps/<domain>/<slug>/external-data/config` to inspect the live resolved configuration. Full schema and precedence rules are in [SPEC-04 Sec. 4a](docs/03-component-specs/04-forms-datasheets-and-bulk-edits.md).
+
 ### Step 8 — Run All 5 Factory CI Gates & Production Cutover Check (Stage 5)
 
 ```bash
