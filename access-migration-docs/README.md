@@ -258,4 +258,4 @@ Every workspace initialized with `~/access-migration/init-db-project.sh` works a
 - **Live MS Access Parity via `windows-mcp` (`TOOL-05`):** [docs/04-factory-tooling/05-live-access-ui-parity-windows-mcp.md](docs/04-factory-tooling/05-live-access-ui-parity-windows-mcp.md)
 - **Complete Windows Workstation Setup (`TOOL-06`):** [docs/04-factory-tooling/06-windows-workstation-setup.md](docs/04-factory-tooling/06-windows-workstation-setup.md) *(bundled `msaccess_vcs_addin/Version_Control.accda`, `data_exporter/AccessMigrationDataExporter.accda`, WSL2 mirrored networking & `windows-mcp`)*
 - **Findings & Errata Ledger (`OPS-03`):** [docs/06-operations-and-templates/03-findings-and-errata-log.md](docs/06-operations-and-templates/03-findings-and-errata-log.md)
-- **Validate Docs Integrity:** `python3 scripts/validate_doc_frontmatter.py`
+- **Central Factory CI Suite (`FIND-080` / `FIND-082`):** `./scripts/run_factory_ci.sh [--strict]` *(validates docs frontmatter, `ruff` + `mypy` across `ui_shell/` & `scripts/compiler/`, Kitchen-Sink Access corpus E2E, live Oracle 23ai Free runtime integration, and headless Playwright DOM/CSS/HTMX/Tabulator smoke tests under `tests/`)*

@@ -72,6 +72,12 @@ Configure Antigravity's MCP settings to connect to the local `windows-mcp` `stre
 
 ## 2. Agent Verification Protocol During Re-Implementation
 
+### 0. Central Factory Pre-Flight Gate (`FIND-082` — Mandatory Before Live Side-by-Side)
+Live side-by-side validation is for verifying **business-domain and MS Access visual parity**, **not** for discovering first-time Oracle dialect, HTMX, Tabulator, or CSS defects in shared factory code. Whenever any central `ui_shell/` or `scripts/compiler/` module is added or modified, it **must** pass `./scripts/run_factory_ci.sh --strict` first, verifying:
+- **Kitchen-Sink Access Corpus E2E (`tests/test_fresh_scaffold_e2e.py`):** 4 related tables (`CLOB`, `TIMESTAMP`, `CURRENCY`, `BIT`), 4-table nested parenthesized `JOIN`s, `DefaultControl` `NotDefault`, rich-text memos, `ModernChart` + `DecimalPlaces = 0`, `tdmacros/`, and `nav-pane-groups.json`.
+- **Live Oracle 23ai Free Runtime Integration (`tests/test_oracle_runtime_integration.py`):** `CrudEngine`, optimistic locking, `AUDIT_FIELD_LOG`, and `design_inspector` Live Data Health (including `CLOB`, trailing whitespace, and orphan FKs) against `ACCESS_FACTORY_CI_TEST`.
+- **Headless Playwright DOM/CSS/HTMX/Tabulator Smoke Gate (`tests/test_browser_smoke.py`):** Zero `pageerror`/`console.error`/unexpected `HTTP >= 400`, zero `.mig-acc-readonly` overflow/scrollbars, HTMX re-click `.tabulator` retention (`FIND-035`), `422` inline error swap (`FIND-053`), `defaults` hook population, inline SVG charts, and live Design Inspector & Health clicks.
+
 Whenever `windows-mcp` tools are available in a migration session (especially **Stage 4c — Forms & Datasheets**, **Stage 4d — Reports & PDFs**, and **Stage 5 — UAT**):
 
 ### 1. Develop a Structured, Component-Deduplicated Live Parity Validation Plan
@@ -81,14 +87,15 @@ Before launching ad-hoc browser or `windows-mcp` clicks, **author an explicit, s
 - **Deduplication Principle (Test Shared Mechanics Once; Test Unique Logic Exhaustively):**
   - Validate shared framework components **once** on representative objects (e.g., 1–2 representative table grids for `FIND-019` partial filtering, sorting, pagination, inline edit, and External Data Excel round-trip; 1 representative form per layout mode — single-record, hidden-detail split, continuous query-backed, tabbed master-detail — rather than repeating identical CRUD clicks across every generated table).
   - Enumerate and test **every distinct business workflow, custom action route, calculated query/UDF port, RBAC/privilege boundary, validation rule, Table Data Macro, and distinct banded report archetype** so zero functional behavior is skipped.
-- **Recommended 7-Track Plan Structure:**
+- **Recommended 8-Track Plan Structure:**
   1. **Track 1 — Shell, Chrome, Ribbon, QAT, Custom Navigation Pane & ERD:** Verify shared `SPEC-07` chrome, Document Tab Bar, QAT Zoom, External Data menu, and `/relationships` ERD once.
   2. **Track 2 — Startup Flow, Identity/Login & Persisted Preferences:** Verify `AutoExec` / `StartUpForm`, startup dialogs, login/role identity, invalid-submission `422` form preservation, and persisted settings.
   3. **Track 3 — Operational Table Datasheets:** Select 1–2 representative tables exercising rich-text memos, boolean checkboxes, lookups, `FIND-019` substring filtering, Excel download/upload, and schema edge cases (e.g., `FIND-068` empty-PK skips).
   4. **Track 4 — Saved Queries & Calculated Logic:** Probe representative Lane 1–4 queries — especially VBA-UDF-to-CTE ports, `TOP N` (`FETCH FIRST ... WITH TIES`), date-parameterized queries, and string concatenations — comparing exact computed values against live MS Access.
   5. **Track 5 — Distinct Form & Subform Archetypes (Read-Only):** Cover each distinct view mode plus every complex master-detail, tabbed (including VBA late-bound subforms), calculated-field, and unbound form; confirm zero blank columns, accurate record navigation counts, and row-to-detail navigation.
   6. **Track 6 — End-to-End Write Workflows, Validation, RBAC & Concurrency:** Execute every domain state-machine lifecycle (e.g., Create → Approve → Post → Close), privilege-gated action (`403` denied vs. `200` allowed), required-field/`ValidationRule` `422`, optimistic-locking `409 Conflict`, and admin/batch utilities — followed by clean Dev DB re-seeding (`load_access_data.py --truncate --disable-fks --verify`).
-  7. **Track 7 — Banded Reports, Print Preview, Excel & PDF:** Probe every distinct report archetype (e.g., invoice/master-detail, alphabetical group, multi-level category catalog, date-ranged subtotals) across Web, Print Preview, `openpyxl`, and WeasyPrint/Typst PDF against live Access outputs.
+  7. **Track 7 — Banded Reports, Print Preview, Excel & PDF:** Probe every distinct report archetype (e.g., invoice/master-detail, alphabetical group, multi-level category catalog, date-ranged subtotals, `ModernChart` inline SVG, and `DecimalPlaces` rounding) across Web, Print Preview, `openpyxl`, and WeasyPrint/Typst PDF against live Access outputs.
+  8. **Track 8 — External Data, Column Operations & Read-Only Design Inspector / Live Data Health (`FIND-032`/`043`/`079`):** Verify `Home` Ribbon `View ▾` switching, Table Design View + on-demand **Live Data Health** on a table containing `CLOB`/FK columns (confirming real non-null/distinct/Min/Max counts), Query Design View on a multi-table nested-`JOIN` query (confirming accurate join arrows/pills matching MS Access Design View), and External Data export/import gates.
 - **Plan Review & Deliverable:** Present the concise plan (explicitly documenting **in-scope probes**, **deduplicated checks with rationale**, and **approved exclusions**) for user alignment before running write probes, and record final side-by-side results, remediated defects, and approved deviations in `app/domains/<domain>/<slug>/LIVE_ACCESS_PARITY.md`.
 
 ### 2. Ask the User to Open the Original MS Access Database

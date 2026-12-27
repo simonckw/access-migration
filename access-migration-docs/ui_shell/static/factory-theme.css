@@ -1967,14 +1967,24 @@ button.mig-tab.is-active {
 .mig-acc-readonly {
   position: absolute;
   box-sizing: border-box;
-  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  padding: 1px 6px;
   font-size: 12.5px;
+  line-height: 1.25;
   color: #475569;
   background: #f8fafc;
   border: 1px solid #cbd5e1;
   border-radius: 2px;
-  overflow: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   z-index: 4;
+}
+
+.mig-acc-readonly:has([data-mig-aggregate]) {
+  justify-content: flex-end;
+  min-width: max-content;
 }
 
 .mig-acc-btn {

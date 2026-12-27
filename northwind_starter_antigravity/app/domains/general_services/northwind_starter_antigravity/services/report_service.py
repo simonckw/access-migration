@@ -80,17 +80,9 @@ def render_parameterized_report_pdf(
     raw_params: dict[str, Any] | None = None,
 ) -> bytes:
     """Render a WeasyPrint 70.x PDF with SSRF-protected SafeStaticURLFetcher and bound parameters."""
-    from . import report_service_gen as _rsg
-
-    rctx = build_parameterized_report_context(db, report_slug, raw_params=raw_params)
-    tpl = _rsg._PRINT_JINJA.get_template(f"{report_slug}.html")
-    raw_html = tpl.render(report=rctx, app_title=app_title)
-    css_uri = (_rsg._UI_SHELL_STATIC_DIR / "factory-print.css").as_uri()
-    pdf_html = raw_html.replace('href="/static/ui-shell/factory-print.css"', f'href="{css_uri}"')
-    return render_weasyprint_pdf(
-        pdf_html,
-        allowed_roots=[_rsg._PRINT_TEMPLATES_DIR, _rsg._UI_SHELL_STATIC_DIR],
-    )
+    _ = app_title
+    qparams = validate_report_query_params(report_slug, raw_params)
+    return render_report_pdf_bytes(db, report_slug, query_params=qparams or None)
 
 
 def export_parameterized_report_xlsx(

@@ -75,6 +75,19 @@ def _build_rule_violation_predicate(col_expr: Any, rule: str, py_type: str) -> t
     return None, ""
 
 
+def _is_lob_column(col: dict[str, Any], sa_col: Any) -> bool:
+    """Return True for Oracle/OceanBase CLOB/BLOB columns that reject COUNT(DISTINCT) and TRIM()."""
+    ora_t = str(col.get("oracle_type") or "").upper()
+    sa_t = str(col.get("sa_type") or "").upper()
+    type_cls = type(getattr(sa_col, "type", None)).__name__.upper()
+    return (
+        "CLOB" in ora_t
+        or "BLOB" in ora_t
+        or sa_t in ("TEXT", "CLOB", "LARGEBINARY")
+        or type_cls in ("TEXT", "CLOB", "NCLOB", "LARGEBINARY")
+    )
+
+
 def compute_table_health(
     db: Session,
     *,
@@ -119,14 +132,21 @@ def compute_table_health(
         )
         if sa_col is None:
             continue
-        valid_cols.append({**col, "_sa_col": sa_col})
+        is_lob = _is_lob_column(col, sa_col)
+        valid_cols.append({**col, "_sa_col": sa_col, "_is_lob": is_lob})
         prefix = f"c_{len(valid_cols) - 1}"
-        agg_exprs.append(func.count(sa_col).label(f"{prefix}_nn"))
-        agg_exprs.append(func.count(func.distinct(sa_col)).label(f"{prefix}_dist"))
+        if is_lob:
+            # Oracle/OceanBase raises ORA-22849 on COUNT(CLOB) and ORA-00932 on COUNT(DISTINCT CLOB)
+            agg_exprs.append(
+                func.sum(case((sa_col.is_not(None), 1), else_=0)).label(f"{prefix}_nn")
+            )
+        else:
+            agg_exprs.append(func.count(sa_col).label(f"{prefix}_nn"))
+            agg_exprs.append(func.count(func.distinct(sa_col)).label(f"{prefix}_dist"))
         if col["py_type"] in ("int", "Decimal", "float", "datetime") and not cfg.is_min_max_masked(table_slug, attr):
             agg_exprs.append(func.min(sa_col).label(f"{prefix}_min"))
             agg_exprs.append(func.max(sa_col).label(f"{prefix}_max"))
-        if col["py_type"] == "str" and not col.get("is_free_text", False):
+        if not is_lob and col["py_type"] == "str" and not col.get("is_free_text", False):
             # Short/code string trailing-space / whitespace-only detector
             agg_exprs.append(
                 func.sum(
@@ -136,7 +156,7 @@ def compute_table_health(
                     )
                 ).label(f"{prefix}_ws")
             )
-        elif col["py_type"] == "str" and col.get("max_length") and int(col["max_length"]) <= 255:
+        elif not is_lob and col["py_type"] == "str" and col.get("max_length") and int(col["max_length"]) <= 255:
             agg_exprs.append(
                 func.sum(
                     case(
@@ -150,9 +170,24 @@ def compute_table_health(
     if agg_exprs and scanned_rows > 0:
         try:
             res = db.execute(select(*agg_exprs).select_from(src)).mappings().first()
-            agg_row = dict(res) if res else {}
+            agg_row = {str(k).lower(): v for k, v in dict(res).items()} if res else {}
         except SQLAlchemyError:
             agg_row = {}
+            # Safe per-column fallback so one exotic column type never zeroes out the table
+            for idx, col in enumerate(valid_cols):
+                sa_col = col["_sa_col"]
+                prefix = f"c_{idx}"
+                try:
+                    nn_expr = (
+                        func.sum(case((sa_col.is_not(None), 1), else_=0))
+                        if col.get("_is_lob")
+                        else func.count(sa_col)
+                    )
+                    agg_row[f"{prefix}_nn"] = int(
+                        db.execute(select(nn_expr).select_from(src)).scalar_one() or 0
+                    )
+                except SQLAlchemyError:
+                    agg_row[f"{prefix}_nn"] = 0
 
     col_profiles: list[dict[str, Any]] = []
     anomalies: list[dict[str, Any]] = []
@@ -160,12 +195,13 @@ def compute_table_health(
     for idx, col in enumerate(valid_cols):
         attr = col["attr_name"]
         sa_col = col["_sa_col"]
+        is_lob = bool(col.get("_is_lob"))
         prefix = f"c_{idx}"
         nn = int(agg_row.get(f"{prefix}_nn") or 0)
         null_cnt = max(0, scanned_rows - nn)
         null_pct = round((null_cnt / scanned_rows) * 100, 1) if scanned_rows > 0 else 0.0
-        dist_cnt = int(agg_row.get(f"{prefix}_dist") or 0)
-        ws_cnt = int(agg_row.get(f"{prefix}_ws") or 0)
+        dist_disp: int | str = "— (CLOB)" if is_lob else int(agg_row.get(f"{prefix}_dist") or 0)
+        ws_cnt = 0 if is_lob else int(agg_row.get(f"{prefix}_ws") or 0)
 
         if cfg.is_min_max_masked(table_slug, attr):
             min_disp = "[Protected]"
@@ -188,7 +224,7 @@ def compute_table_health(
                 "non_null_count": nn,
                 "null_count": null_cnt,
                 "null_pct": null_pct,
-                "distinct_count": dist_cnt,
+                "distinct_count": dist_disp,
                 "whitespace_issues": ws_cnt,
                 "min_val": min_disp,
                 "max_val": max_disp,

@@ -1,9 +1,10 @@
 """FastAPI APIRouter helper attaching GET /relationships (Read-Only ERD per ASM-05 / FIND-040)."""
 
-from __future__ import annotations
+# NOTE: Intentionally omit `from __future__ import annotations` so FastAPI evaluates
+# local `Annotated[..., Depends(require_viewer)]` annotations eagerly on Python 3.12+.
 
 from collections.abc import Callable
-from typing import Any
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import HTMLResponse
@@ -26,11 +27,12 @@ def attach_relationships_route(
     show_document_tabs: bool = True,
 ) -> None:
     """Mount read-only GET /relationships onto a database module's APIRouter."""
+    ViewerUser = Annotated[Any, Depends(require_viewer)]
 
     @router.get("/relationships", response_class=HTMLResponse)
     def relationships_view(
         request: Request,
-        user: Any = Depends(require_viewer),
+        user: ViewerUser,
     ) -> Response:
         is_htmx = request.headers.get("HX-Request", "").lower() == "true"
         tables_payload = []

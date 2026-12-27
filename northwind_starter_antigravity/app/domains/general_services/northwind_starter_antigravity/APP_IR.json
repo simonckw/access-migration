@@ -1,6 +1,6 @@
 {
   "ir_version": "3.1",
-  "generated_at": "2026-12-19T09:15:58Z",
+  "generated_at": "2026-12-27T09:11:14Z",
   "app": {
     "slug": "northwind_starter_antigravity",
     "display_name": "Northwind Traders Starter Edition 2.5",
@@ -746,6 +746,437 @@
     "export_allowed_objects": [
       "*"
     ]
+  },
+  "design_inspector": {
+    "enabled": true,
+    "min_role": "viewer",
+    "features": {
+      "table_design": true,
+      "query_design": true,
+      "query_active_sql": true,
+      "query_legacy_sql": true,
+      "where_used": true,
+      "live_data_health": true
+    },
+    "live_health_min_role": "editor",
+    "max_health_scan_rows": 100000,
+    "health_timeout_seconds": 5,
+    "hide_tables": [],
+    "hide_queries": [],
+    "hide_min_max_columns": []
+  },
+  "where_used": {
+    "tables": {
+      "customers": [
+        {
+          "kind": "query",
+          "slug": "qry_customer_list",
+          "label": "qryCustomerList"
+        },
+        {
+          "kind": "query",
+          "slug": "qrycbo_customers",
+          "label": "qrycboCustomers"
+        }
+      ],
+      "employees": [
+        {
+          "kind": "query",
+          "slug": "qry_employee_details",
+          "label": "qryEmployeeDetails"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_employee_list",
+          "label": "qryEmployeeList"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_employee_login",
+          "label": "qryEmployeeLogin"
+        },
+        {
+          "kind": "query",
+          "slug": "qrycbo_employees",
+          "label": "qrycboEmployees"
+        },
+        {
+          "kind": "query",
+          "slug": "qryrpt_employee_email_list",
+          "label": "qryrptEmployeeEmailList"
+        },
+        {
+          "kind": "query",
+          "slug": "qryrpt_employee_phone_list",
+          "label": "qryrptEmployeePhoneList"
+        },
+        {
+          "kind": "query",
+          "slug": "qryrpt_sales_by_employee",
+          "label": "qryrptSalesByEmployee"
+        }
+      ],
+      "northwind_features": [
+        {
+          "kind": "form",
+          "slug": "frm_northwind_features",
+          "label": "Northwind Features"
+        }
+      ],
+      "order_details": [
+        {
+          "kind": "query",
+          "slug": "qry_customer_product_summary",
+          "label": "qryCustomerProductSummary"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_distinct_products_this_week",
+          "label": "qryDistinctProductsThisWeek"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_invoice",
+          "label": "qryInvoice"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_order_details",
+          "label": "qryOrderDetails"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_order_total",
+          "label": "qryOrderTotal"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_product_orders",
+          "label": "qryProductOrders"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_sales_sales_rep",
+          "label": "qrySales_SalesRep"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_sales_ytd",
+          "label": "qrySales_YTD"
+        },
+        {
+          "kind": "query",
+          "slug": "qryrpt_sales_by_product",
+          "label": "qryrptSalesByProduct"
+        }
+      ],
+      "order_status": [
+        {
+          "kind": "query",
+          "slug": "qry_order",
+          "label": "qryOrder"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_orders",
+          "label": "qryOrders"
+        },
+        {
+          "kind": "query",
+          "slug": "qrycbo_order_status",
+          "label": "qrycboOrderStatus"
+        }
+      ],
+      "orders": [
+        {
+          "kind": "query",
+          "slug": "qry_active_customers",
+          "label": "qryActiveCustomers"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_distinct_products_this_week",
+          "label": "qryDistinctProductsThisWeek"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_invoice",
+          "label": "qryInvoice"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_order",
+          "label": "qryOrder"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_sales_sales_rep",
+          "label": "qrySales_SalesRep"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_sales_ytd",
+          "label": "qrySales_YTD"
+        },
+        {
+          "kind": "query",
+          "slug": "qryrpt_sales_by_employee",
+          "label": "qryrptSalesByEmployee"
+        }
+      ],
+      "products": [
+        {
+          "kind": "query",
+          "slug": "qry_customer_product_summary",
+          "label": "qryCustomerProductSummary"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_invoice",
+          "label": "qryInvoice"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_product_detail",
+          "label": "qryProductDetail"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_product_orders",
+          "label": "qryProductOrders"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_products",
+          "label": "qryProducts"
+        },
+        {
+          "kind": "query",
+          "slug": "qrycbo_products",
+          "label": "qrycboProducts"
+        },
+        {
+          "kind": "query",
+          "slug": "qryrpt_sales_by_product",
+          "label": "qryrptSalesByProduct"
+        }
+      ],
+      "system_settings": [
+        {
+          "kind": "query",
+          "slug": "qry_system_settings",
+          "label": "qrySystemSettings"
+        }
+      ],
+      "welcome": [
+        {
+          "kind": "form",
+          "slug": "frm_about",
+          "label": "About Northwind Starter Edition"
+        },
+        {
+          "kind": "form",
+          "slug": "frm_welcome",
+          "label": "Welcome!"
+        }
+      ]
+    },
+    "queries": {
+      "qry_active_customers": [],
+      "qry_customer_list": [
+        {
+          "kind": "form",
+          "slug": "frm_customer_detail",
+          "label": "Customer Details"
+        },
+        {
+          "kind": "form",
+          "slug": "frm_customer_list",
+          "label": "Customer List"
+        }
+      ],
+      "qry_customer_product_summary": [
+        {
+          "kind": "form",
+          "slug": "sfrm_customer_detail_product_list",
+          "label": "sfrmCustomerDetail_ProductList"
+        }
+      ],
+      "qry_distinct_products_this_week": [
+        {
+          "kind": "query",
+          "slug": "qry_products",
+          "label": "qryProducts"
+        }
+      ],
+      "qry_employee_details": [
+        {
+          "kind": "form",
+          "slug": "frm_employee_detail",
+          "label": "Employee Details"
+        }
+      ],
+      "qry_employee_list": [],
+      "qry_employee_login": [
+        {
+          "kind": "form",
+          "slug": "frm_credentials",
+          "label": "Login - New User"
+        }
+      ],
+      "qry_invoice": [
+        {
+          "kind": "report",
+          "slug": "rpt_invoice",
+          "label": "rptInvoice"
+        }
+      ],
+      "qry_order": [
+        {
+          "kind": "form",
+          "slug": "frm_order_details",
+          "label": "Order Details"
+        }
+      ],
+      "qry_order_details": [
+        {
+          "kind": "form",
+          "slug": "sfrm_order_details",
+          "label": "sfrmOrderDetails"
+        }
+      ],
+      "qry_order_total": [
+        {
+          "kind": "query",
+          "slug": "qry_orders",
+          "label": "qryOrders"
+        }
+      ],
+      "qry_orders": [
+        {
+          "kind": "query",
+          "slug": "qry_orders_most_recent_customer",
+          "label": "qryOrders_MostRecent_Customer"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_orders_most_recent_employee",
+          "label": "qryOrders_MostRecent_Employee"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_orders_most_recent_modified_on",
+          "label": "qryOrders_MostRecent_ModifiedOn"
+        },
+        {
+          "kind": "query",
+          "slug": "qry_orders_most_recent_order_date",
+          "label": "qryOrders_MostRecent_OrderDate"
+        },
+        {
+          "kind": "form",
+          "slug": "sfrm_customer_detail_order_list",
+          "label": "sfrmCustomerDetail_OrderList"
+        },
+        {
+          "kind": "form",
+          "slug": "sfrm_employee_detail_order_list",
+          "label": "sfrmEmployeeDetail_OrderList"
+        },
+        {
+          "kind": "form",
+          "slug": "sfrm_main_menu_order_list",
+          "label": "Order List"
+        },
+        {
+          "kind": "form",
+          "slug": "sfrm_orders_by_customer",
+          "label": "sfrmOrders_ByCustomer"
+        }
+      ],
+      "qry_orders_most_recent_customer": [],
+      "qry_orders_most_recent_employee": [],
+      "qry_orders_most_recent_modified_on": [],
+      "qry_orders_most_recent_order_date": [
+        {
+          "kind": "form",
+          "slug": "sfrm_orders_most_recent",
+          "label": "sfrmOrders_MostRecent"
+        }
+      ],
+      "qry_product_detail": [
+        {
+          "kind": "form",
+          "slug": "frm_product_detail",
+          "label": "Product Details"
+        }
+      ],
+      "qry_product_orders": [
+        {
+          "kind": "form",
+          "slug": "sfrm_product_detail_order_list",
+          "label": "sfrmProductDetail_OrderList"
+        }
+      ],
+      "qry_products": [
+        {
+          "kind": "form",
+          "slug": "sfrm_main_menu_product_list",
+          "label": "Product List"
+        }
+      ],
+      "qry_sales_sales_rep": [],
+      "qry_sales_ytd": [],
+      "qry_system_settings": [
+        {
+          "kind": "form",
+          "slug": "sfrm_admin_internet_orders",
+          "label": "sfrmAdmin_InternetOrders"
+        },
+        {
+          "kind": "form",
+          "slug": "sfrm_admin_system_settings",
+          "label": "sfrmAdmin_SystemSettings"
+        }
+      ],
+      "qrycbo_customers": [],
+      "qrycbo_employees": [],
+      "qrycbo_order_status": [],
+      "qrycbo_products": [],
+      "qryrpt_employee_email_list": [
+        {
+          "kind": "report",
+          "slug": "rpt_employee_email_list",
+          "label": "Northwoind Employee Email List"
+        }
+      ],
+      "qryrpt_employee_phone_list": [
+        {
+          "kind": "report",
+          "slug": "rpt_employee_phone_list",
+          "label": "Northwoind Employee Phone List"
+        }
+      ],
+      "qryrpt_sales_by_employee": [
+        {
+          "kind": "report",
+          "slug": "rpt_sales_by_employee",
+          "label": "Monthly Sales By Employee"
+        }
+      ],
+      "qryrpt_sales_by_product": [
+        {
+          "kind": "report",
+          "slug": "rpt_sales_by_product",
+          "label": "Monthly Sales By Product"
+        },
+        {
+          "kind": "report",
+          "slug": "rpt_sales_by_product_quarterly",
+          "label": "Quarterly Sales By Product"
+        }
+      ]
+    }
   },
   "tables": [
     {
@@ -4624,6 +5055,39 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Orders.CustomerID\nFROM\n  Orders\nWHERE\n  (\n    (\n      (Orders.StatusID) <> 1\n    )\n  )\nGROUP BY\n  Orders.CustomerID;",
         "transpiled_sql": "SELECT\n  ORDERS.CUSTOMER_ID\nFROM\n  ORDERS\nWHERE\n  (\n    (\n      (ORDERS.STATUS_ID) <> 1\n    )\n  )\nGROUP BY\n  ORDERS.CUSTOMER_ID",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "CustomerID",
+              "expr": "Orders.CustomerID",
+              "source_table": "Orders",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": "(\n    (\n      (Orders.StatusID) <> 1\n    )\n  )",
+          "group_by": [
+            "Orders.CustomerID"
+          ],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryActiveCustomers.sql"
       },
@@ -4647,6 +5111,232 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT\n  Customers.CustomerID,\n  Customers.CustomerName,\n  Customers.Address,\n  Customers.City,\n  Customers.State,\n  Customers.Zip,\n  Customers.BusinessPhone,\n  Customers.PrimaryContactLastName,\n  Customers.PrimaryContactFirstName,\n  Customers.PrimaryContactJobTitle,\n  Customers.PrimaryContactEmailAddress,\n  Trim$(\n    [Customers]![PrimaryContactFirstName] & \" \" & [Customers]![PrimaryContactLastName]\n  ) AS PrimaryContact,\n  [Address] & Space(2)& [City] & \", \" & [State] & Space(2)& [Zip] AS BusinessAddress,\n  Customers.Notes,\n  Customers.Website,\n  Customers.AddedBy,\n  Customers.AddedOn,\n  Customers.ModifiedBy,\n  Customers.ModifiedOn,\n  PlainText([Notes]) AS PlainTextNotes\nFROM\n  Customers\nORDER BY\n  Customers.CustomerName;",
         "transpiled_sql": "SELECT\n  CUSTOMERS.CUSTOMER_ID,\n  CUSTOMERS.CUSTOMER_NAME,\n  CUSTOMERS.Address,\n  CUSTOMERS.City,\n  CUSTOMERS.State,\n  CUSTOMERS.Zip,\n  CUSTOMERS.BUSINESS_PHONE,\n  CUSTOMERS.PRIMARY_CONTACT_LAST_NAME,\n  CUSTOMERS.PRIMARY_CONTACT_FIRST_NAME,\n  CUSTOMERS.PRIMARY_CONTACT_JOB_TITLE,\n  CUSTOMERS.PRIMARY_CONTACT_EMAIL_ADDRESS,\n  Trim$(\n    CUSTOMERS!PRIMARY_CONTACT_FIRST_NAME & \" \" & CUSTOMERS!PRIMARY_CONTACT_LAST_NAME\n  ) AS PrimaryContact,\n  ADDRESS & Space(2)& CITY & \", \" & STATE & Space(2)& ZIP AS BusinessAddress,\n  CUSTOMERS.Notes,\n  CUSTOMERS.Website,\n  CUSTOMERS.ADDED_BY,\n  CUSTOMERS.ADDED_ON,\n  CUSTOMERS.MODIFIED_BY,\n  CUSTOMERS.MODIFIED_ON,\n  PlainText(NOTES) AS PlainTextNotes\nFROM\n  CUSTOMERS\nORDER BY\n  CUSTOMERS.CUSTOMER_NAME",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Customers",
+              "alias": "Customers",
+              "kind": "table",
+              "slug": "customers"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "CustomerID",
+              "expr": "Customers.CustomerID",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "CustomerName",
+              "expr": "Customers.CustomerName",
+              "source_table": "Customers",
+              "total": null,
+              "sort": "ASC",
+              "sort_order": 1,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Address",
+              "expr": "Customers.Address",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "City",
+              "expr": "Customers.City",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "State",
+              "expr": "Customers.State",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Zip",
+              "expr": "Customers.Zip",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "BusinessPhone",
+              "expr": "Customers.BusinessPhone",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PrimaryContactLastName",
+              "expr": "Customers.PrimaryContactLastName",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PrimaryContactFirstName",
+              "expr": "Customers.PrimaryContactFirstName",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PrimaryContactJobTitle",
+              "expr": "Customers.PrimaryContactJobTitle",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PrimaryContactEmailAddress",
+              "expr": "Customers.PrimaryContactEmailAddress",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PrimaryContact",
+              "expr": "Trim$(\n    [Customers]![PrimaryContactFirstName] & \" \" & [Customers]![PrimaryContactLastName]\n  )",
+              "source_table": "(Calculated)",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "BusinessAddress",
+              "expr": "[Address] & Space(2)& [City] & \", \" & [State] & Space(2)& [Zip]",
+              "source_table": "(Calculated)",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Notes",
+              "expr": "Customers.Notes",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Website",
+              "expr": "Customers.Website",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "AddedBy",
+              "expr": "Customers.AddedBy",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "AddedOn",
+              "expr": "Customers.AddedOn",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ModifiedBy",
+              "expr": "Customers.ModifiedBy",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ModifiedOn",
+              "expr": "Customers.ModifiedOn",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PlainTextNotes",
+              "expr": "PlainText([Notes])",
+              "source_table": "(Calculated)",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Customers.CustomerName",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryCustomerList.sql"
       },
@@ -4670,6 +5360,126 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT\n  Orders.CustomerID,\n  Products.ProductID,\n  Products.ProductName,\n  Sum(OrderDetails.Quantity) AS Quantity,\n  Count(Orders.OrderID) AS OrderCount,\n  Min(\n    DateValue([OrderDate])\n  ) AS FirstOrdered,\n  Max(\n    DateValue([OrderDate])\n  ) AS LastOrdered\nFROM\n  Products\n  INNER JOIN (\n    Orders\n    INNER JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID\n  ) ON Products.ProductID = OrderDetails.ProductID\nGROUP BY\n  Orders.CustomerID,\n  Products.ProductID,\n  Products.ProductName;",
         "transpiled_sql": "SELECT\n  ORDERS.CUSTOMER_ID,\n  PRODUCTS.PRODUCT_ID,\n  PRODUCTS.PRODUCT_NAME,\n  Sum(ORDER_DETAILS.Quantity) AS Quantity,\n  Count(ORDERS.ORDER_ID) AS OrderCount,\n  Min(\n    DateValue(ORDER_DATE)\n  ) AS FirstOrdered,\n  Max(\n    DateValue(ORDER_DATE)\n  ) AS LastOrdered\nFROM\n  PRODUCTS\n  INNER JOIN (\n    ORDERS\n    INNER JOIN ORDER_DETAILS ON ORDERS.ORDER_ID = ORDER_DETAILS.ORDER_ID\n  ) ON PRODUCTS.PRODUCT_ID = ORDER_DETAILS.PRODUCT_ID\nGROUP BY\n  ORDERS.CUSTOMER_ID,\n  PRODUCTS.PRODUCT_ID,\n  PRODUCTS.PRODUCT_NAME",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Products",
+              "alias": "Products",
+              "kind": "table",
+              "slug": "products"
+            },
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            },
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "Orders",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Orders.OrderID = OrderDetails.OrderID"
+            },
+            {
+              "left_source": "Products",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Products.ProductID = OrderDetails.ProductID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "CustomerID",
+              "expr": "Orders.CustomerID",
+              "source_table": "Orders",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductID",
+              "expr": "Products.ProductID",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductName",
+              "expr": "Products.ProductName",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Quantity",
+              "expr": "Sum(OrderDetails.Quantity)",
+              "source_table": "(Calculated)",
+              "total": "Sum",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "OrderCount",
+              "expr": "Count(Orders.OrderID)",
+              "source_table": "(Calculated)",
+              "total": "Count",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FirstOrdered",
+              "expr": "Min(\n    DateValue([OrderDate])\n  )",
+              "source_table": "(Calculated)",
+              "total": "Min",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "LastOrdered",
+              "expr": "Max(\n    DateValue([OrderDate])\n  )",
+              "source_table": "(Calculated)",
+              "total": "Max",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [
+            "Orders.CustomerID",
+            "Products.ProductID",
+            "Products.ProductName"
+          ],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryCustomerProductSummary.sql"
       },
@@ -4693,6 +5503,50 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT DISTINCT\n  Orders.OrderID\nFROM\n  Orders\n  LEFT JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID\nWHERE\n  (\n    (\n      (\n        Year([OrderDate])\n      ) = Year(\n        Date()\n      )\n    )\n    AND (\n      (\n        Format([OrderDate], \"ww\")\n      ) = Format(\n        Date(),\n        \"ww\"\n      )\n    )\n  );",
         "transpiled_sql": "SELECT DISTINCT\n  ORDERS.ORDER_ID\nFROM\n  ORDERS\n  LEFT JOIN ORDER_DETAILS ON ORDERS.ORDER_ID = ORDER_DETAILS.ORDER_ID\nWHERE\n  (\n    (\n      (\n        Year(ORDER_DATE)\n      ) = Year(\n        CURRENT_DATE\n      )\n    )\n    AND (\n      (\n        Format(ORDER_DATE, \"ww\")\n      ) = Format(\n        CURRENT_DATE,\n        \"ww\"\n      )\n    )\n  )",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": true,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            },
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "Orders",
+              "right_source": "OrderDetails",
+              "join_type": "LEFT",
+              "on_expr": "Orders.OrderID = OrderDetails.OrderID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "OrderID",
+              "expr": "Orders.OrderID",
+              "source_table": "Orders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": "(\n    (\n      (\n        Year([OrderDate])\n      ) = Year(\n        Date()\n      )\n    )\n    AND (\n      (\n        Format([OrderDate], \"ww\")\n      ) = Format(\n        Date(),\n        \"ww\"\n      )\n    )\n  )",
+          "group_by": [],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryDistinctProductsThisWeek.sql"
       },
@@ -4713,6 +5567,42 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Employees.*\nFROM\n  Employees\nORDER BY\n  Employees.FullNameLNFN;",
         "transpiled_sql": "SELECT\n  EMPLOYEES.*\nFROM\n  EMPLOYEES\nORDER BY\n  EMPLOYEES.FULL_NAME_LNFN",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "Employees.*",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Employees.FullNameLNFN",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryEmployeeDetails.sql"
       },
@@ -4733,6 +5623,112 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Employees.EmployeeID,\n  Employees.LastName,\n  Employees.FirstName,\n  Employees.FullNameFNLN,\n  Employees.EmailAddress,\n  Employees.JobTitle,\n  Employees.PrimaryPhone,\n  Employees.Title\nFROM\n  Employees\nORDER BY\n  Employees.FullNameFNLN;",
         "transpiled_sql": "SELECT\n  EMPLOYEES.EMPLOYEE_ID,\n  EMPLOYEES.LAST_NAME,\n  EMPLOYEES.FIRST_NAME,\n  EMPLOYEES.FULL_NAME_FNLN,\n  EMPLOYEES.EMAIL_ADDRESS,\n  EMPLOYEES.JOB_TITLE,\n  EMPLOYEES.PRIMARY_PHONE,\n  EMPLOYEES.Title\nFROM\n  EMPLOYEES\nORDER BY\n  EMPLOYEES.FULL_NAME_FNLN",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "EmployeeID",
+              "expr": "Employees.EmployeeID",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "LastName",
+              "expr": "Employees.LastName",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FirstName",
+              "expr": "Employees.FirstName",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameFNLN",
+              "expr": "Employees.FullNameFNLN",
+              "source_table": "Employees",
+              "total": null,
+              "sort": "ASC",
+              "sort_order": 1,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "EmailAddress",
+              "expr": "Employees.EmailAddress",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "JobTitle",
+              "expr": "Employees.JobTitle",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PrimaryPhone",
+              "expr": "Employees.PrimaryPhone",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Title",
+              "expr": "Employees.Title",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Employees.FullNameFNLN",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryEmployeeList.sql"
       },
@@ -4753,6 +5749,107 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Employees.EmployeeID,\n  Employees.FirstName,\n  Employees.LastName,\n  Employees.EmailAddress,\n  Employees.JobTitle,\n  Employees.WindowsUserName,\n  Employees.FullNameLNFN,\n  Employees.FullNameFNLN\nFROM\n  Employees;",
         "transpiled_sql": "SELECT\n  EMPLOYEES.EMPLOYEE_ID,\n  EMPLOYEES.FIRST_NAME,\n  EMPLOYEES.LAST_NAME,\n  EMPLOYEES.EMAIL_ADDRESS,\n  EMPLOYEES.JOB_TITLE,\n  EMPLOYEES.WINDOWS_USER_NAME,\n  EMPLOYEES.FULL_NAME_LNFN,\n  EMPLOYEES.FULL_NAME_FNLN\nFROM\n  EMPLOYEES",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "EmployeeID",
+              "expr": "Employees.EmployeeID",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FirstName",
+              "expr": "Employees.FirstName",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "LastName",
+              "expr": "Employees.LastName",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "EmailAddress",
+              "expr": "Employees.EmailAddress",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "JobTitle",
+              "expr": "Employees.JobTitle",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "WindowsUserName",
+              "expr": "Employees.WindowsUserName",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameLNFN",
+              "expr": "Employees.FullNameLNFN",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameFNLN",
+              "expr": "Employees.FullNameFNLN",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryEmployeeLogin.sql"
       },
@@ -4775,6 +5872,196 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Customers.CustomerName,\n  Customers.Address,\n  Customers.City,\n  Customers.State,\n  Customers.Zip,\n  Orders.*,\n  Employees.FullNameFNLN AS SalesPerson,\n  OrderDetails.ProductID,\n  OrderDetails.Quantity,\n  OrderDetails.UnitPrice,\n  Products.ProductCode,\n  Products.ProductName\nFROM\n  Products\n  INNER JOIN (\n    (\n      Employees\n      INNER JOIN (\n        Customers\n        INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID\n      ) ON Employees.EmployeeID = Orders.EmployeeID\n    )\n    INNER JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID\n  ) ON Products.ProductID = OrderDetails.ProductID;",
         "transpiled_sql": "SELECT\n  CUSTOMERS.CUSTOMER_NAME,\n  CUSTOMERS.Address,\n  CUSTOMERS.City,\n  CUSTOMERS.State,\n  CUSTOMERS.Zip,\n  ORDERS.*,\n  EMPLOYEES.FULL_NAME_FNLN AS SalesPerson,\n  ORDER_DETAILS.PRODUCT_ID,\n  ORDER_DETAILS.Quantity,\n  ORDER_DETAILS.UNIT_PRICE,\n  PRODUCTS.PRODUCT_CODE,\n  PRODUCTS.PRODUCT_NAME\nFROM\n  PRODUCTS\n  INNER JOIN (\n    (\n      EMPLOYEES\n      INNER JOIN (\n        CUSTOMERS\n        INNER JOIN ORDERS ON CUSTOMERS.CUSTOMER_ID = ORDERS.CUSTOMER_ID\n      ) ON EMPLOYEES.EMPLOYEE_ID = ORDERS.EMPLOYEE_ID\n    )\n    INNER JOIN ORDER_DETAILS ON ORDERS.ORDER_ID = ORDER_DETAILS.ORDER_ID\n  ) ON PRODUCTS.PRODUCT_ID = ORDER_DETAILS.PRODUCT_ID",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Products",
+              "alias": "Products",
+              "kind": "table",
+              "slug": "products"
+            },
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            },
+            {
+              "name": "Customers",
+              "alias": "Customers",
+              "kind": "table",
+              "slug": "customers"
+            },
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            },
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "Customers",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "Customers.CustomerID = Orders.CustomerID"
+            },
+            {
+              "left_source": "Employees",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "Employees.EmployeeID = Orders.EmployeeID"
+            },
+            {
+              "left_source": "Orders",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Orders.OrderID = OrderDetails.OrderID"
+            },
+            {
+              "left_source": "Products",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Products.ProductID = OrderDetails.ProductID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "CustomerName",
+              "expr": "Customers.CustomerName",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Address",
+              "expr": "Customers.Address",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "City",
+              "expr": "Customers.City",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "State",
+              "expr": "Customers.State",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Zip",
+              "expr": "Customers.Zip",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "*",
+              "expr": "Orders.*",
+              "source_table": "Orders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "SalesPerson",
+              "expr": "Employees.FullNameFNLN",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductID",
+              "expr": "OrderDetails.ProductID",
+              "source_table": "OrderDetails",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Quantity",
+              "expr": "OrderDetails.Quantity",
+              "source_table": "OrderDetails",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "UnitPrice",
+              "expr": "OrderDetails.UnitPrice",
+              "source_table": "OrderDetails",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductCode",
+              "expr": "Products.ProductCode",
+              "source_table": "Products",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductName",
+              "expr": "Products.ProductName",
+              "source_table": "Products",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryInvoice.sql"
       },
@@ -4796,6 +6083,65 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Orders.*,\n  OrderStatus.StatusName\nFROM\n  OrderStatus\n  INNER JOIN Orders ON OrderStatus.StatusID = Orders.StatusID\nORDER BY\n  Orders.OrderID;",
         "transpiled_sql": "SELECT\n  ORDERS.*,\n  ORDER_STATUS.STATUS_NAME\nFROM\n  ORDER_STATUS\n  INNER JOIN ORDERS ON ORDER_STATUS.STATUS_ID = ORDERS.STATUS_ID\nORDER BY\n  ORDERS.ORDER_ID",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "OrderStatus",
+              "alias": "OrderStatus",
+              "kind": "table",
+              "slug": "order_status"
+            },
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "OrderStatus",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "OrderStatus.StatusID = Orders.StatusID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "Orders.*",
+              "source_table": "Orders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "StatusName",
+              "expr": "OrderStatus.StatusName",
+              "source_table": "OrderStatus",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Orders.OrderID",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryOrder.sql"
       },
@@ -4816,6 +6162,42 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  OrderDetails.*\nFROM\n  OrderDetails\nORDER BY\n  OrderDetails.OrderDetailID;",
         "transpiled_sql": "SELECT\n  ORDER_DETAILS.*\nFROM\n  ORDER_DETAILS\nORDER BY\n  ORDER_DETAILS.ORDER_DETAIL_ID",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "OrderDetails.*",
+              "source_table": "OrderDetails",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "OrderDetails.OrderDetailID",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryOrderDetails.sql"
       },
@@ -4836,6 +6218,49 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  OrderDetails.OrderID,\n  Sum([Quantity] * [UnitPrice]) AS OrderTotal\nFROM\n  OrderDetails\nGROUP BY\n  OrderDetails.OrderID;",
         "transpiled_sql": "SELECT\n  ORDER_DETAILS.ORDER_ID,\n  Sum(QUANTITY * UNIT_PRICE) AS OrderTotal\nFROM\n  ORDER_DETAILS\nGROUP BY\n  ORDER_DETAILS.ORDER_ID",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "OrderID",
+              "expr": "OrderDetails.OrderID",
+              "source_table": "OrderDetails",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "OrderTotal",
+              "expr": "Sum([Quantity] * [UnitPrice])",
+              "source_table": "(Calculated)",
+              "total": "Sum",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [
+            "OrderDetails.OrderID"
+          ],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryOrderTotal.sql"
       },
@@ -4859,6 +6284,141 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT\n  Orders.*,\n  qrycboEmployees.FullNameFNLN,\n  Customers.CustomerName,\n  OrderStatus.StatusName,\n  qryOrderTotal.OrderTotal,\n  PlainText([Orders].[Notes]) AS PlainTextNotes\nFROM\n  OrderStatus\n  INNER JOIN (\n    Customers\n    INNER JOIN (\n      qrycboEmployees\n      INNER JOIN (\n        Orders\n        LEFT JOIN qryOrderTotal ON Orders.OrderID = qryOrderTotal.OrderID\n      ) ON qrycboEmployees.EmployeeID = Orders.EmployeeID\n    ) ON Customers.CustomerID = Orders.CustomerID\n  ) ON OrderStatus.StatusID = Orders.StatusID\nORDER BY\n  Orders.OrderID DESC;",
         "transpiled_sql": "SELECT\n  ORDERS.*,\n  qrycboEmployees.FULL_NAME_FNLN,\n  CUSTOMERS.CUSTOMER_NAME,\n  ORDER_STATUS.STATUS_NAME,\n  qryOrderTotal.OrderTotal,\n  PlainText(ORDERS.NOTES) AS PlainTextNotes\nFROM\n  ORDER_STATUS\n  INNER JOIN (\n    CUSTOMERS\n    INNER JOIN (\n      qrycboEmployees\n      INNER JOIN (\n        ORDERS\n        LEFT JOIN qryOrderTotal ON ORDERS.ORDER_ID = qryOrderTotal.ORDER_ID\n      ) ON qrycboEmployees.EMPLOYEE_ID = ORDERS.EMPLOYEE_ID\n    ) ON CUSTOMERS.CUSTOMER_ID = ORDERS.CUSTOMER_ID\n  ) ON ORDER_STATUS.STATUS_ID = ORDERS.STATUS_ID\nORDER BY\n  ORDERS.ORDER_ID DESC",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "OrderStatus",
+              "alias": "OrderStatus",
+              "kind": "table",
+              "slug": "order_status"
+            },
+            {
+              "name": "Customers",
+              "alias": "Customers",
+              "kind": "table",
+              "slug": "customers"
+            },
+            {
+              "name": "qrycboEmployees",
+              "alias": "qrycboEmployees",
+              "kind": "query",
+              "slug": "qrycbo_employees"
+            },
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            },
+            {
+              "name": "qryOrderTotal",
+              "alias": "qryOrderTotal",
+              "kind": "query",
+              "slug": "qry_order_total"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "Orders",
+              "right_source": "qryOrderTotal",
+              "join_type": "LEFT",
+              "on_expr": "Orders.OrderID = qryOrderTotal.OrderID"
+            },
+            {
+              "left_source": "qrycboEmployees",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "qrycboEmployees.EmployeeID = Orders.EmployeeID"
+            },
+            {
+              "left_source": "Customers",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "Customers.CustomerID = Orders.CustomerID"
+            },
+            {
+              "left_source": "OrderStatus",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "OrderStatus.StatusID = Orders.StatusID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "Orders.*",
+              "source_table": "Orders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameFNLN",
+              "expr": "qrycboEmployees.FullNameFNLN",
+              "source_table": "qrycboEmployees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "CustomerName",
+              "expr": "Customers.CustomerName",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "StatusName",
+              "expr": "OrderStatus.StatusName",
+              "source_table": "OrderStatus",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "OrderTotal",
+              "expr": "qryOrderTotal.OrderTotal",
+              "source_table": "qryOrderTotal",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PlainTextNotes",
+              "expr": "PlainText([Orders].[Notes])",
+              "source_table": "(Calculated)",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Orders.OrderID",
+              "dir": "DESC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryOrders.sql"
       },
@@ -4881,6 +6441,42 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT TOP 20\n  qryOrders.*\nFROM\n  qryOrders\nWHERE\n  (\n    (\n      (qryOrders.CustomerID) = [forms]![frmOrderDetails]![CustomerID]\n    )\n  )\nORDER BY\n  qryOrders.OrderDate DESC;",
         "transpiled_sql": "SELECT TOP 20\n  qryOrders.*\nFROM\n  qryOrders\nWHERE\n  (\n    (\n      (qryOrders.CUSTOMER_ID) = [forms]![frmOrderDetails]!CUSTOMER_ID\n    )\n  )\nORDER BY\n  qryOrders.ORDER_DATE DESC",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": "20",
+          "parameters": [],
+          "sources": [
+            {
+              "name": "qryOrders",
+              "alias": "qryOrders",
+              "kind": "query",
+              "slug": "qry_orders"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "qryOrders.*",
+              "source_table": "qryOrders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": "(\n    (\n      (qryOrders.CustomerID) = [forms]![frmOrderDetails]![CustomerID]\n    )\n  )",
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "qryOrders.OrderDate",
+              "dir": "DESC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryOrders_MostRecent_Customer.sql"
       },
@@ -4903,6 +6499,42 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT TOP 20\n  qryOrders.*\nFROM\n  qryOrders\nWHERE\n  (\n    (\n      (qryOrders.EmployeeID) = [forms]![frmOrderDetails]![EmployeeID]\n    )\n  )\nORDER BY\n  qryOrders.OrderDate DESC;",
         "transpiled_sql": "SELECT TOP 20\n  qryOrders.*\nFROM\n  qryOrders\nWHERE\n  (\n    (\n      (qryOrders.EMPLOYEE_ID) = [forms]![frmOrderDetails]!EMPLOYEE_ID\n    )\n  )\nORDER BY\n  qryOrders.ORDER_DATE DESC",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": "20",
+          "parameters": [],
+          "sources": [
+            {
+              "name": "qryOrders",
+              "alias": "qryOrders",
+              "kind": "query",
+              "slug": "qry_orders"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "qryOrders.*",
+              "source_table": "qryOrders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": "(\n    (\n      (qryOrders.EmployeeID) = [forms]![frmOrderDetails]![EmployeeID]\n    )\n  )",
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "qryOrders.OrderDate",
+              "dir": "DESC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryOrders_MostRecent_Employee.sql"
       },
@@ -4924,6 +6556,42 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT TOP 20\n  qryOrders.*\nFROM\n  qryOrders\nORDER BY\n  qryOrders.ModifiedOn DESC;",
         "transpiled_sql": "SELECT TOP 20\n  qryOrders.*\nFROM\n  qryOrders\nORDER BY\n  qryOrders.MODIFIED_ON DESC",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": "20",
+          "parameters": [],
+          "sources": [
+            {
+              "name": "qryOrders",
+              "alias": "qryOrders",
+              "kind": "query",
+              "slug": "qry_orders"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "qryOrders.*",
+              "source_table": "qryOrders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "qryOrders.ModifiedOn",
+              "dir": "DESC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryOrders_MostRecent_ModifiedOn.sql"
       },
@@ -4945,6 +6613,42 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT TOP 20\n  qryOrders.*\nFROM\n  qryOrders\nORDER BY\n  qryOrders.OrderDate DESC;",
         "transpiled_sql": "SELECT TOP 20\n  qryOrders.*\nFROM\n  qryOrders\nORDER BY\n  qryOrders.ORDER_DATE DESC",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": "20",
+          "parameters": [],
+          "sources": [
+            {
+              "name": "qryOrders",
+              "alias": "qryOrders",
+              "kind": "query",
+              "slug": "qry_orders"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "qryOrders.*",
+              "source_table": "qryOrders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "qryOrders.OrderDate",
+              "dir": "DESC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryOrders_MostRecent_OrderDate.sql"
       },
@@ -4965,6 +6669,42 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Products.*\nFROM\n  Products\nORDER BY\n  Products.ProductCode;",
         "transpiled_sql": "SELECT\n  PRODUCTS.*\nFROM\n  PRODUCTS\nORDER BY\n  PRODUCTS.PRODUCT_CODE",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Products",
+              "alias": "Products",
+              "kind": "table",
+              "slug": "products"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "Products.*",
+              "source_table": "Products",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Products.ProductCode",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryProductDetail.sql"
       },
@@ -4986,6 +6726,112 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  OrderDetails.OrderID,\n  OrderDetails.ProductID,\n  Orders.OrderDate,\n  OrderDetails.Quantity,\n  OrderDetails.UnitPrice,\n  [OrderDetails].[Quantity] * [OrderDetails].[UnitPrice] AS ExtendedPrice\nFROM\n  Products\n  INNER JOIN (\n    Orders\n    INNER JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID\n  ) ON Products.ProductID = OrderDetails.ProductID;",
         "transpiled_sql": "SELECT\n  ORDER_DETAILS.ORDER_ID,\n  ORDER_DETAILS.PRODUCT_ID,\n  ORDERS.ORDER_DATE,\n  ORDER_DETAILS.Quantity,\n  ORDER_DETAILS.UNIT_PRICE,\n  ORDER_DETAILS.QUANTITY * ORDER_DETAILS.UNIT_PRICE AS ExtendedPrice\nFROM\n  PRODUCTS\n  INNER JOIN (\n    ORDERS\n    INNER JOIN ORDER_DETAILS ON ORDERS.ORDER_ID = ORDER_DETAILS.ORDER_ID\n  ) ON PRODUCTS.PRODUCT_ID = ORDER_DETAILS.PRODUCT_ID",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Products",
+              "alias": "Products",
+              "kind": "table",
+              "slug": "products"
+            },
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            },
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "Orders",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Orders.OrderID = OrderDetails.OrderID"
+            },
+            {
+              "left_source": "Products",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Products.ProductID = OrderDetails.ProductID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "OrderID",
+              "expr": "OrderDetails.OrderID",
+              "source_table": "OrderDetails",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductID",
+              "expr": "OrderDetails.ProductID",
+              "source_table": "OrderDetails",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "OrderDate",
+              "expr": "Orders.OrderDate",
+              "source_table": "Orders",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "Quantity",
+              "expr": "OrderDetails.Quantity",
+              "source_table": "OrderDetails",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "UnitPrice",
+              "expr": "OrderDetails.UnitPrice",
+              "source_table": "OrderDetails",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ExtendedPrice",
+              "expr": "[OrderDetails].[Quantity] * [OrderDetails].[UnitPrice]",
+              "source_table": "(Calculated)",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryProductOrders.sql"
       },
@@ -5008,6 +6854,133 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT\n  Products.ProductID,\n  Products.ProductCode,\n  Products.ProductName,\n  Products.ProductDescription,\n  Products.UnitPrice,\n  Count(OrderDetails.Quantity) AS QtySold,\n  Count(\n    qryDistinctProductsThisWeek.OrderID\n  ) AS SoldThisWeek\nFROM\n  Products\n  LEFT JOIN (\n    OrderDetails\n    LEFT JOIN qryDistinctProductsThisWeek ON OrderDetails.OrderID = qryDistinctProductsThisWeek.OrderID\n  ) ON Products.ProductID = OrderDetails.ProductID\nGROUP BY\n  Products.ProductID,\n  Products.ProductCode,\n  Products.ProductName,\n  Products.ProductDescription,\n  Products.UnitPrice\nORDER BY\n  Products.ProductCode;",
         "transpiled_sql": "SELECT\n  PRODUCTS.PRODUCT_ID,\n  PRODUCTS.PRODUCT_CODE,\n  PRODUCTS.PRODUCT_NAME,\n  PRODUCTS.PRODUCT_DESCRIPTION,\n  PRODUCTS.UNIT_PRICE,\n  Count(ORDER_DETAILS.Quantity) AS QtySold,\n  Count(\n    qryDistinctProductsThisWeek.ORDER_ID\n  ) AS SoldThisWeek\nFROM\n  PRODUCTS\n  LEFT JOIN (\n    ORDER_DETAILS\n    LEFT JOIN qryDistinctProductsThisWeek ON ORDER_DETAILS.ORDER_ID = qryDistinctProductsThisWeek.ORDER_ID\n  ) ON PRODUCTS.PRODUCT_ID = ORDER_DETAILS.PRODUCT_ID\nGROUP BY\n  PRODUCTS.PRODUCT_ID,\n  PRODUCTS.PRODUCT_CODE,\n  PRODUCTS.PRODUCT_NAME,\n  PRODUCTS.PRODUCT_DESCRIPTION,\n  PRODUCTS.UNIT_PRICE\nORDER BY\n  PRODUCTS.PRODUCT_CODE",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Products",
+              "alias": "Products",
+              "kind": "table",
+              "slug": "products"
+            },
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            },
+            {
+              "name": "qryDistinctProductsThisWeek",
+              "alias": "qryDistinctProductsThisWeek",
+              "kind": "query",
+              "slug": "qry_distinct_products_this_week"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "OrderDetails",
+              "right_source": "qryDistinctProductsThisWeek",
+              "join_type": "LEFT",
+              "on_expr": "OrderDetails.OrderID = qryDistinctProductsThisWeek.OrderID"
+            },
+            {
+              "left_source": "Products",
+              "right_source": "OrderDetails",
+              "join_type": "LEFT",
+              "on_expr": "Products.ProductID = OrderDetails.ProductID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "ProductID",
+              "expr": "Products.ProductID",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductCode",
+              "expr": "Products.ProductCode",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": "ASC",
+              "sort_order": 1,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductName",
+              "expr": "Products.ProductName",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductDescription",
+              "expr": "Products.ProductDescription",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "UnitPrice",
+              "expr": "Products.UnitPrice",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "QtySold",
+              "expr": "Count(OrderDetails.Quantity)",
+              "source_table": "(Calculated)",
+              "total": "Count",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "SoldThisWeek",
+              "expr": "Count(\n    qryDistinctProductsThisWeek.OrderID\n  )",
+              "source_table": "(Calculated)",
+              "total": "Count",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [
+            "Products.ProductID",
+            "Products.ProductCode",
+            "Products.ProductName",
+            "Products.ProductDescription",
+            "Products.UnitPrice"
+          ],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Products.ProductCode",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryProducts.sql"
       },
@@ -5031,6 +7004,74 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT\n  Sum([Quantity] * [UnitPrice]) AS OrderTotal,\n  Employees.FullNameFNLN\nFROM\n  (\n    Employees\n    INNER JOIN Orders ON Employees.EmployeeID = Orders.EmployeeID\n  )\n  INNER JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID\nWHERE\n  (\n    (\n      (\n        Year([OrderDate])\n      ) = Year(\n        Date()\n      )\n    )\n  )\nGROUP BY\n  Employees.FullNameFNLN;",
         "transpiled_sql": "SELECT\n  Sum(QUANTITY * UNIT_PRICE) AS OrderTotal,\n  EMPLOYEES.FULL_NAME_FNLN\nFROM\n  (\n    EMPLOYEES\n    INNER JOIN ORDERS ON EMPLOYEES.EMPLOYEE_ID = ORDERS.EMPLOYEE_ID\n  )\n  INNER JOIN ORDER_DETAILS ON ORDERS.ORDER_ID = ORDER_DETAILS.ORDER_ID\nWHERE\n  (\n    (\n      (\n        Year(ORDER_DATE)\n      ) = Year(\n        CURRENT_DATE\n      )\n    )\n  )\nGROUP BY\n  EMPLOYEES.FULL_NAME_FNLN",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            },
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            },
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "Employees",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "Employees.EmployeeID = Orders.EmployeeID"
+            },
+            {
+              "left_source": "Orders",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Orders.OrderID = OrderDetails.OrderID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "OrderTotal",
+              "expr": "Sum([Quantity] * [UnitPrice])",
+              "source_table": "(Calculated)",
+              "total": "Sum",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameFNLN",
+              "expr": "Employees.FullNameFNLN",
+              "source_table": "Employees",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": "(\n    (\n      (\n        Year([OrderDate])\n      ) = Year(\n        Date()\n      )\n    )\n  )",
+          "group_by": [
+            "Employees.FullNameFNLN"
+          ],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qrySales_SalesRep.sql"
       },
@@ -5054,6 +7095,50 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT\n  Sum([Quantity] * [UnitPrice]) AS OrderTotal\nFROM\n  Orders\n  INNER JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID\nWHERE\n  (\n    (\n      (\n        Year([OrderDate])\n      ) = Year(\n        Date()\n      )\n    )\n  );",
         "transpiled_sql": "SELECT\n  Sum(QUANTITY * UNIT_PRICE) AS OrderTotal\nFROM\n  ORDERS\n  INNER JOIN ORDER_DETAILS ON ORDERS.ORDER_ID = ORDER_DETAILS.ORDER_ID\nWHERE\n  (\n    (\n      (\n        Year(ORDER_DATE)\n      ) = Year(\n        CURRENT_DATE\n      )\n    )\n  )",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            },
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "Orders",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Orders.OrderID = OrderDetails.OrderID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "OrderTotal",
+              "expr": "Sum([Quantity] * [UnitPrice])",
+              "source_table": "(Calculated)",
+              "total": "Sum",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": "(\n    (\n      (\n        Year([OrderDate])\n      ) = Year(\n        Date()\n      )\n    )\n  )",
+          "group_by": [],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qrySales_YTD.sql"
       },
@@ -5074,6 +7159,42 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  SystemSettings.*\nFROM\n  SystemSettings\nORDER BY\n  SystemSettings.SettingName;",
         "transpiled_sql": "SELECT\n  SYSTEM_SETTINGS.*\nFROM\n  SYSTEM_SETTINGS\nORDER BY\n  SYSTEM_SETTINGS.SETTING_NAME",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "SystemSettings",
+              "alias": "SystemSettings",
+              "kind": "table",
+              "slug": "system_settings"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "*",
+              "expr": "SystemSettings.*",
+              "source_table": "SystemSettings",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "SystemSettings.SettingName",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qrySystemSettings.sql"
       },
@@ -5094,6 +7215,52 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Customers.CustomerID,\n  Customers.CustomerName\nFROM\n  Customers\nORDER BY\n  Customers.CustomerName;",
         "transpiled_sql": "SELECT\n  CUSTOMERS.CUSTOMER_ID,\n  CUSTOMERS.CUSTOMER_NAME\nFROM\n  CUSTOMERS\nORDER BY\n  CUSTOMERS.CUSTOMER_NAME",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Customers",
+              "alias": "Customers",
+              "kind": "table",
+              "slug": "customers"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "CustomerID",
+              "expr": "Customers.CustomerID",
+              "source_table": "Customers",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "CustomerName",
+              "expr": "Customers.CustomerName",
+              "source_table": "Customers",
+              "total": null,
+              "sort": "ASC",
+              "sort_order": 1,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Customers.CustomerName",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qrycboCustomers.sql"
       },
@@ -5114,6 +7281,66 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Employees.EmployeeID,\n  Employees.FullNameFNLN,\n  Employees.WindowsUserName\nFROM\n  Employees\nORDER BY\n  Employees.FirstName,\n  Employees.LastName;",
         "transpiled_sql": "SELECT\n  EMPLOYEES.EMPLOYEE_ID,\n  EMPLOYEES.FULL_NAME_FNLN,\n  EMPLOYEES.WINDOWS_USER_NAME\nFROM\n  EMPLOYEES\nORDER BY\n  EMPLOYEES.FIRST_NAME,\n  EMPLOYEES.LAST_NAME",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "EmployeeID",
+              "expr": "Employees.EmployeeID",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameFNLN",
+              "expr": "Employees.FullNameFNLN",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "WindowsUserName",
+              "expr": "Employees.WindowsUserName",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Employees.FirstName",
+              "dir": "ASC"
+            },
+            {
+              "expr": "Employees.LastName",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qrycboEmployees.sql"
       },
@@ -5134,6 +7361,52 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  OrderStatus.StatusID,\n  OrderStatus.StatusName\nFROM\n  OrderStatus\nORDER BY\n  OrderStatus.SortOrder;",
         "transpiled_sql": "SELECT\n  ORDER_STATUS.STATUS_ID,\n  ORDER_STATUS.STATUS_NAME\nFROM\n  ORDER_STATUS\nORDER BY\n  ORDER_STATUS.SORT_ORDER",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "OrderStatus",
+              "alias": "OrderStatus",
+              "kind": "table",
+              "slug": "order_status"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "StatusID",
+              "expr": "OrderStatus.StatusID",
+              "source_table": "OrderStatus",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "StatusName",
+              "expr": "OrderStatus.StatusName",
+              "source_table": "OrderStatus",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "OrderStatus.SortOrder",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qrycboOrderStatus.sql"
       },
@@ -5154,6 +7427,62 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Products.ProductID,\n  Products.ProductName,\n  Products.UnitPrice\nFROM\n  Products\nORDER BY\n  Products.ProductName;",
         "transpiled_sql": "SELECT\n  PRODUCTS.PRODUCT_ID,\n  PRODUCTS.PRODUCT_NAME,\n  PRODUCTS.UNIT_PRICE\nFROM\n  PRODUCTS\nORDER BY\n  PRODUCTS.PRODUCT_NAME",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Products",
+              "alias": "Products",
+              "kind": "table",
+              "slug": "products"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "ProductID",
+              "expr": "Products.ProductID",
+              "source_table": "Products",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductName",
+              "expr": "Products.ProductName",
+              "source_table": "Products",
+              "total": null,
+              "sort": "ASC",
+              "sort_order": 1,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "UnitPrice",
+              "expr": "Products.UnitPrice",
+              "source_table": "Products",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Products.ProductName",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qrycboProducts.sql"
       },
@@ -5174,6 +7503,62 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Employees.EmployeeID,\n  Employees.FullNameFNLN,\n  Employees.EmailAddress\nFROM\n  Employees\nORDER BY\n  Employees.FullNameLNFN;",
         "transpiled_sql": "SELECT\n  EMPLOYEES.EMPLOYEE_ID,\n  EMPLOYEES.FULL_NAME_FNLN,\n  EMPLOYEES.EMAIL_ADDRESS\nFROM\n  EMPLOYEES\nORDER BY\n  EMPLOYEES.FULL_NAME_LNFN",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "EmployeeID",
+              "expr": "Employees.EmployeeID",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameFNLN",
+              "expr": "Employees.FullNameFNLN",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "EmailAddress",
+              "expr": "Employees.EmailAddress",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Employees.FullNameLNFN",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryrptEmployeeEmailList.sql"
       },
@@ -5194,6 +7579,72 @@
         "needs_ai_review": false,
         "raw_sql": "SELECT\n  Employees.EmployeeID,\n  Employees.FullNameFNLN,\n  Employees.PrimaryPhone,\n  Employees.SecondaryPhone\nFROM\n  Employees\nORDER BY\n  Employees.FullNameLNFN;",
         "transpiled_sql": "SELECT\n  EMPLOYEES.EMPLOYEE_ID,\n  EMPLOYEES.FULL_NAME_FNLN,\n  EMPLOYEES.PRIMARY_PHONE,\n  EMPLOYEES.SECONDARY_PHONE\nFROM\n  EMPLOYEES\nORDER BY\n  EMPLOYEES.FULL_NAME_LNFN",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            }
+          ],
+          "joins": [],
+          "columns": [
+            {
+              "field": "EmployeeID",
+              "expr": "Employees.EmployeeID",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameFNLN",
+              "expr": "Employees.FullNameFNLN",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "PrimaryPhone",
+              "expr": "Employees.PrimaryPhone",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "SecondaryPhone",
+              "expr": "Employees.SecondaryPhone",
+              "source_table": "Employees",
+              "total": null,
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            }
+          ],
+          "where_clause": null,
+          "group_by": [],
+          "having_clause": null,
+          "order_by": [
+            {
+              "expr": "Employees.FullNameLNFN",
+              "dir": "ASC"
+            }
+          ]
+        },
         "min_role": "viewer",
         "source_file": "queries/qryrptEmployeePhoneList.sql"
       },
@@ -5218,6 +7669,117 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT\n  Orders.EmployeeID,\n  Sum(qryOrderTotal.OrderTotal) AS OrderTotal,\n  Employees.FullNameFNLN,\n  Format([OrderDate], \"mmm-yyyy\") AS MonthYear,\n  Format([OrderDate], \"yyyy-mm\") AS MonthYearSort\nFROM\n  Employees\n  INNER JOIN (\n    qryOrderTotal\n    INNER JOIN Orders ON qryOrderTotal.OrderID = Orders.OrderID\n  ) ON Employees.EmployeeID = Orders.EmployeeID\nWHERE\n  (\n    (\n      (Orders.OrderDate) Between [Forms]![frmMainMenu]![sfrmMainMenu].[Form].[txtStartDate]\n      And DateAdd(\n        \"d\", 1, [Forms]![frmMainMenu]![sfrmMainMenu].[Form]![txtEndDate]\n      )\n    )\n  )\nGROUP BY\n  Orders.EmployeeID,\n  Employees.FullNameFNLN,\n  Format([OrderDate], \"mmm-yyyy\"),\n  Format([OrderDate], \"yyyy-mm\");",
         "transpiled_sql": "SELECT\n  ORDERS.EMPLOYEE_ID,\n  Sum(qryOrderTotal.OrderTotal) AS OrderTotal,\n  EMPLOYEES.FULL_NAME_FNLN,\n  Format(ORDER_DATE, \"mmm-yyyy\") AS MonthYear,\n  Format(ORDER_DATE, \"yyyy-mm\") AS MonthYearSort\nFROM\n  EMPLOYEES\n  INNER JOIN (\n    qryOrderTotal\n    INNER JOIN ORDERS ON qryOrderTotal.ORDER_ID = ORDERS.ORDER_ID\n  ) ON EMPLOYEES.EMPLOYEE_ID = ORDERS.EMPLOYEE_ID\nWHERE\n  (\n    (\n      (ORDERS.ORDER_DATE) Between [Forms]![frmMainMenu]![sfrmMainMenu].[Form].[txtStartDate]\n      And DateAdd(\n        \"d\", 1, [Forms]![frmMainMenu]![sfrmMainMenu].[Form]![txtEndDate]\n      )\n    )\n  )\nGROUP BY\n  ORDERS.EMPLOYEE_ID,\n  EMPLOYEES.FULL_NAME_FNLN,\n  Format(ORDER_DATE, \"mmm-yyyy\"),\n  Format(ORDER_DATE, \"yyyy-mm\")",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Employees",
+              "alias": "Employees",
+              "kind": "table",
+              "slug": "employees"
+            },
+            {
+              "name": "qryOrderTotal",
+              "alias": "qryOrderTotal",
+              "kind": "query",
+              "slug": "qry_order_total"
+            },
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "qryOrderTotal",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "qryOrderTotal.OrderID = Orders.OrderID"
+            },
+            {
+              "left_source": "Employees",
+              "right_source": "Orders",
+              "join_type": "INNER",
+              "on_expr": "Employees.EmployeeID = Orders.EmployeeID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "EmployeeID",
+              "expr": "Orders.EmployeeID",
+              "source_table": "Orders",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "OrderTotal",
+              "expr": "Sum(qryOrderTotal.OrderTotal)",
+              "source_table": "(Calculated)",
+              "total": "Sum",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "FullNameFNLN",
+              "expr": "Employees.FullNameFNLN",
+              "source_table": "Employees",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "MonthYear",
+              "expr": "Format([OrderDate], \"mmm-yyyy\")",
+              "source_table": "(Calculated)",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "MonthYearSort",
+              "expr": "Format([OrderDate], \"yyyy-mm\")",
+              "source_table": "(Calculated)",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "DateAdd",
+              "expr": "DateAdd",
+              "source_table": "",
+              "total": "Where",
+              "sort": null,
+              "sort_order": null,
+              "show": false,
+              "criteria": "(\n        \"d\", 1, [Forms]![frmMainMenu]![sfrmMainMenu].[Form]![txtEndDate]\n      )\n    )"
+            }
+          ],
+          "where_clause": "(\n    (\n      (Orders.OrderDate) Between [Forms]![frmMainMenu]![sfrmMainMenu].[Form].[txtStartDate]\n      And DateAdd(\n        \"d\", 1, [Forms]![frmMainMenu]![sfrmMainMenu].[Form]![txtEndDate]\n      )\n    )\n  )",
+          "group_by": [
+            "Orders.EmployeeID",
+            "Employees.FullNameFNLN",
+            "Format([OrderDate], \"mmm-yyyy\")",
+            "Format([OrderDate], \"yyyy-mm\")"
+          ],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryrptSalesByEmployee.sql"
       },
@@ -5242,6 +7804,128 @@
         "needs_ai_review": true,
         "raw_sql": "SELECT\n  Products.ProductName,\n  Products.ProductID,\n  Sum(\n    [OrderDetails]![Quantity] * [OrderDetails]![UnitPrice]\n  ) AS OrderTotal,\n  Format([OrderDate], \"mmm-yyyy\") AS MonthYear,\n  Format([OrderDate], \"yyyy-mm\") AS MonthYearSort,\n  Format([OrderDate], \"q-yyyy\") AS QuarterYear\nFROM\n  Products\n  INNER JOIN (\n    Orders\n    INNER JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID\n  ) ON Products.ProductID = OrderDetails.ProductID\nWHERE\n  (\n    (\n      (Orders.OrderDate) Between [Forms]![frmMainMenu]![sfrmMainMenu].[Form].[txtStartDate]\n      And DateAdd(\n        \"d\", 1, [Forms]![frmMainMenu]![sfrmMainMenu].[Form]![txtEndDate]\n      )\n    )\n  )\nGROUP BY\n  Products.ProductName,\n  Products.ProductID,\n  Format([OrderDate], \"mmm-yyyy\"),\n  Format([OrderDate], \"yyyy-mm\"),\n  Format([OrderDate], \"q-yyyy\");",
         "transpiled_sql": "SELECT\n  PRODUCTS.PRODUCT_NAME,\n  PRODUCTS.PRODUCT_ID,\n  Sum(\n    ORDER_DETAILS!QUANTITY * ORDER_DETAILS!UNIT_PRICE\n  ) AS OrderTotal,\n  Format(ORDER_DATE, \"mmm-yyyy\") AS MonthYear,\n  Format(ORDER_DATE, \"yyyy-mm\") AS MonthYearSort,\n  Format(ORDER_DATE, \"q-yyyy\") AS QuarterYear\nFROM\n  PRODUCTS\n  INNER JOIN (\n    ORDERS\n    INNER JOIN ORDER_DETAILS ON ORDERS.ORDER_ID = ORDER_DETAILS.ORDER_ID\n  ) ON PRODUCTS.PRODUCT_ID = ORDER_DETAILS.PRODUCT_ID\nWHERE\n  (\n    (\n      (ORDERS.ORDER_DATE) Between [Forms]![frmMainMenu]![sfrmMainMenu].[Form].[txtStartDate]\n      And DateAdd(\n        \"d\", 1, [Forms]![frmMainMenu]![sfrmMainMenu].[Form]![txtEndDate]\n      )\n    )\n  )\nGROUP BY\n  PRODUCTS.PRODUCT_NAME,\n  PRODUCTS.PRODUCT_ID,\n  Format(ORDER_DATE, \"mmm-yyyy\"),\n  Format(ORDER_DATE, \"yyyy-mm\"),\n  Format(ORDER_DATE, \"q-yyyy\")",
+        "design": {
+          "qbe_parse_fallback": false,
+          "is_distinct": false,
+          "top_clause": null,
+          "parameters": [],
+          "sources": [
+            {
+              "name": "Products",
+              "alias": "Products",
+              "kind": "table",
+              "slug": "products"
+            },
+            {
+              "name": "Orders",
+              "alias": "Orders",
+              "kind": "table",
+              "slug": "orders"
+            },
+            {
+              "name": "OrderDetails",
+              "alias": "OrderDetails",
+              "kind": "table",
+              "slug": "order_details"
+            }
+          ],
+          "joins": [
+            {
+              "left_source": "Orders",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Orders.OrderID = OrderDetails.OrderID"
+            },
+            {
+              "left_source": "Products",
+              "right_source": "OrderDetails",
+              "join_type": "INNER",
+              "on_expr": "Products.ProductID = OrderDetails.ProductID"
+            }
+          ],
+          "columns": [
+            {
+              "field": "ProductName",
+              "expr": "Products.ProductName",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "ProductID",
+              "expr": "Products.ProductID",
+              "source_table": "Products",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "OrderTotal",
+              "expr": "Sum(\n    [OrderDetails]![Quantity] * [OrderDetails]![UnitPrice]\n  )",
+              "source_table": "(Calculated)",
+              "total": "Sum",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "MonthYear",
+              "expr": "Format([OrderDate], \"mmm-yyyy\")",
+              "source_table": "(Calculated)",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "MonthYearSort",
+              "expr": "Format([OrderDate], \"yyyy-mm\")",
+              "source_table": "(Calculated)",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "QuarterYear",
+              "expr": "Format([OrderDate], \"q-yyyy\")",
+              "source_table": "(Calculated)",
+              "total": "Group By",
+              "sort": null,
+              "sort_order": null,
+              "show": true,
+              "criteria": null
+            },
+            {
+              "field": "DateAdd",
+              "expr": "DateAdd",
+              "source_table": "",
+              "total": "Where",
+              "sort": null,
+              "sort_order": null,
+              "show": false,
+              "criteria": "(\n        \"d\", 1, [Forms]![frmMainMenu]![sfrmMainMenu].[Form]![txtEndDate]\n      )\n    )"
+            }
+          ],
+          "where_clause": "(\n    (\n      (Orders.OrderDate) Between [Forms]![frmMainMenu]![sfrmMainMenu].[Form].[txtStartDate]\n      And DateAdd(\n        \"d\", 1, [Forms]![frmMainMenu]![sfrmMainMenu].[Form]![txtEndDate]\n      )\n    )\n  )",
+          "group_by": [
+            "Products.ProductName",
+            "Products.ProductID",
+            "Format([OrderDate], \"mmm-yyyy\")",
+            "Format([OrderDate], \"yyyy-mm\")",
+            "Format([OrderDate], \"q-yyyy\")"
+          ],
+          "having_clause": null,
+          "order_by": []
+        },
         "min_role": "viewer",
         "source_file": "queries/qryrptSalesByProduct.sql"
       }

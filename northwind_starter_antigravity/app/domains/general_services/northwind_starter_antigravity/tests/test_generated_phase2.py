@@ -479,3 +479,76 @@ def test_external_data_feature_gates_and_local_folder_specs(client: TestClient, 
         del_resp = client.post(f"{MOUNT_PREFIX}/external-data/saved/exports/ci_test_export/delete", headers=csrf_hdrs)
         assert del_resp.status_code == 200
         assert not (tmp_path / router_gen.APP_SLUG / "saved_exports" / "ci_test_export.export.json").exists()
+
+
+def test_design_inspector_table_query_health_and_feature_gates(
+    client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg_resp = client.get(f"{MOUNT_PREFIX}/design/config")
+    assert cfg_resp.status_code == 200
+    cfg_body = cfg_resp.json()["config"]
+    assert cfg_body["enabled"] is True
+    assert cfg_body["features"]["live_data_health"] is True
+
+    first_tbl = next(iter(router_gen.TABLE_META.keys()), None)
+    if first_tbl:
+        td = client.get(f"{MOUNT_PREFIX}/design/tables/{first_tbl}")
+        assert td.status_code == 200
+        assert "Read-Only (ASM-05)" in td.text
+        assert "mig-design-field-table" in td.text
+        td_part = client.get(f"{MOUNT_PREFIX}/design/tables/{first_tbl}", headers={"HX-Request": "true"})
+        assert td_part.status_code == 200
+        assert "<!DOCTYPE html>" not in td_part.text
+
+        # Seed at least 1 row into first_tbl (when writable) so Live Data Health proves real non-null metrics
+        tmeta = router_gen.TABLE_META[first_tbl]
+        seeded_row = False
+        if not tmeta.get("readonly"):
+            seed_payload: dict[str, Any] = {}
+            for c in tmeta["columns"]:
+                if c["is_pk"] or c["is_identity"] or c["nullable"]:
+                    continue
+                if c["py_type"] == "str":
+                    seed_payload[c["attr_name"]] = "HealthProbe"
+                elif c["py_type"] == "int":
+                    seed_payload[c["attr_name"]] = 1
+                elif c["py_type"] in ("Decimal", "float"):
+                    seed_payload[c["attr_name"]] = "10.00"
+                else:
+                    seed_payload[c["attr_name"]] = "2026-01-15"
+            cr = client.post(f"{MOUNT_PREFIX}/api/tables/{first_tbl}", json=seed_payload)
+            seeded_row = cr.status_code == 201
+
+        # Live Data Health defaults ON for editor+, blocked (403) for viewer
+        h_viewer = client.get(
+            f"{MOUNT_PREFIX}/design/tables/{first_tbl}/health", headers={"X-Dev-Roles": "viewer"}
+        )
+        assert h_viewer.status_code == 403
+        h_editor = client.get(
+            f"{MOUNT_PREFIX}/design/tables/{first_tbl}/health", headers={"X-Dev-Roles": "editor"}
+        )
+        assert h_editor.status_code == 200
+        assert "Total Rows:" in h_editor.text
+        if seeded_row:
+            assert "Total Rows: <strong>0</strong>" not in h_editor.text
+            assert "Required!" not in h_editor.text
+
+    # Verify EVERY query's Design View & nested JOIN invariants (FIND-081)
+    for qslug, qmeta in router_gen.QUERY_DESIGN_META.items():
+        qd = client.get(f"{MOUNT_PREFIX}/design/queries/{qslug}")
+        assert qd.status_code == 200
+        assert "Design Grid (QBE)" in qd.text
+        assert "SQL View (Read-Only)" in qd.text
+        design_ir = qmeta.get("design") or {}
+        src_names = {s.get("name") for s in (design_ir.get("sources") or [])}
+        for j in design_ir.get("joins") or []:
+            assert j.get("left_source") in src_names, f"Unknown join left_source in {qslug}: {j}"
+            assert j.get("right_source") in src_names, f"Unknown join right_source in {qslug}: {j}"
+            assert str(j.get("on_expr") or "").upper().count(" ON ") == 0, f"Stacked ON clauses in {qslug}: {j}"
+
+    # Runtime JSON kill-switch via DESIGN_INSPECTOR_CONFIG_PATH fails closed with HTTP 403
+    override_file = tmp_path / "di_off.json"
+    override_file.write_text('{"enabled": false}', encoding="utf-8")
+    monkeypatch.setenv("DESIGN_INSPECTOR_CONFIG_PATH", str(override_file))
+    if first_tbl:
+        assert client.get(f"{MOUNT_PREFIX}/design/tables/{first_tbl}").status_code == 403

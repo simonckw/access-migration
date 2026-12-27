@@ -35,45 +35,39 @@ python3 scripts-ref/new_migrated_app.py \
 ```
 
 ### What the Scaffolder Generates (Idempotent)
-1. **Canonical Sub-Package** under `app/domains/<domain>/<slug>/`:
+1. **Canonical Sub-Package Metadata & Package Skeleton** under `app/domains/<domain>/<slug>/` *(all runnable Python code, `*_gen.py` modules, facade shims, `SCHEMA_MAPPING.json`, `UI_MACRO_NOTES.md`, templates, and contract tests are generated exclusively by `scripts/regenerate_app.py` — `new_migrated_app.py` never writes dummy Python stubs that could conflict with the compiler per `FIND-080`)*:
    ```text
    app/domains/<domain>/<slug>/
    ├── __init__.py
    ├── migration_manifest.json      # Validated v2.0 manifest stub (TOOL-02)
-   ├── SCHEMA_MAPPING.json          # Initialized from TMPL-02
    ├── MIGRATION_PLAN.md            # Initialized from TMPL-01
-   ├── UI_MACRO_NOTES.md            # Initialized from TMPL-03
-   ├── router.py                    # FastAPI APIRouter mounted at /apps/<domain>/<slug>
-   ├── nav_registry.py              # Declarative MS Access Navigation Pane items (Tables, Queries, Forms, Reports, Macros)
-   ├── models.py                    # SQLAlchemy 2.0 models with __table_args__ = {"schema": "ACCESS_<SLUG>"}
-   ├── schemas.py                   # Pydantic v2 DTOs (with whitespace normalization & version field)
-   ├── queries.py                   # Parameterized SQLAlchemy queries (Lane 1) & OceanBase DBLink / ref-view hooks (Lane 2)
-   ├── services/
-   │   ├── __init__.py
-   │   ├── domain_service.py        # Transactional business logic, AUDIT_FIELD_LOG, optimistic locking
-   │   └── report_service.py        # Pre-computed ReportContext (grouping, RunningSum, HideDuplicates)
-   ├── templates/
-   │   └── <slug>/                  # Namespaced per-app templates (collision-free when merged)
-   │       ├── layout.html          # Extends ui_shell/base.html (migration-ui-shell + /portal/nav)
-   │       ├── index.html           # Golden Tabulator datasheet list view
-   │       └── partials/
-   │           └── record_form.html # Golden HTMX bound form partial (HTTP 200 / 422 / 409)
-   ├── reports/
-   │   ├── weasyprint/              # Jinja2 HTML/CSS @page templates (1–50 pages)
-   │   └── typst/                   # .typ templates (100–500+ pages)
-   └── tests/
-       ├── test_queries.py          # EXPLAIN + row parity assertions
-       ├── test_services.py         # VBA golden vector & business rule tests
-       ├── test_ui_routes.py        # FastAPI TestClient auth, RBAC, 422, 409, HTMX tests
-       └── test_pdf_reports.py      # pypdf + pypdfium2 + SSRF url_fetcher tests
+   ├── CUTOVER_CHECKLIST.md         # Initialized from TMPL-04
+   ├── services/__init__.py
+   ├── templates/<slug>/partials/
+   ├── reports/{weasyprint,typst}/
+   └── tests/                       # Empty test_*.py placeholders (populated in Stages 4a–4d)
+   ```
+   After `python3 scripts-ref/regenerate_app.py` runs, the sub-package also contains:
+   ```text
+   ├── APP_IR.json                  # Deterministic v3.1 Intermediate Representation
+   ├── SCHEMA_MAPPING.json          # Deterministic TMPL-02 Oracle/OceanBase mapping
+   ├── UI_MACRO_NOTES.md            # Deterministic TMPL-03 macro & data-macro inventory
+   ├── app_runtime_meta_gen.json    # Static per-app metadata loaded by ui_shell.runtime
+   ├── {models,schemas,queries,nav_registry,crud_service,router}_gen.py  # Thin generated bindings
+   ├── {models,schemas,queries,nav_registry,router}.py                   # Regeneration-safe facades
+   └── services/{report_service_gen,vba_stubs_gen,domain_service,report_service}.py
    ```
 2. **Domain Monolith Router Registration:** Registers `router` in `app/domains/<domain>/registry.py` with prefix `/apps/<domain>/<slug>` and shared OIDC/RBAC dependency guards.
 3. **Alembic Branch Stub:** Generates an initial schema migration under `migrations/<oceanbase_tenant>/versions/` targeting `ACCESS_<SLUG>` (including `AUDIT_FIELD_LOG` hooks; runs identically on Oracle Dev PDBs in Months 1–3 and OceanBase Oracle Mode at Month +3).
 4. **Validation Check:** Automatically runs `python scripts/export_manifests.py --validate-only` to verify no slug/schema collisions or policy violations exist.
 
-## 1a. Deterministic IR Compiler & Full Codegen Pipeline (`parse_access_ir.py`, `generate_from_ir.py`, `regenerate_app.py`)
+## 1a. Deterministic IR Compiler & Shared Runtime Architecture (`scripts/compiler/`, `ui_shell/`, `regenerate_app.py`)
 
-To eliminate LLM non-determinism across repetitive schema, CRUD, data-grid, bound-form, saved-query, banded-report, macro-classification, VBA-stub, Navigation Pane, and UI-shell boilerplate (~75–80% of typical app code), run the one-command regeneration-safe compiler immediately after Stage 2 secret scrubbing:
+To eliminate LLM non-determinism and prevent per-app runtime duplication across 200+ databases (~75–80% of typical app code), the factory is organized into two cleanly decoupled layers (`FIND-080`):
+1. **Modular IR Compiler (`scripts/compiler/`):** `scripts/parse_access_ir.py` and `scripts/generate_from_ir.py` are thin CLI entrypoints delegating to `scripts/compiler/ir/` (`naming`, `access_tree`, `tables`, `queries`, `forms`, `reports`, `vba_macros`, `builder`) and `scripts/compiler/codegen/` (`common`, `models`, `schemas`, `nav_registry`, `queries`, `crud`, `reporting`, `router`, `views_html`, `forms_html`, `vba_notes`, `tests_gen`, `host_files`, `shims`, `runner`).
+2. **Shared Runtime Library (`ui_shell/`):** All non-database-specific CRUD, reporting, and FastAPI router logic lives once in `ui_shell/crud/` (`CrudEngine`), `ui_shell/reporting/` (`ReportEngine`, `SafeStaticURLFetcher`, inline SVG charts, `ROUND_HALF_EVEN` `DecimalPlaces` formatting), and `ui_shell/runtime/` (`create_app_router`, auth/RBAC, double-submit CSRF, Jinja templates), alongside `ui_shell/external_data/`, `ui_shell/relationships/`, and `ui_shell/design_inspector/`. Generated per-app `router_gen.py` (~155 lines), `crud_service_gen.py` (~75 lines), and `services/report_service_gen.py` (~75 lines) are thin declarative bindings loading static IR metadata from `app_runtime_meta_gen.json`.
+
+Run the one-command regeneration-safe compiler immediately after Stage 2 secret scrubbing (and verify central factory changes with `./scripts/run_factory_ci.sh`):
 
 ```bash
 # One-command regeneration-safe pipeline (auto-discovers domain/slug/tenant & ir_overrides.json):

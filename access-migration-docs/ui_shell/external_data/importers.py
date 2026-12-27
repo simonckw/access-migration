@@ -127,7 +127,7 @@ def parse_xml_upload(data: bytes, *, max_rows: int = 10000) -> tuple[list[str], 
         raise ImportParseError(msg)
     try:
         try:
-            from defusedxml import ElementTree as SafeET  # type: ignore[import-not-found]
+            from defusedxml import ElementTree as SafeET  # type: ignore[import-not-found,import-untyped]
             root = SafeET.fromstring(data)
         except ImportError:
             root = ET.fromstring(data)

@@ -60,7 +60,7 @@ def _get_db() -> Generator[Session, None, None]:
         db.close()
 
 
-app = FastAPI(title="Northwind Traders Starter Edition  2.5     Simon Wong")
+app = FastAPI(title="Northwind Traders Starter Edition 2.5")
 
 ui_static = PROJECT_ROOT / "ui-shell-ref" / "static"
 if ui_static.is_dir():

@@ -44,7 +44,7 @@ def get_template_search_paths(app_templates_dir: Path | str) -> list[str]:
 
 def mount_ui_shell(app: Any, static_url: str = "/static/ui-shell") -> None:
     """Mount shared static assets onto a FastAPI/Starlette app if not already mounted."""
-    from fastapi.staticfiles import StaticFiles  # local import keeps stdlib-only checks lightweight
+    from fastapi.staticfiles import StaticFiles
 
     existing = {getattr(r, "path", None) for r in getattr(app, "routes", [])}
     if static_url not in existing:

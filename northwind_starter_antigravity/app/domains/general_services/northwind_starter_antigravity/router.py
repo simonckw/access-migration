@@ -61,6 +61,7 @@ def report_view_ext(
         "nav_groups": nav_registry.filter_nav_for_role(user.role),
         "nav_categories": nav_registry.filter_nav_categories_for_role(user.role),
         "external_data_menu": _router_gen._get_external_data_menu(user.role),
+        "design_inspector_caps": _router_gen._get_design_inspector_caps(user.role),
         "show_document_tabs": SHOW_DOCUMENT_TABS,
         "active_nav_slug": report_slug,
         "report": rctx,

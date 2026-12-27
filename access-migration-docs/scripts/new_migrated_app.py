@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -128,12 +127,10 @@ def scaffold_app(
     }
     (app_dir / "migration_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
-    # 2. Instantiate per-app templates from central docs
+    # 2. Instantiate governance templates from central docs (compiler owns SCHEMA_MAPPING.json & UI_MACRO_NOTES.md)
     tmpl_dir = docs_root / "docs" / "06-operations-and-templates" / "templates"
     for src_name, dst_name in (
         ("MIGRATION_PLAN.template.md", "MIGRATION_PLAN.md"),
-        ("SCHEMA_MAPPING.template.json", "SCHEMA_MAPPING.json"),
-        ("UI_MACRO_NOTES.template.md", "UI_MACRO_NOTES.md"),
         ("CUTOVER_CHECKLIST.template.md", "CUTOVER_CHECKLIST.md"),
     ):
         src = tmpl_dir / src_name
@@ -142,61 +139,7 @@ def scaffold_app(
             text = text.replace("<slug>", slug).replace("<SLUG>", slug_upper).replace("<domain>", domain).replace("ob_tenant_01", tenant)
             (app_dir / dst_name).write_text(text, encoding="utf-8")
 
-    # 3. Canonical Python stubs
-    (app_dir / "models.py").write_text(
-        f'"""SQLAlchemy 2.0 ORM models for {slug} (Oracle Dev / OceanBase Oracle Mode schema: ACCESS_{slug_upper})."""\n\n'
-        f'SCHEMA_NAME = "ACCESS_{slug_upper}"\n',
-        encoding="utf-8",
-    )
-    (app_dir / "schemas.py").write_text(
-        f'"""Pydantic v2 request/response DTOs for {slug} (enforce RTRIM and version field)."""\n',
-        encoding="utf-8",
-    )
-    (app_dir / "queries.py").write_text(
-        f'"""Lane 1 parameterized SQLAlchemy 2.0 queries for {slug}."""\n',
-        encoding="utf-8",
-    )
-    (app_dir / "services" / "domain_service.py").write_text(
-        f'"""Transactional business logic, VBA ports, optimistic locking, and audit_field_log for {slug}."""\n',
-        encoding="utf-8",
-    )
-    (app_dir / "services" / "report_service.py").write_text(
-        f'"""Pre-computed ReportContext (grouping, subtotals, RunningSum, HideDuplicates) for {slug}."""\n',
-        encoding="utf-8",
-    )
-    (app_dir / "nav_registry.py").write_text(
-        f'"""Declarative MS Access-style Navigation Pane registry for {slug} (SPEC-04 Sec. 1b).\n\n'
-        'Populated in Stage 4c so migration-ui-shell renders the familiar 5-group left sidebar\n'
-        '(Tables, Queries, Forms, Reports, Macros) filtered by the signed-in user role.\n'
-        '"""\n\n'
-        "from __future__ import annotations\n\n"
-        "from dataclasses import dataclass\n\n\n"
-        "@dataclass(frozen=True)\n"
-        "class NavItem:\n"
-        "    slug: str\n"
-        "    label: str\n"
-        "    url: str\n"
-        '    min_role: str = "viewer"  # viewer | editor | admin\n'
-        '    kind: str = "view"  # table | select_query | action_query | form | report | macro\n\n\n'
-        "NAV_REGISTRY: dict[str, list[NavItem]] = {\n"
-        '    "tables": [],\n'
-        '    "queries": [],\n'
-        '    "forms": [],\n'
-        '    "reports": [],\n'
-        '    "macros": [],\n'
-        "}\n",
-        encoding="utf-8",
-    )
-    (app_dir / "router.py").write_text(
-        f'"""FastAPI APIRouter for {slug}, mounted at /apps/{domain}/{slug}."""\n\n'
-        "from fastapi import APIRouter\n\n"
-        f'router = APIRouter(prefix="/apps/{domain}/{slug}", tags=["{domain}:{slug}"])\n\n\n'
-        '@router.get("/healthz")\n'
-        "def healthz() -> dict[str, str]:\n"
-        f'    return {{"status": "ok", "app": "{slug}", "domain": "{domain}"}}\n',
-        encoding="utf-8",
-    )
-
+    # 3. Stage test placeholders (all *_gen.py and facade shims are owned solely by regenerate_app.py)
     for test_name in ("test_queries.py", "test_services.py", "test_ui_routes.py", "test_pdf_reports.py"):
         (app_dir / "tests" / test_name).write_text(
             f'"""Automated verification tests ({test_name}) for {slug}."""\n',
@@ -239,7 +182,7 @@ def main() -> int:
             owner=args.owner,
             display_name=display_name,
         )
-    except Exception as exc:
+    except (ValueError, OSError, RuntimeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 

@@ -11,7 +11,7 @@ from app.domains.general_services.northwind_starter_antigravity.services import 
     vba_stubs_gen,
 )
 
-BACKEND_VBA_FUNCS = ['mod_dao_get_random_pk_value',
+BACKEND_VBA_FUNCS: list[str] = ['mod_dao_get_random_pk_value',
  'mod_dao_has_field',
  'mod_dao_has_property',
  'mod_debug_not_implemented',

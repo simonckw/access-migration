@@ -415,3 +415,44 @@ def test_phase2_customer_product_login_and_admin_actions(
     assert prod_page.status_code == 200
     assert 'contenteditable="true"' in prod_page.text
     assert 'data-mig-richtext-for="field-product_description"' in prod_page.text
+
+
+def test_find079_design_inspector_live_health_and_custom_report_context(
+    client: tuple[TestClient, sessionmaker[Session]],
+) -> None:
+    """FIND-079: Read-only Table/Query Design Inspector, Live Data Health & View switcher."""
+    tc, _ = client
+
+    # 1. Custom parameterized report route renders with Design Inspector & External Data context
+    rep_resp = tc.get(f"{PREFIX}/reports/rpt_sales_by_employee")
+    assert rep_resp.status_code == 200
+    assert "data-mig-ext-menu" in rep_resp.text
+
+    # 2. Table Design View + Live Data Health on Orders
+    td_resp = tc.get(f"{PREFIX}/design/tables/orders")
+    assert td_resp.status_code == 200
+    assert "OrderID" in td_resp.text or "order_id" in td_resp.text
+    assert "Live Data Health" in td_resp.text
+
+    health_resp = tc.get(f"{PREFIX}/design/tables/orders/health")
+    assert health_resp.status_code == 200
+    assert "OrderID" in health_resp.text or "ORDER_ID" in health_resp.text
+
+    # 3. Query Design View (QBE Grid + SQL View) on qry_orders (FIND-081 nested JOIN parity)
+    qd_resp = tc.get(f"{PREFIX}/design/queries/qry_orders")
+    assert qd_resp.status_code == 200
+    qd_flat = re.sub(r"\s+", " ", qd_resp.text)
+    assert "qryOrders" in qd_flat or "qry_orders" in qd_flat
+    assert "OrderStatus INNER JOIN Customers" not in qd_flat
+    assert "OrderStatus INNER JOIN Orders" in qd_flat
+    assert "Customers INNER JOIN Orders" in qd_flat
+
+    # 4. frm_order_details populates Order Status display from get_form_context defaults (FIND-081)
+    od_resp = tc.get(f"{PREFIX}/forms/frm_order_details/10")
+    assert od_resp.status_code == 200
+    assert 'value="New"' in od_resp.text
+
+    # 5. Design config endpoint reflects fail-closed capabilities
+    cfg_resp = tc.get(f"{PREFIX}/design/config")
+    assert cfg_resp.status_code == 200
+    assert cfg_resp.json()["config"]["enabled"] is True
